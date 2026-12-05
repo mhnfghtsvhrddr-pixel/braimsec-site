@@ -253,6 +253,9 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
 footer p, footer a { color: var(--muted); font-size: 14px; }
 footer .links { display: flex; gap: 22px; }
 footer .links a:hover { color: var(--text); }
+footer .fgroups { display: flex; gap: 56px; flex-wrap: wrap; }
+footer .fgroup { display: flex; flex-direction: column; gap: 8px; }
+footer .fgroup .fhead { color: var(--text); font-weight: 700; }
 
 /* ---------- entrance ---------- */
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
