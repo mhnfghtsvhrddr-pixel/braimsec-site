@@ -8,3 +8,5 @@
 .badge-live::before { margin-right: 0; margin-left: 8px; }
 .pop-tag { direction: ltr; }
 .note b[dir="ltr"] { direction: ltr; unicode-bidi: embed; }
+.toggle button:first-child { border-radius: 0 10px 10px 0; }
+.toggle button:last-child { border-radius: 10px 0 0 10px; }
