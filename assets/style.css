@@ -46,6 +46,17 @@ nav ul { display: flex; gap: 26px; list-style: none; align-items: center; }
 nav ul a { color: var(--muted); font-size: 15px; font-weight: 500; }
 nav ul a:hover { color: var(--text); text-decoration: none; }
 
+/* ---------- notice bar (temporary service notice) ---------- */
+.notice-bar {
+  background: rgba(210,153,34,.09);
+  border-bottom: 1px solid rgba(210,153,34,.35);
+  color: var(--warn);
+  text-align: center;
+  font-size: 14px; font-weight: 600;
+  padding: 10px 24px;
+  letter-spacing: .2px;
+}
+
 /* ---------- buttons ---------- */
 .btn {
   display: inline-block;
