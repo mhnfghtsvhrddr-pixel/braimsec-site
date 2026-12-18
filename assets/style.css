@@ -130,6 +130,17 @@ footer .trust-badges { margin-top: 2px; }
 }
 .hero p.sub { color: var(--muted); font-size: 19px; max-width: 720px; margin: 0 auto 38px; }
 .hero .cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+/* ---------- hero instant-scan form ---------- */
+.hero-scan { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; max-width: 680px; margin: 0 auto 18px; }
+.hero-scan input {
+  flex: 1 1 320px; min-width: 0; padding: 15px 18px; border-radius: 12px;
+  border: 1px solid var(--border); background: rgba(255,255,255,.04);
+  color: var(--text); font-size: 16px; font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+.hero-scan input::placeholder { color: var(--muted); }
+.hero-scan input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(63,185,80,.18); }
+.hero-scan button { flex: 0 0 auto; font-family: inherit; }
+@media (max-width: 560px) { .hero-scan button { flex: 1 1 100%; } }
 
 /* ---------- terminal demo ---------- */
 .terminal {
