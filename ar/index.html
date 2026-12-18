@@ -49,11 +49,21 @@ window.addEventListener("load", function() {
     <span class="badge rise">تجربة مجانية 7 أيام — بلا بطاقة</span>
     <h1 class="rise rise-1">فحص أمني للكود،<br><span class="grad">بدون ضجيج.</span></h1>
     <p class="sub rise rise-2">BraimSec يفحص كود Python وJavaScript/TypeScript بمحرّك كشف حتمي، ثم طبقة فرز بالذكاء الاصطناعي تفصل الثغرات الحقيقية عن الإنذارات الكاذبة — ليركّز فريقك على ما يهم فعلاً.</p>
+    <form class="hero-scan rise rise-3" action="https://api.braimsec.world/trial" method="get" data-track="hero-repo-scan">
+      <input type="url" name="repo" required dir="ltr" placeholder="https://github.com/owner/repo" aria-label="رابط مستودع عام على GitHub أو GitLab" autocomplete="off" spellcheck="false">
+      <input type="hidden" name="lang" value="ar">
+      <button class="btn btn-cta" type="submit">افحص مجاناً</button>
+    </form>
+    <script>
+    document.querySelector('.hero-scan').addEventListener('submit', function () {
+      try { if (window.userpilot && userpilot.track) userpilot.track('hero_repo_scan_submit'); } catch (e) {}
+    });
+    </script>
     <div class="cta rise rise-3">
-      <a class="btn btn-cta" href="https://api.braimsec.world/trial"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>بلّش التجربة المجانية</a>
+      <a class="btn btn-ghost" href="https://api.braimsec.world/trial"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>أو افتح صفحة التجربة</a>
       <a class="btn btn-ghost" href="pricing.html">شاهد الأسعار</a>
     </div>
-    <p class="cta-note rise rise-3">شغّل فحصاً تجريبياً مجانياً الآن — بلا بطاقة. عندك سؤال؟ راسلنا واتساب ومنمشي معك خطوة بخطوة.</p>
+    <p class="cta-note rise rise-3">الصق رابط مستودع عام على GitHub أو GitLab واحصل على ملخص فحص أمني مجاني — بلا تسجيل، بلا بطاقة. عندك سؤال؟ راسلنا واتساب ومنمشي معك خطوة بخطوة.</p>
     <div class="trust-badges"><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2" stroke="#3fb950" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#3fb950" stroke-width="2"/></svg>اتصال مشفّر SSL</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3z" stroke="#3fb950" stroke-width="2"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke="#3fb950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>كودك لا يُستخدم لتدريب الذكاء الاصطناعي</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#3fb950" stroke-width="2"/><path d="M8.5 12.5l2.5 2.5 4.5-5.5" stroke="#3fb950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>ضمان استرداد خلال 14 يوماً</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="#3fb950" stroke-width="2"/><path d="M4 21c0-4 3.5-6.5 8-6.5s8 2.5 8 6.5" stroke="#3fb950" stroke-width="2" stroke-linecap="round"/></svg>دعم بشري حقيقي</span></div>
 
     <div class="terminal rise rise-3">
