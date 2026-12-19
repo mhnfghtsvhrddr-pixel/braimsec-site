@@ -1,8 +1,34 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Verify Certificate — BraimSec</title></head>
 <body style="font-family:sans-serif;background:#0b1220;color:#e8eef7;text-align:center;padding:50px">
-<h1>🛡️ BraimSec Certificate Verification</h1><div id="r"></div>
+<h1>🛡️ BraimSec Certificate Verification</h1><div id="r">Checking…</div>
 <script>
+// Certificates issued by the platform verify against the public API
+// (GET https://api.braimsec.world/api/verify/<cert_number>).
+// BS-2026-1219-001 predates the automatic system (manual prototype,
+// 2026-12-19) and is kept here statically so its QR/link keeps working.
 const certs={"BS-2026-1219-001":{owner:"Mahmoud Al-Khalaf",scope:"braimsec.world / api.braimsec.world",scan:"19 December 2026",issued:"19 December 2026",valid:"19 March 2027",engine:"BraimSec AI Engine v1.0",result:"No critical/high findings; 2 low findings"}};
-const c=new URLSearchParams(location.search).get("cert");const d=certs[c];
-document.getElementById("r").innerHTML=d?`<h2>✅ Valid certificate ${c}</h2><p>Owner: ${d.owner}<br>Scope: ${d.scope}<br>Scan: ${d.scan} · Issued: ${d.issued} · Valid until: ${d.valid}<br>Engine: ${d.engine}<br>${d.result}</p>`:"<h2>❌ Certificate not found</h2>";
+const c=new URLSearchParams(location.search).get("cert");
+const el=document.getElementById("r");
+function esc(s){const d=document.createElement("div");d.textContent=String(s??"");return d.innerHTML;}
+function showStatic(d){
+  el.innerHTML=`<h2>✅ Valid certificate ${esc(c)}</h2><p>Owner: ${esc(d.owner)}<br>Scope: ${esc(d.scope)}<br>Scan: ${esc(d.scan)} · Issued: ${esc(d.issued)} · Valid until: ${esc(d.valid)}<br>Engine: ${esc(d.engine)}<br>${esc(d.result)}</p>`;
+}
+function showApi(d){
+  const icon=d.valid?"✅":(d.status==="revoked"?"❌":"⌛");
+  const f=d.findings||{};
+  el.innerHTML=`<h2>${icon} Certificate ${esc(d.cert_number)} — ${esc(d.status)}</h2>`+
+    `<p>Organization: ${esc(d.organization)}<br>Owner: ${esc(d.owner)}<br>`+
+    `Scope: ${esc(d.scope_type)} — ${esc(d.scope_target)}<br>`+
+    `Scan: ${esc((d.scan_date||"").slice(0,10))} · Issued: ${esc((d.issued_at||"").slice(0,10))} · Valid until: ${esc((d.expires_at||"").slice(0,10))}<br>`+
+    `Engine: ${esc(d.engine_version)}<br>`+
+    `Findings: ${esc(f.critical??0)} critical · ${esc(f.high??0)} high · ${esc(f.medium??0)} medium · ${esc(f.low??0)} low</p>`+
+    `<p><a style="color:#22d3ee" href="${esc(d.certificate_url)}">View certificate</a></p>`;
+}
+if(c&&certs[c]){showStatic(certs[c]);}
+else if(c&&/^BS-\d{4}-\d{4}-\d{3,}$/.test(c)){
+  fetch("https://api.braimsec.world/api/verify/"+encodeURIComponent(c))
+    .then(r=>{if(!r.ok)throw new Error(r.status);return r.json();})
+    .then(showApi)
+    .catch(()=>{el.innerHTML="<h2>❌ Certificate not found</h2>";});
+}else{el.innerHTML="<h2>❌ Certificate not found</h2>";}
 </script></body></html>
