@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Verify Certificate — BraimSec</title><meta name="description" content="Verify a BraimSec security certificate by its public number."><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><link rel="stylesheet" href="assets/style.css"><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
 <meta property="og:title" content="Verify Certificate — BraimSec">
 <meta property="og:description" content="Verify a BraimSec security certificate by its public number.">
 <meta property="og:type" content="website">
@@ -34,7 +34,7 @@ function showApi(d){
     `Scan: ${esc((d.scan_date||"").slice(0,10))} · Issued: ${esc((d.issued_at||"").slice(0,10))} · Valid until: ${esc((d.expires_at||"").slice(0,10))}<br>`+
     `Engine: ${esc(d.engine_version)}<br>`+
     `Findings: ${esc(f.critical??0)} critical · ${esc(f.high??0)} high · ${esc(f.medium??0)} medium · ${esc(f.low??0)} low</p>`+
-    `<p><a style="color:#3fb950" href="${esc(d.certificate_url)}">View certificate</a></p>`;
+    `<p><a style="color:#22d3ee" href="${esc(d.certificate_url)}">View certificate</a></p>`;
 }
 if(c&&certs[c]){showStatic(certs[c]);}
 else if(c&&/^BS-\d{4}-\d{4}-\d{3,}$/.test(c)){
@@ -43,4 +43,4 @@ else if(c&&/^BS-\d{4}-\d{4}-\d{3,}$/.test(c)){
     .then(showApi)
     .catch(()=>{el.innerHTML="<h2>❌ Certificate not found</h2>";});
 }else{el.innerHTML="<h2>❌ Certificate not found</h2>";}
-</script><footer><div class="wrap"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="index.html">Braim<span>Sec</span></a><p>Welcome to BraimSec — code security scanning minus the noise, for developers and teams.</p></div><div><h3>Platform</h3><ul><li><a href="index.html">Home</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="https://api.braimsec.world/trial">Free trial</a></li><li><a href="why.html">Why BraimSec</a></li><li><a href="badge.html">Verified badge</a></li></ul></div><div><h3>Support</h3><ul><li><a href="docs.html">Documentation</a></li><li><a href="status.html">Service status</a></li><li><a href="news.html">News</a></li><li><a href="press.html">Press</a></li><li><a href="changelog.html">Changelog</a></li></ul></div><div><h3>Policies & contact</h3><ul><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li><li><a href="refunds.html">Refunds & cancellation</a></li><li><a href="mailto:support@braimsec.world">support@braimsec.world</a></li><li><a href="https://wa.me/96176084582">WhatsApp</a></li></ul></div></div><div class="footer-bottom"><p>© 2026 Braim. All rights reserved.</p><p><a href="mailto:support@braimsec.world">support@braimsec.world</a> · <a href="https://wa.me/96176084582" target="_blank" rel="noopener">WhatsApp</a></p></div></div></footer></body></html>
+</script></body></html>
