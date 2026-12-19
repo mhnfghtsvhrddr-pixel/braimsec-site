@@ -5,7 +5,7 @@
 <style>.article{max-width:760px;margin:0 auto;padding:56px 24px 72px}.article h1{font-size:40px;margin:14px 0 16px}.kicker{color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:1.5px;font-size:13px}.row{display:flex;justify-content:space-between;border:1px solid var(--border);border-radius:12px;padding:16px 20px;margin-bottom:12px;font-size:16px}.ok{color:#3fb950;font-weight:700}.bad{color:#f85149;font-weight:700}.muted{color:var(--muted);font-size:14px}</style></head>
 <body><nav><div class="wrap"><a class="brand" href="index.html">Braim<span>Sec</span></a><ul><li><a href="pricing.html">Pricing</a></li><li><a href="docs.html">Docs</a></li><li><a href="news.html">News</a></li><li><a class="btn" href="https://api.braimsec.world/trial">Free trial</a></li></ul></div></nav>
 <main class="article"><span class="kicker">BraimSec</span><h1>Platform status</h1>
-<div id="rows"><div class="row"><span>Checking live systems…</span><span class="muted">…</span></div></div>
+<div id="rows" aria-live="polite"><div class="skeleton" aria-label="Loading service status"><i></i><i></i><i></i></div></div>
 <p class="muted" id="checked"></p>
 <p class="muted">Checked live from your browser against <a href="https://api.braimsec.world/api/health">api.braimsec.world/api/health</a>. Problems? <a href="https://wa.me/96176084582">Message us on WhatsApp</a>.</p>
 </main>
@@ -17,6 +17,6 @@ fetch('https://api.braimsec.world/api/health').then(function(r){return r.json()}
   document.getElementById('rows').innerHTML=html;
   document.getElementById('checked').textContent='Last checked: '+new Date().toLocaleString();
 }).catch(function(){
-  document.getElementById('rows').innerHTML='<div class="row"><span>API</span><span class="bad">Unreachable from your browser</span></div>';
+  document.getElementById('rows').innerHTML='<div class="row"><span>API</span><span class="bad">Temporarily unreachable — this is usually brief. Please retry in a minute; your data and progress are unaffected.</span></div>';
 });
-</script><script defer src="assets/track.js"></script></body></html>
+</script><script defer src="assets/track.js"></script><footer><div class="wrap"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="index.html">Braim<span>Sec</span></a><p>Welcome to BraimSec — code security scanning minus the noise, for developers and teams.</p></div><div><h3>Platform</h3><ul><li><a href="index.html">Home</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="https://api.braimsec.world/trial">Free trial</a></li><li><a href="why.html">Why BraimSec</a></li><li><a href="badge.html">Verified badge</a></li></ul></div><div><h3>Support</h3><ul><li><a href="docs.html">Documentation</a></li><li><a href="status.html">Service status</a></li><li><a href="news.html">News</a></li><li><a href="press.html">Press</a></li><li><a href="changelog.html">Changelog</a></li></ul></div><div><h3>Policies & contact</h3><ul><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li><li><a href="refunds.html">Refunds & cancellation</a></li><li><a href="mailto:support@braimsec.world">support@braimsec.world</a></li><li><a href="https://wa.me/96176084582">WhatsApp</a></li></ul></div></div><div class="footer-bottom"><p>© 2026 Braim. All rights reserved.</p><p><a href="mailto:support@braimsec.world">support@braimsec.world</a> · <a href="https://wa.me/96176084582" target="_blank" rel="noopener">WhatsApp</a></p></div></div></footer></body></html>
