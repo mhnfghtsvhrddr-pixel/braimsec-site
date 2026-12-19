@@ -50,7 +50,7 @@ window.addEventListener("load", function() {
 
 <header class="hero">
   <div class="wrap">
-    <span class="badge rise">7-day free trial — no card required</span>
+    <p class="welcome rise">Welcome to BraimSec</p><span class="badge rise">7-day free trial — no card required</span>
     <h1 class="rise rise-1">Code security scanning,<br><span class="grad">minus the noise.</span></h1>
     <p class="sub rise rise-2">BraimSec scans your Python and JavaScript/TypeScript code with a deterministic detection engine, then an AI triage layer separates real vulnerabilities from false alarms — so your team fixes what matters.</p>
     <form class="hero-scan rise rise-3" action="https://api.braimsec.world/trial" method="get" data-track="hero-repo-scan">
@@ -86,11 +86,11 @@ window.addEventListener("load", function() {
     })();
     </script>
     <div class="cta rise rise-3">
-      <a class="btn btn-ghost" href="https://api.braimsec.world/trial"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Or open the trial page</a>
-      <a class="btn btn-ghost" href="pricing.html">See pricing</a>
+      <a class="btn btn-cta" href="https://api.braimsec.world/trial"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Try now — free trial</a>
+      <a class="btn btn-ghost" href="#features">See features</a><a class="btn btn-ghost" href="pricing.html">See pricing</a>
     </div>
     <p class="cta-note rise rise-3">Paste a public GitHub or GitLab repo and get a free security scan summary — no signup, no card. Questions? Message us on WhatsApp and we'll walk you through it.</p>
-    <div class="trust-badges"><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2" stroke="#3fb950" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#3fb950" stroke-width="2"/></svg>SSL encrypted connection</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3z" stroke="#3fb950" stroke-width="2"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke="#3fb950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Your code never trains AI models</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#3fb950" stroke-width="2"/><path d="M8.5 12.5l2.5 2.5 4.5-5.5" stroke="#3fb950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>14-day money-back guarantee</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="#3fb950" stroke-width="2"/><path d="M4 21c0-4 3.5-6.5 8-6.5s8 2.5 8 6.5" stroke="#3fb950" stroke-width="2" stroke-linecap="round"/></svg>Real human support</span></div>
+    <div class="trust-badges"><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2" stroke="#3fb950" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#3fb950" stroke-width="2"/></svg>Encrypted connection (HTTPS)</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3z" stroke="#3fb950" stroke-width="2"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke="#3fb950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Your code never trains AI models</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#3fb950" stroke-width="2"/><path d="M8.5 12.5l2.5 2.5 4.5-5.5" stroke="#3fb950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>14-day money-back guarantee</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="#3fb950" stroke-width="2"/><path d="M4 21c0-4 3.5-6.5 8-6.5s8 2.5 8 6.5" stroke="#3fb950" stroke-width="2" stroke-linecap="round"/></svg>Real human support</span></div><p class="secure-note">What “encrypted” means here: your browser talks to BraimSec over HTTPS (TLS), so the repo URL and results cannot be read on the network. Submitted code is deleted after the scan; only the findings summary (and your email, if you leave it) is kept.</p>
 
     <div class="terminal rise rise-3">
       <div class="term-bar"><i></i><i></i><i></i><span>braimsec — scan session</span></div>
@@ -100,7 +100,7 @@ window.addEventListener("load", function() {
   </div>
 </header>
 
-<section class="block">
+<section class="block" id="features">
   <div class="wrap">
     <h2>The problem with traditional scanners</h2>
     <p class="lead">Most SAST tools drown teams in findings. Developers learn to ignore the scanner, and real vulnerabilities hide in the noise. BraimSec was built to fix the signal, not just add more of it.</p>
@@ -216,7 +216,7 @@ window.addEventListener("load", function() {
   </div>
 </section>
 
-<section class="block">
+<section class="block" id="faq">
   <div class="wrap">
     <h2>Frequently asked questions</h2>
     <div class="faq">
@@ -237,6 +237,10 @@ window.addEventListener("load", function() {
         <p>Yes — every plan includes a 7-day free trial, and you can <a href="https://api.braimsec.world/trial">run a free trial scan</a> right now, no card required. Questions? <a href="https://wa.me/96176084582?text=Hi%20BraimSec%21%20I%27d%20like%20to%20get%20started.%20How%20do%20I%20subscribe%3F" target="_blank" rel="noopener">message us on WhatsApp</a> and we'll help you get started. See <a href="pricing.html">pricing</a> and our <a href="refunds.html">Refund Policy</a>.</p>
       </details>
       <details>
+        <summary>How do I cancel instantly?</summary>
+        <p>One step: open the dashboard, Billing tab, press “Cancel subscription”. It takes effect immediately — no card is taken for the trial, so nothing is charged. Access continues until the trial/period ends, then free quotas apply and your data is kept. Deleting your account and data is also available in the same tab.</p>
+      </details>
+      <details>
         <summary>Do you offer on-premise deployment?</summary>
         <p>On-premise is on the roadmap for enterprise customers. <a href="mailto:support@braimsec.world?subject=On-premise%20inquiry">Talk to us</a> if you need it.</p>
       </details>
@@ -244,23 +248,7 @@ window.addEventListener("load", function() {
   </div>
 </section>
 
-<footer>
-  <div class="wrap">
-    <div class="trust-badges"><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2" stroke="#3fb950" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#3fb950" stroke-width="2"/></svg>SSL encrypted connection</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3z" stroke="#3fb950" stroke-width="2"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke="#3fb950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Your code never trains AI models</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#3fb950" stroke-width="2"/><path d="M8.5 12.5l2.5 2.5 4.5-5.5" stroke="#3fb950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>14-day money-back guarantee</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="#3fb950" stroke-width="2"/><path d="M4 21c0-4 3.5-6.5 8-6.5s8 2.5 8 6.5" stroke="#3fb950" stroke-width="2" stroke-linecap="round"/></svg>Real human support</span></div>
-    <p>© 2026 Braim. All rights reserved.</p>
-    <div class="links">
-      <a href="https://wa.me/96176084582?text=Hi%20BraimSec%21%20I%27d%20like%20to%20get%20started.%20How%20do%20I%20subscribe%3F" target="_blank" rel="noopener">WhatsApp us</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="mailto:support@braimsec.world">Contact us</a>
-    </div>
-    <div class="links">
-      <a href="changelog.html">Changelog</a>
-      <a href="terms.html">Terms</a>
-      <a href="refunds.html">Refunds</a>
-    </div>
-  </div>
-</footer>
+<footer><div class="wrap"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="index.html">Braim<span>Sec</span></a><p>Welcome to BraimSec — code security scanning minus the noise, for developers and teams.</p></div><div><h3>Platform</h3><ul><li><a href="index.html">Home</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="https://api.braimsec.world/trial">Free trial</a></li><li><a href="why.html">Why BraimSec</a></li><li><a href="badge.html">Verified badge</a></li></ul></div><div><h3>Support</h3><ul><li><a href="docs.html">Documentation</a></li><li><a href="status.html">Service status</a></li><li><a href="news.html">News</a></li><li><a href="press.html">Press</a></li><li><a href="changelog.html">Changelog</a></li></ul></div><div><h3>Policies & contact</h3><ul><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li><li><a href="refunds.html">Refunds & cancellation</a></li><li><a href="mailto:support@braimsec.world">support@braimsec.world</a></li><li><a href="https://wa.me/96176084582">WhatsApp</a></li></ul></div></div><div class="footer-bottom"><p>© 2026 Braim. All rights reserved.</p><p><a href="mailto:support@braimsec.world">support@braimsec.world</a> · <a href="https://wa.me/96176084582" target="_blank" rel="noopener">WhatsApp</a></p></div></div></footer>
 
 <script>
 (function () {
