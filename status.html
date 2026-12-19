@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Status — BraimSec</title><meta name="description" content="Live status of the BraimSec platform: API, database, worker and trial.">
+<link rel="stylesheet" href="assets/style.css"><link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<style>.article{max-width:760px;margin:0 auto;padding:56px 24px 72px}.article h1{font-size:40px;margin:14px 0 16px}.kicker{color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:1.5px;font-size:13px}.row{display:flex;justify-content:space-between;border:1px solid var(--border);border-radius:12px;padding:16px 20px;margin-bottom:12px;font-size:16px}.ok{color:#3fb950;font-weight:700}.bad{color:#f85149;font-weight:700}.muted{color:var(--muted);font-size:14px}</style></head>
+<body><nav><div class="wrap"><a class="brand" href="index.html">Braim<span>Sec</span></a><ul><li><a href="pricing.html">Pricing</a></li><li><a href="docs.html">Docs</a></li><li><a href="news.html">News</a></li><li><a class="btn" href="https://api.braimsec.world/trial">Free trial</a></li></ul></div></nav>
+<main class="article"><span class="kicker">BraimSec</span><h1>Platform status</h1>
+<div id="rows"><div class="row"><span>Checking live systems…</span><span class="muted">…</span></div></div>
+<p class="muted" id="checked"></p>
+<p class="muted">Checked live from your browser against <a href="https://api.braimsec.world/api/health">api.braimsec.world/api/health</a>. Problems? <a href="https://wa.me/96176084582">Message us on WhatsApp</a>.</p>
+</main>
+<script>
+fetch('https://api.braimsec.world/api/health').then(function(r){return r.json()}).then(function(d){
+  var names={database:'Database',broker:'Job broker',worker:'Scan worker'};
+  var html='<div class="row"><span>API</span><span class="'+(d.status==='ok'?'ok':'bad')+'">'+(d.status==='ok'?'Operational':'Degraded')+'</span></div>';
+  Object.keys(names).forEach(function(k){var v=(d.checks||{})[k];html+='<div class="row"><span>'+names[k]+'</span><span class="'+(v==='ok'?'ok':'bad')+'">'+(v==='ok'?'Operational':(v||'Unknown'))+'</span></div>';});
+  document.getElementById('rows').innerHTML=html;
+  document.getElementById('checked').textContent='Last checked: '+new Date().toLocaleString();
+}).catch(function(){
+  document.getElementById('rows').innerHTML='<div class="row"><span>API</span><span class="bad">Unreachable from your browser</span></div>';
+});
+</script></body></html>
