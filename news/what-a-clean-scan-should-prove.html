@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What a clean security scan should prove — BraimSec</title><meta name="description" content="Scope, methodology, dates, and expiry: the information a security certificate must show to mean anything.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg"><style>
+.article{max-width:760px;margin:0 auto;padding:56px 24px 72px}
+.article h1{font-size:40px;line-height:1.15;letter-spacing:-1px;margin:14px 0 16px}
+.article h2{font-size:24px;margin:34px 0 10px}
+.article p,.article li{color:var(--muted);font-size:17px;line-height:1.75}
+.article ul{padding-left:22px}
+.meta{color:var(--muted);font-size:14px}
+.kicker{color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:1.5px;font-size:13px}
+.cta-box{border:1px solid var(--border);border-radius:14px;padding:24px;margin-top:40px}
+.news-card{border:1px solid var(--border);border-radius:14px;padding:24px;margin-bottom:18px}
+.news-card h2{margin:6px 0 8px;font-size:24px}
+</style></head>
+<body><nav><div class="wrap"><a class="brand" href="../index.html">Braim<span>Sec</span></a><ul>
+<li><a href="../index.html#how">How it works</a></li><li><a href="../pricing.html">Pricing</a></li>
+<li><a href="../docs.html">Docs</a></li><li><a href="../news.html">News</a></li>
+<li><a class="btn" href="https://api.braimsec.world/trial">Free trial</a></li></ul></div></nav><main class="article"><span class="kicker">Methodology</span><h1>What a clean security scan should prove</h1>
+<p class="meta">19 December 2026 · BraimSec team</p>
+<p>"Scanned and secure" is easy to claim and hard to check. A security certificate only means something if a stranger can answer four questions from it: what was scanned, how, when, and until when the result holds.</p>
+<h2>The four questions</h2>
+<ul><li><strong>Scope.</strong> A website, an API, or source code — and exactly which target. A clean homepage says nothing about the API behind it.</li>
+<li><strong>Methodology.</strong> Which engine and version ran, and what severity threshold had to be met. BraimSec certificates require zero critical and zero high findings.</li>
+<li><strong>Dates.</strong> Scan date and issue date, stated plainly. Security decays; code changes.</li>
+<li><strong>Expiry.</strong> BraimSec certificates expire after 90 days and must be renewed by re-scan. An old certificate shows as expired, not quietly valid forever.</li></ul>
+<h2>Verification, not trust</h2>
+<p>Every BraimSec certificate carries a unique number and a QR code linking to a public verification page with the owner, scope, dates, engine version, and findings summary. For example, our own certificate <a href="https://api.braimsec.world/verify/BS-2026-1219-001">BS-2026-1219-001</a> is public.</p>
+<p>And the limit, stated plainly: a BraimSec certificate is issued by BraimSec based on our scan. It is not a government certification or external audit. What it proves is specific and checkable — which is the point.</p><div class="cta-box"><h2>Try BraimSec free</h2>
+<p>Paste a public GitHub or GitLab repository and get a free scan summary — no signup, no card. Full plans start at $10/month with a 7-day free trial.</p>
+<p><a class="btn" href="https://api.braimsec.world/trial">Scan free</a></p></div></main></body></html>
