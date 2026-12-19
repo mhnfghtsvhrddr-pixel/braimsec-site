@@ -10,7 +10,11 @@
 <meta property="og:description" content="BraimSec scans Python and JavaScript/TypeScript code with a deterministic engine, then an AI triage layer separates real vulnerabilities from false alarms.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://braimsec.world/">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://braimsec.world/assets/og-certificate.png">
+<meta name="twitter:image" content="https://braimsec.world/assets/og-certificate.png">
+<link rel="canonical" href="https://braimsec.world/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"BraimSec","applicationCategory":"SecurityApplication","operatingSystem":"Web","url":"https://braimsec.world/","offers":{"@type":"Offer","price":"10","priceCurrency":"USD"},"description":"AI-powered code security scanning with false-alarm triage and QR-verifiable security certificates."}</script>
 
 <link rel="stylesheet" href="assets/style.css">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -122,6 +126,19 @@ window.addEventListener("load", function() {
     <div class="honest">
       <strong>Our promise:</strong> We validate detection accuracy against independent holdout test sets before making performance claims — we would rather show you our misses than sell you a perfect score.
     </div>
+  </div>
+</section>
+
+<section class="block" id="certificates">
+  <div class="wrap">
+    <h2>Prove your scan is clean</h2>
+    <p class="lead">Every clean scan — zero critical and zero high findings — automatically earns a BraimSec security certificate: unique number, 90-day validity, and public QR verification anyone can check.</p>
+    <div class="grid3">
+      <div class="card"><span class="icon">🏅</span><h3>Automatic</h3><p>No paperwork. Pass the scan, get the certificate, share it with clients and partners.</p></div>
+      <div class="card"><span class="icon">🔗</span><h3>Verifiable</h3><p>Each certificate has a public verification page. Try ours: <a href="https://api.braimsec.world/verify/BS-2026-1219-001" target="_blank" rel="noopener">BS-2026-1219-001 ↗</a></p></div>
+      <div class="card"><span class="icon">🔄</span><h3>Always fresh</h3><p>Certificates expire after 90 days, so proof stays current — re-scan to renew.</p></div>
+    </div>
+    <p style="text-align:center; margin-top:24px;"><a class="btn btn-cta" href="https://api.braimsec.world/trial">Run your free scan</a></p>
   </div>
 </section>
 
