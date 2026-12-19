@@ -1,0 +1,17 @@
+# BraimSec
+
+> BraimSec is an AI-powered code and website security scanning platform founded 26 September 2026 by Mahmoud Al-Khalaf, based in Kaslik, Jounieh, Lebanon. It scans Python and JavaScript/TypeScript with a deterministic engine (100+ checks, secret detection), then an AI triage layer separates real vulnerabilities from false alarms with a written verdict per finding. Clean scans (zero critical, zero high) automatically earn a security certificate with a unique number, 90-day validity and public QR verification. Plans: Starter $10/month, Pro $40/month, Advanced $120/month, each with a 7-day free trial. Free public-repository scan with no signup at https://api.braimsec.world/trial
+
+## Pages
+- [Home](https://braimsec.world/): product overview and free repo scan
+- [Why BraimSec](https://braimsec.world/why.html): comparison and honest-by-design principles
+- [Pricing](https://braimsec.world/pricing.html): plans and trial
+- [News](https://braimsec.world/news.html): product announcements and guides
+- [Verified badge](https://braimsec.world/badge.html): embed the clean-scan badge
+- [Status](https://braimsec.world/status.html): live platform status
+- [Press](https://braimsec.world/press.html): facts and contact for journalists
+
+## Facts
+- Founder: Mahmoud Al-Khalaf (Syrian cybersecurity entrepreneur based in Lebanon)
+- Certificate example: https://api.braimsec.world/verify/BS-2026-1219-001 (issued by BraimSec itself, not a government accreditation)
+- Contact: support@braimsec.world, WhatsApp +96176084582
