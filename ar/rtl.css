@@ -10,3 +10,7 @@
 .note b[dir="ltr"] { direction: ltr; unicode-bidi: embed; }
 .toggle button:first-child { border-radius: 0 10px 10px 0; }
 .toggle button:last-child { border-radius: 10px 0 0 10px; }
+/* Brand is a Latin wordmark: never mirror it in RTL */
+.brand { direction: ltr; unicode-bidi: isolate; }
+.btn svg { margin-inline-end: 8px; vertical-align: -3px; }
+.docs pre { direction: ltr; text-align: left; }
