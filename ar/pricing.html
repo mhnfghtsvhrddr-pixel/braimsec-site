@@ -65,7 +65,9 @@ window.addEventListener("load", function() {
     <div class="grid3">
       <div class="card price-card">
         <h3>Starter</h3>
-        <div class="price"><span class="p-mo">$10</span><span class="p-yr" style="display:none;">$100</span><small class="per-mo">/شهرياً</small><small class="per-yr" style="display:none;">/سنوياً</small></div>
+        <div class="price" dir="ltr"><span class="p-mo">$10</span><span class="p-yr" style="display:none;">$100</span><small class="per-mo">/month</small><small class="per-yr" style="display:none;">/year</small></div>
+        <p class="price-note note-mo">أو <span dir="ltr">$100</span> سنوياً — توفير <span dir="ltr">$20</span> (شهران مجاناً)</p>
+        <p class="price-note note-yr" style="display:none;">توفير <span dir="ltr">$20</span> مقارنة بالدفع الشهري — شهران مجاناً</p>
         <p class="per">للمطورين الأفراد.</p>
         <ul>
           <li>100 فحص / شهرياً</li>
@@ -81,7 +83,9 @@ window.addEventListener("load", function() {
       <div class="card price-card pop">
         <span class="pop-tag">الموصى بها</span>
         <h3>Pro</h3>
-        <div class="price"><span class="p-mo">$40</span><span class="p-yr" style="display:none;">$400</span><small class="per-mo">/شهرياً</small><small class="per-yr" style="display:none;">/سنوياً</small></div>
+        <div class="price" dir="ltr"><span class="p-mo">$40</span><span class="p-yr" style="display:none;">$400</span><small class="per-mo">/month</small><small class="per-yr" style="display:none;">/year</small></div>
+        <p class="price-note note-mo">أو <span dir="ltr">$400</span> سنوياً — توفير <span dir="ltr">$80</span> (شهران مجاناً)</p>
+        <p class="price-note note-yr" style="display:none;">توفير <span dir="ltr">$80</span> مقارنة بالدفع الشهري — شهران مجاناً</p>
         <p class="per">للفرق التي تشحن كوداً إنتاجياً.</p>
         <ul>
           <li>1,000 فحص / شهرياً</li>
@@ -96,7 +100,9 @@ window.addEventListener("load", function() {
 
       <div class="card price-card">
         <h3>Advanced</h3>
-        <div class="price"><span class="p-mo">$120</span><span class="p-yr" style="display:none;">$1,200</span><small class="per-mo">/شهرياً</small><small class="per-yr" style="display:none;">/سنوياً</small></div>
+        <div class="price" dir="ltr"><span class="p-mo">$120</span><span class="p-yr" style="display:none;">$1,200</span><small class="per-mo">/month</small><small class="per-yr" style="display:none;">/year</small></div>
+        <p class="price-note note-mo">أو <span dir="ltr">$1,200</span> سنوياً — توفير <span dir="ltr">$240</span> (شهران مجاناً)</p>
+        <p class="price-note note-yr" style="display:none;">توفير <span dir="ltr">$240</span> مقارنة بالدفع الشهري — شهران مجاناً</p>
         <p class="per">للمؤسسات ذات متطلبات الامتثال.</p>
         <ul>
           <li>10,000 فحص / شهرياً</li>
@@ -189,6 +195,8 @@ function setBilling(mode) {
   document.querySelectorAll('.p-yr').forEach(e => e.style.display = mo ? 'none' : '');
   document.querySelectorAll('.per-mo').forEach(e => e.style.display = mo ? '' : 'none');
   document.querySelectorAll('.per-yr').forEach(e => e.style.display = mo ? 'none' : '');
+  document.querySelectorAll('.note-mo').forEach(e => e.style.display = mo ? '' : 'none');
+  document.querySelectorAll('.note-yr').forEach(e => e.style.display = mo ? 'none' : '');
   var cycle = mo ? 'شهري' : 'سنوي';
   var names = { starter: 'Starter', pro: 'Pro', advanced: 'Advanced' };
   ['starter','pro','advanced'].forEach(function(t){
