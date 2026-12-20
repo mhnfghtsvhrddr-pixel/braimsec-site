@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BraimSec benchmark — measured detection, published misses</title><meta name="description" content="BraimSec detection benchmark on a 48-sample hand-labeled corpus: recall, precision and false-alarm rate vs raw Semgrep, with methodology and limits.">
+<link rel="stylesheet" href="assets/style.css"><link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<style>.article{max-width:820px;margin:0 auto;padding:56px 24px 72px}.article h1{font-size:38px;line-height:1.15;margin:14px 0 16px}.article h2{font-size:24px;margin:34px 0 10px}.article p,.article li{color:var(--muted);font-size:17px;line-height:1.75}.kicker{color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:1.5px;font-size:13px}.cta-box{border:1px solid var(--border);border-radius:14px;padding:24px;margin-top:40px}.tbl{overflow-x:auto}table{width:100%;border-collapse:collapse;margin:18px 0;min-width:640px}th,td{border:1px solid var(--border);padding:10px;text-align:left;font-size:15px}th{background:#0d1420}code{font-family:'JetBrains Mono',monospace;font-size:14px;word-break:break-all}</style><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<meta property="og:title" content="BraimSec benchmark — measured detection, published misses">
+<meta property="og:description" content="48 hand-labeled samples, recall 87.5%, false-alarm rate 41.7% at file level. Methodology, comparison with raw Semgrep, and honest limits.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://braimsec.world/benchmark.html">
+<meta property="og:image" content="https://braimsec.world/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://braimsec.world/assets/og.jpg">
+</head><body><nav><div class="wrap"><a class="brand" href="index.html">Braim<span>Sec</span></a><ul><li><a href="index.html#how">How it works</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="docs.html">Docs</a></li><li><a href="news.html">News</a></li><li><a class="btn" href="https://api.braimsec.world/trial">Free trial</a></li></ul></div></nav>
+<main class="article"><span class="kicker">Benchmark</span><h1>Measured detection — including our misses</h1>
+<p>Run on <strong>20 December 2026</strong> against a hand-labeled corpus of <strong>48 samples</strong>: 24 with one planted, documented vulnerability each and 24 hardened counterparts (Python 24, JavaScript 18, TypeScript 6). Categories: SQL injection, XSS, command injection, eval, path traversal, SSRF, unsafe deserialization/YAML, weak crypto, weak randomness, hardcoded secrets, debug mode.</p>
+<h2>Results — BraimSec full engine</h2>
+<p>Production scan path: Semgrep registry rules scoped by language + BraimSec custom rule packs + gitleaks secret scanning. 68 findings total.</p>
+<div class="tbl"><table><tr><th>Language</th><th>Samples</th><th>Detected (TP)</th><th>Missed (FN)</th><th>False alarms (FP)</th><th>Clean (TN)</th><th>Recall</th><th>Precision</th><th>False-alarm rate</th></tr><tr><td>Python</td><td>24</td><td>11</td><td>1</td><td>3</td><td>9</td><td>91.7%</td><td>78.6%</td><td>25.0%</td></tr><tr><td>JavaScript</td><td>18</td><td>8</td><td>1</td><td>6</td><td>3</td><td>88.9%</td><td>57.1%</td><td>66.7%</td></tr><tr><td>TypeScript</td><td>6</td><td>2</td><td>1</td><td>1</td><td>2</td><td>66.7%</td><td>66.7%</td><td>33.3%</td></tr><tr><td>All</td><td>48</td><td>21</td><td>3</td><td>10</td><td>14</td><td>87.5%</td><td>67.7%</td><td>41.7%</td></tr></table></div>
+<h2>Fair comparison — raw Semgrep alone</h2>
+<p>Same corpus, same registry rules (<code>semgrep --config auto</code>), no BraimSec packs, no gitleaks. 59 findings total. The difference isolates what the extra packs and secret scanning add — in this run, one more detected sample (the hardcoded Python secret, caught by gitleaks) and no extra false alarms.</p>
+<div class="tbl"><table><tr><th>Language</th><th>Samples</th><th>Detected (TP)</th><th>Missed (FN)</th><th>False alarms (FP)</th><th>Clean (TN)</th><th>Recall</th><th>Precision</th><th>False-alarm rate</th></tr><tr><td>Python</td><td>24</td><td>10</td><td>2</td><td>3</td><td>9</td><td>83.3%</td><td>76.9%</td><td>25.0%</td></tr><tr><td>JavaScript</td><td>18</td><td>8</td><td>1</td><td>6</td><td>3</td><td>88.9%</td><td>57.1%</td><td>66.7%</td></tr><tr><td>TypeScript</td><td>6</td><td>2</td><td>1</td><td>1</td><td>2</td><td>66.7%</td><td>66.7%</td><td>33.3%</td></tr><tr><td>All</td><td>48</td><td>20</td><td>4</td><td>10</td><td>14</td><td>83.3%</td><td>66.7%</td><td>41.7%</td></tr></table></div>
+<h2>False alarms vs missed vulnerabilities</h2><svg viewBox="0 0 560 340" role="img" aria-label="False positive rate versus false negative rate" style="width:100%;height:auto;background:#0d1420;border:1px solid var(--border);border-radius:12px">
+<line x1="60" y1="300" x2="540" y2="300" stroke="#334155"/><line x1="60" y1="20" x2="60" y2="300" stroke="#334155"/>
+<rect x="60" y="272" width="48" height="28" fill="#22d3ee" opacity="0.12"/>
+<text x="64" y="266" fill="#94a3b8" font-size="11">both under 10%</text>
+<circle cx="260" cy="253" r="7" fill="#f59e0b"/><text x="272" y="257" fill="#e2e8f0" font-size="13">Raw Semgrep</text>
+<circle cx="260" cy="265" r="7" fill="#22d3ee"/><text x="272" y="269" fill="#e2e8f0" font-size="13">BraimSec</text>
+<text x="300" y="330" fill="#94a3b8" font-size="12" text-anchor="middle">False positive rate on safe samples (%) — lower is better</text>
+<text x="18" y="160" fill="#94a3b8" font-size="12" text-anchor="middle" transform="rotate(-90 18 160)">Missed vulnerabilities (%)</text>
+</svg>
+<p>Neither tool reaches the shaded corner (both rates under 10%) on this corpus. We publish that instead of hiding it.</p>
+<h2>What we missed, and what false-alarmed</h2>
+<p>Missed by BraimSec: <code>vuln_weak_random.py</code>, <code>vuln_js_weak_random.js</code> (predictable PRNG tokens), <code>vuln_ts_sqli.ts</code> (template-literal SQL in TypeScript).</p>
+<p>False alarms on safe samples (10 of 24): mostly audit-style rules — Express CSRF-middleware checks on small samples, direct-response-write and raw-HTML rules firing despite escaping, SSRF rules firing despite an allowlist, and an eval rule on the developer's own startup script. File-level scoring counts any finding in a safe file as a false alarm, including audit findings unrelated to the planted category. That is the harshest reasonable reading, and it is the one we publish.</p>
+<h2>Methodology</h2>
+<ul>
+<li>Ground truth: each vulnerable sample documents its flaw and sink line in <code>benchmark/ground-truth.json</code>; each safe sample is the hardened counterpart pattern.</li>
+<li>Scoring is file-level: a sample is detected if the tool reports at least one finding in that file. Recall = TP/(TP+FN); precision = TP/(TP+FP); false-alarm rate = FP/(FP+TN) over safe samples.</li>
+<li>Versions: Semgrep 1.178.0, gitleaks 8.28.0, Python 3.12.3, BraimSec engine 0.1.0.</li>
+<li>SCA was not exercised: the corpus contains no dependency manifests.</li>
+<li>Reproduce with one command from the repository: <code>python3 benchmark/run_ground_truth.py</code> (needs <code>SEMGREP_BIN</code>/<code>GITLEAKS_BIN</code> if not on PATH). It rewrites <code>benchmark/results.json</code>.</li>
+</ul>
+<h2>AI triage — not measured here</h2>
+<p>BraimSec's AI layer reviews findings and rejects false alarms with a written verdict, but no AI provider key was configured for this run, so the layer did not execute and <strong>we claim no before/after AI numbers</strong>. When it is measured on this same corpus, the results will be added here with the model and date named.</p>
+<h2>Limits — read before quoting</h2>
+<ul>
+<li>48 small, planted samples written by us. This measures detection on known patterns, not performance on real-world codebases. Do not generalize these percentages.</li>
+<li>Safe samples are short; audit rules that need whole-app context (CSRF middleware, response handling) false-alarm more here than in a full application.</li>
+<li>One run, one day, pinned tool versions above. Registry rules change; rerunning later may move the numbers.</li>
+</ul>
+<div class="cta-box"><h2 style="margin-top:0">See it on your code</h2><p>Paste a public GitHub or GitLab repository and get a free scan summary.</p><p><a class="btn btn-cta" href="https://api.braimsec.world/trial">Scan free</a> <a class="btn btn-ghost" href="why.html">Why BraimSec</a></p></div>
+</main><script defer src="assets/track.js"></script></body></html>
