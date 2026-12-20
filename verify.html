@@ -18,12 +18,13 @@
 // (GET https://api.braimsec.world/api/verify/<cert_number>).
 // BS-2026-1219-001 predates the automatic system (manual prototype,
 // 2026-12-19) and is kept here statically so its QR/link keeps working.
-const certs={"BS-2026-1219-001":{owner:"Mahmoud Al-Khalaf",scope:"braimsec.world / api.braimsec.world",scan:"19 December 2026",issued:"19 December 2026",valid:"19 March 2027",engine:"BraimSec AI Engine v1.0",result:"No critical/high findings; 2 low findings"}};
+const certs={"BS-2026-1219-001":{owner:"Mahmoud Al-Khalaf",scope:"braimsec.world / api.braimsec.world",scan:"19 December 2026",issued:"19 December 2026",valid:"19 March 2027",engine:"BraimSec AI Engine v1.0",result:"No critical/high findings; 2 low findings",tools:"Owner attestation (manual review) — not an automated code scan"}};
 const c=new URLSearchParams(location.search).get("cert");
 const el=document.getElementById("r");
+const meaning=`<div style="max-width:640px;margin:24px auto;text-align:left;line-height:1.7;border:1px solid #26405e;border-radius:10px;padding:14px 18px"><h3 style="color:#22d3ee;margin:0 0 8px">What this certificate means</h3><p>This certificate reflects the result of one specific scan of the scope above, at the scan date shown. It does not mean the application is completely free of all vulnerabilities: new code, new dependencies and newly disclosed flaws can change the picture, which is why the certificate expires and a re-scan is due. Issued by BraimSec — a scan certificate, not external accreditation or government registration.</p><p dir="rtl" lang="ar">تعكس هذه الشهادة نتيجة فحص محدد للنطاق المذكور أعلاه وفي تاريخ الفحص المعروض، ولا تعني أن التطبيق خالٍ تماماً من جميع الثغرات: الكود الجديد والتبعيات الجديدة والثغرات المكتشفة لاحقاً قد تغيّر الصورة، ولهذا تنتهي صلاحية الشهادة ويلزم إعادة الفحص. الشهادة صادرة عن BraimSec — شهادة فحص، لا اعتماد خارجي ولا تسجيل حكومي.</p></div>`;
 function esc(s){const d=document.createElement("div");d.textContent=String(s??"");return d.innerHTML;}
 function showStatic(d){
-  el.innerHTML=`<h2>✅ Valid certificate ${esc(c)}</h2><p>Owner: ${esc(d.owner)}<br>Scope: ${esc(d.scope)}<br>Scan: ${esc(d.scan)} · Issued: ${esc(d.issued)} · Valid until: ${esc(d.valid)}<br>Engine: ${esc(d.engine)}<br>${esc(d.result)}</p>`;
+  el.innerHTML=`<h2>✅ Valid certificate ${esc(c)}</h2><p>Owner: ${esc(d.owner)}<br>Scope: ${esc(d.scope)}<br>Scan: ${esc(d.scan)} · Issued: ${esc(d.issued)} · Valid until: ${esc(d.valid)}<br>Engine: ${esc(d.engine)}<br>Tools used: ${esc(d.tools)}<br>${esc(d.result)}</p>`+meaning;
 }
 function showApi(d){
   const icon=d.valid?"✅":(d.status==="revoked"?"❌":"⌛");
@@ -33,7 +34,8 @@ function showApi(d){
     `Scope: ${esc(d.scope_type)} — ${esc(d.scope_target)}<br>`+
     `Scan: ${esc((d.scan_date||"").slice(0,10))} · Issued: ${esc((d.issued_at||"").slice(0,10))} · Valid until: ${esc((d.expires_at||"").slice(0,10))}<br>`+
     `Engine: ${esc(d.engine_version)}<br>`+
-    `Findings: ${esc(f.critical??0)} critical · ${esc(f.high??0)} high · ${esc(f.medium??0)} medium · ${esc(f.low??0)} low</p>`+
+    `Tools used: ${esc((d.tools||[]).join("; "))}<br>`+
+    `Findings: ${esc(f.critical??0)} critical · ${esc(f.high??0)} high · ${esc(f.medium??0)} medium · ${esc(f.low??0)} low</p>`+meaning+
     `<p><a style="color:#22d3ee" href="${esc(d.certificate_url)}">View certificate</a></p>`;
 }
 if(c&&certs[c]){showStatic(certs[c]);}
