@@ -14,3 +14,9 @@
 .brand { direction: ltr; unicode-bidi: isolate; }
 .btn svg { margin-inline-end: 8px; vertical-align: -3px; }
 .docs pre { direction: ltr; text-align: left; }
+
+/* Keep Latin prices readable without pulling them to the opposite edge. */
+.price { direction: ltr; text-align: right; unicode-bidi: isolate; }
+.hero p.sub, section.block p.lead, .price-note, .per, .card p, .card li {
+  unicode-bidi: plaintext;
+}
