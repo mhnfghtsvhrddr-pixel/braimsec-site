@@ -157,6 +157,32 @@ window.addEventListener("load", function() {
   </div>
 </section>
 
+
+<section class="block" id="sample-report">
+  <div class="wrap">
+    <h2>What a BraimSec report actually looks like</h2>
+    <p class="lead">A real finding from our own labeled test corpus — not a customer, not a mock-up. This is the level of detail every finding carries.</p>
+    <div class="report-card">
+      <div class="report-head">
+        <span class="sev sev-critical">CRITICAL</span>
+        <h3>SQL Injection — user input formatted into a raw SQL query</h3>
+      </div>
+      <p class="report-meta">File: <code dir="ltr">vuln_sqli.py</code> · Line 6 · Rule: <code dir="ltr">python.sqlalchemy.security.sqlalchemy-execute-raw-query</code></p>
+      <p class="report-fix">The engine flagged untrusted input concatenated into a raw SQL string: an attacker who controls <code dir="ltr">username</code> can change the query itself. Detected message: “Avoiding SQL string concatenation: untrusted input concatenated with raw SQL query can result in SQL Injection.”</p>
+      <div class="report-code"><code># flagged (line 6)
+query = "SELECT * FROM users WHERE username = '%s'" % username
+return conn.execute(query).fetchall()
+
+# recommended fix: parameterized query
+return conn.execute(
+    "SELECT * FROM users WHERE username = ?", (username,)
+).fetchall()</code></div>
+      <p class="report-fix"><strong>Recommendation:</strong> use a parameterized query (prepared statement) so user input is sent as data, never as SQL — then re-scan to confirm the finding is gone.</p>
+      <p class="report-scope"><strong>What was actually scanned:</strong> our hand-labeled benchmark corpus of 48 samples (24 planted-vulnerable, 24 hardened; Python, JavaScript, TypeScript) on 20 December 2026, with the production engine path — Semgrep 1.178.0 registry rules + BraimSec custom packs + gitleaks 8.28.0. Result: 21 of 24 planted vulnerabilities detected (87.5% recall), false alarms on 10 of 24 safe samples (41.7%). Small planted corpus, not a claim about your codebase — full methodology, misses and false alarms are published: <a href="benchmark.html">benchmark results</a>.</p>
+    </div>
+  </div>
+</section>
+
 <section class="block" id="certificates">
   <div class="wrap">
     <h2>Prove your scan is clean</h2>
