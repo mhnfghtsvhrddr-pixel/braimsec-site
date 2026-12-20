@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070b12">
+<title>التوثيق — BraimSec</title>
+<meta name="description" content="توثيق BraimSec بالعربية: افحص الكود عبر API، اقرأ النتائج وشرحها، واربط GitHub Actions وGitLab CI.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="rtl.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<meta property="og:title" content="التوثيق — BraimSec">
+<meta property="og:description" content="أمثلة برمجية حقيقية وشرح عربي لنتائج الفحص.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://braimsec.world/ar/docs.html">
+<meta property="og:image" content="https://braimsec.world/assets/og.jpg">
+</head>
+<body>
+<nav><div class="wrap"><a class="brand" href="index.html">Braim<span>Sec</span></a><ul><li><a href="index.html#how">كيف يعمل</a></li><li><a href="pricing.html">الأسعار</a></li><li><a href="docs.html">التوثيق</a></li><li><a href="../docs.html">English</a></li><li><a class="btn" href="https://api.braimsec.world/trial?lang=ar">تجربة مجانية</a></li></ul></div></nav>
+
+<div class="docs">
+  <h1>التوثيق</h1>
+  <p class="updated">مرجع API للمطورين · العنوان الأساسي: <code dir="ltr">https://api.braimsec.world</code></p>
+  <p class="lead">افحص الكود واقرأ النتائج وصدّرها برمجياً. كل ما تفعله اللوحة متاح عبر REST API بمفتاح API الخاص بك. الأمثلة التالية حقيقية وتعمل على API الحالي؛ استبدل <code dir="ltr">YOUR_API_KEY</code> بمفتاحك ولا تشاركه مع أحد.</p>
+
+  <h2>بداية سريعة — بلا تسجيل</h2>
+  <p>جرّب خط الفحص كاملاً بلا حساب عبر API التجربة: يفحص مستودع GitHub <strong>عاماً</strong> ويرجع ملخصاً وأهم 5 نتائج.</p>
+  <h3>1. ابدأ فحصاً تجريبياً</h3>
+  <pre dir="ltr"><code>curl -X POST https://api.braimsec.world/api/trial/scans \
+  -H 'Content-Type: application/json' \
+  -d '{"repo_url": "https://github.com/owner/repo"}'
+
+# {"scan_id": "a1b2c3d4e5f6", "status": "queued",
+#  "poll_url": "/api/trial/scans/a1b2c3d4e5f6"}</code></pre>
+  <h3>2. تابع النتيجة حتى تكتمل</h3>
+  <pre dir="ltr"><code>curl https://api.braimsec.world/api/trial/scans/a1b2c3d4e5f6
+
+# {"scan_id": "a1b2c3d4e5f6", "status": "done",
+#  "target": "github.com/owner/repo",
+#  "severity_summary": {"error": 2, "warning": 5},
+#  "total_findings": 7,
+#  "top_findings": [
+#    {"file": "app.py", "line": 12, "rule_id": "python.lang.security.audit",
+#     "severity": "error", "message": "Possible SQL injection"}
+#  ]}</code></pre>
+  <p>حالة <code dir="ltr">done</code> تعني اكتمل الفحص. <code dir="ltr">severity_summary</code> يعدّ النتائج حسب خطورة المحرك، وكل نتيجة تحمل الملف والسطر والقاعدة ورسالتها.</p>
+
+  <h2>المصادقة بمفتاح API</h2>
+  <p>أنشئ مفتاحاً من اللوحة (قسم مفاتيح API) وأرسله في ترويسة <code dir="ltr">X-API-Key</code> مع كل طلب. المفتاح يبدأ بـ<code dir="ltr">bs_</code> ويُعرض مرة واحدة عند إنشائه.</p>
+  <pre dir="ltr"><code>curl -H 'X-API-Key: YOUR_API_KEY' https://api.braimsec.world/api/me</code></pre>
+
+  <h2>فحص كودك</h2>
+  <p>ارفع أرشيفاً أو افحص مستودعاً مرتبطاً، ثم اقرأ النتائج المفصلة: كل ثغرة مع خطورتها وملفها وسطرها وسببها وخطوات إعادة إنتاج آمنة واقتراح إصلاح — والشرح متوفر بالعربية في اللوحة وفي API.</p>
+  <pre dir="ltr"><code>curl -X POST https://api.braimsec.world/api/scans \
+  -H 'X-API-Key: YOUR_API_KEY' \
+  -F 'file=@myapp.zip'
+
+# {"scan_id": "a1b2c3d4e5f6", "status": "queued"}</code></pre>
+  <pre dir="ltr"><code>curl -H 'X-API-Key: YOUR_API_KEY' \
+  https://api.braimsec.world/api/scans/a1b2c3d4e5f6
+
+# {"id": "a1b2c3d4e5f6", "status": "done", "target_name": "myapp",
+#  "total_findings": 7,
+#  "severity_summary": {"error": 2, "warning": 3, "note": 2}}</code></pre>
+
+  <h2>تصدير النتائج</h2>
+  <p>صدّر النتائج بصيغة SARIF لأدوات GitHub وGitLab، أو تقرير PDF للعميل.</p>
+  <pre dir="ltr"><code>curl -H 'X-API-Key: YOUR_API_KEY' \
+  'https://api.braimsec.world/api/scans/a1b2c3d4e5f6/results?severity=error'
+
+# [{"id": 42, "file": "app/db.py", "line": 87, "col": 12,
+#   "rule_id": "braimsec-python-sqli", "tool": "semgrep",
+#   "severity": "error", "triage_status": "open",
+#   "message": "Possible SQL injection via string formatting",
+#   "ai_verdict": null, "has_fix": false}]</code></pre>
+
+  <h2>الربط مع GitHub Actions</h2>
+  <p>ضع مفتاحك في أسرار المستودع باسم <code dir="ltr">BRAIMSEC_API_KEY</code>، وأضف هذا الملف؛ يفشل البناء عند نتائج حرجة أو عالية.</p>
+  <pre dir="ltr"><code># .github/workflows/braimsec.yml
+name: BraimSec scan
+on: [push, pull_request]
+permissions:
+  contents: read
+  security-events: write
+jobs:
+  braimsec:
+    runs-on: ubuntu-latest
+    env:
+      BRAIMSEC_API_KEY: ${{ secrets.BRAIMSEC_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Zip the code
+        run: zip -r code.zip . -x '.git/*'
+      - name: Scan with BraimSec, fail on critical/high findings
+        run: |
+          set -eu
+          RESP=$(curl -sf -X POST https://api.braimsec.world/api/scans \
+            -H "X-API-Key: $BRAIMSEC_API_KEY" -F "file=@code.zip")
+          SCAN_ID=$(printf '%s' "$RESP" | python3 -c "import json,sys; print(json.load(sys.stdin)['scan_id'])")
+          echo "BraimSec scan: $SCAN_ID"
+          echo "SCAN_ID=$SCAN_ID" &gt;&gt; "$GITHUB_ENV"
+          STATUS=""
+          BODY=""
+          for i in $(seq 1 60); do
+            BODY=$(curl -sf -H "X-API-Key: $BRAIMSEC_API_KEY" \
+              "https://api.braimsec.world/api/scans/$SCAN_ID")
+            STATUS=$(printf '%s' "$BODY" | python3 -c "import json,sys; print(json.load(sys.stdin).get('status',''))")
+            echo "status: $STATUS"
+            if [ "$STATUS" = "done" ]; then break; fi
+            if [ "$STATUS" = "failed" ]; then echo "BraimSec scan failed"; exit 1; fi
+            sleep 10
+          done
+          if [ "$STATUS" != "done" ]; then echo "Timed out waiting for BraimSec scan"; exit 1; fi
+          curl -sf -H "X-API-Key: $BRAIMSEC_API_KEY" \
+            "https://api.braimsec.world/api/scans/$SCAN_ID/sarif" -o braimsec.sarif
+          printf '%s' "$BODY" &gt; braimsec-scan.json
+          python3 - &lt;&lt;'PY'
+          import json, sys
+          with open("braimsec-scan.json") as f:
+              summary = json.load(f).get("severity_summary") or {}
+          errors = int(summary.get("error", 0))
+          warnings = int(summary.get("warning", 0))
+          print("BraimSec findings: error=%d warning=%d" % (errors, warnings))
+          sys.exit(1 if errors &gt; 0 or warnings &gt; 0 else 0)
+          PY
+      - name: Upload SARIF to GitHub code scanning (optional)
+        if: always() &amp;&amp; env.SCAN_ID != ''
+        continue-on-error: true
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: braimsec.sarif
+      - name: Keep SARIF as artifact
+        if: always() &amp;&amp; env.SCAN_ID != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: braimsec-sarif
+          path: braimsec.sarif
+          if-no-files-found: ignore</code></pre>
+
+  <h2>الربط مع GitLab CI</h2>
+  <p>ضع المفتاح في متغيرات CI/CD المحمية، وأضف هذه المهمة إلى <code dir="ltr">.gitlab-ci.yml</code>.</p>
+  <pre dir="ltr"><code># .gitlab-ci.yml
+braimsec-scan:
+  image: python:3.12-slim
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH
+  before_script:
+    - apt-get update -qq &amp;&amp; apt-get install -y -qq zip curl &gt; /dev/null
+  script:
+    - zip -r code.zip . -x '.git/*'
+    - |
+      set -eu
+      RESP=$(curl -sf -X POST https://api.braimsec.world/api/scans \
+        -H "X-API-Key: $BRAIMSEC_API_KEY" -F "file=@code.zip")
+      SCAN_ID=$(printf '%s' "$RESP" | python3 -c "import json,sys; print(json.load(sys.stdin)['scan_id'])")
+      echo "BraimSec scan: $SCAN_ID"
+      STATUS=""
+      BODY=""
+      for i in $(seq 1 60); do
+        BODY=$(curl -sf -H "X-API-Key: $BRAIMSEC_API_KEY" \
+          "https://api.braimsec.world/api/scans/$SCAN_ID")
+        STATUS=$(printf '%s' "$BODY" | python3 -c "import json,sys; print(json.load(sys.stdin).get('status',''))")
+        echo "status: $STATUS"
+        if [ "$STATUS" = "done" ]; then break; fi
+        if [ "$STATUS" = "failed" ]; then echo "BraimSec scan failed"; exit 1; fi
+        sleep 10
+      done
+      if [ "$STATUS" != "done" ]; then echo "Timed out waiting for BraimSec scan"; exit 1; fi
+      curl -sf -H "X-API-Key: $BRAIMSEC_API_KEY" \
+        "https://api.braimsec.world/api/scans/$SCAN_ID/sarif" -o braimsec.sarif
+      printf '%s' "$BODY" &gt; braimsec-scan.json
+      python3 - &lt;&lt;'PY'
+      import json, sys
+      with open("braimsec-scan.json") as f:
+          summary = json.load(f).get("severity_summary") or {}
+      errors = int(summary.get("error", 0))
+      warnings = int(summary.get("warning", 0))
+      print("BraimSec findings: error=%d warning=%d" % (errors, warnings))
+      sys.exit(1 if errors &gt; 0 or warnings &gt; 0 else 0)
+      PY
+  artifacts:
+    when: always
+    paths:
+      - braimsec.sarif</code></pre>
+
+  <h2>ربط GitHub/GitLab وفحص Pull Request</h2>
+  <p>من اللوحة، قسم الربط: اربط حسابك، اختر المستودعات، وسيُثبَّت webhook تلقائياً ليفحص كل Pull Request أو Merge Request وكل تحديث، ويعلّق بالنتائج على الطلب نفسه.</p>
+
+  <h2>الأخطاء وحدود المعدل</h2>
+  <p>الأخطاء ترجع JSON فيه <code dir="ltr">detail</code> يشرح السبب: <code dir="ltr">401</code> مفتاح مفقود أو غير صالح، <code dir="ltr">409</code> فحص جارٍ أصلاً لنفس الهدف، <code dir="ltr">429</code> تجاوزت حد المعدل — انتظر ثم أعد المحاولة. رسائل اللوحة وصفحة التجربة بالعربية تشرح كل حالة وما الخطوة التالية.</p>
+
+  <h2>تحتاج مساعدة؟</h2>
+  <p>واتساب <a href="https://wa.me/96176084582" dir="ltr">+961 76 084 582</a> أو <a href="mailto:support@braimsec.world">support@braimsec.world</a>. النسخة الإنجليزية الكاملة: <a href="../docs.html">Documentation</a>.</p>
+</div>
+
+<footer><div class="wrap"><p>© 2026 Braim. جميع الحقوق محفوظة.</p><div class="links"><a href="index.html">الرئيسية</a><a href="pricing.html">الأسعار</a><a href="trust.html">مركز الثقة</a><a href="benchmark.html">نتائج الاختبارات</a></div></div></footer>
+<script src="../assets/track.js" defer></script>
+</body>
+</html>
