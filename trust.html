@@ -12,7 +12,7 @@
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://braimsec.world/assets/og.jpg">
 </head><body><nav><div class="wrap"><a class="brand" href="index.html">Braim<span>Sec</span></a><ul><li><a href="index.html#how">How it works</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="docs.html">Docs</a></li><li><a href="news.html">News</a></li><li><a class="btn" href="https://api.braimsec.world/trial">Free trial</a></li></ul></div></nav>
 <main class="article"><span class="kicker">Trust Center</span><h1>What the system actually does</h1>
-<p>Last updated <strong>20 December 2026</strong>. This page describes the system as it runs today — not a roadmap and not a promise. Where something is not in place, we say so.</p>
+<p>Last updated <strong>21 December 2026</strong>. This page describes the system as it runs today — not a roadmap and not a promise. Where something is not in place, we say so.</p>
 
 <h2>Overview</h2>
 <p>BraimSec is a code security scanner operated by <strong>Braim</strong>, a one-person operation. The product runs on a single production server; the marketing site is static. Your submitted code is processed to produce findings and then deleted — it is not kept, and it is not used to train machine-learning models.</p>
@@ -28,9 +28,9 @@
 <tr><td>Whish</td><td>Manual payment for customers in Lebanon</td><td>The transfer itself, arranged over WhatsApp; we see the sender details Whish shows us</td><td>Lebanon</td></tr>
 <tr><td>WhatsApp (Meta)</td><td>Support and subscription contact, if you message us there</td><td>Your phone number and the messages you send</td><td>Meta infrastructure</td></tr>
 <tr><td>GitHub / GitLab (optional)</td><td>Only if <em>you</em> link your account: repository listing, webhooks, PR/MR comments</td><td>An OAuth token (stored encrypted on our server), repository metadata, and code cloned for scans you trigger</td><td>GitHub / GitLab infrastructure</td></tr>
-<tr><td>Brevo — <strong>not active</strong></td><td>Transactional email is configured but the SMTP key is not yet issued, so nothing is sent through Brevo today</td><td>Nothing currently. When activated: recipient email address and message content</td><td>Brevo infrastructure</td></tr>
+<tr><td>Brevo — <strong>active</strong></td><td>Sends our automatic/transactional email from <code>support@braimsec.world</code> (account and service notifications)</td><td>Recipient email address and message content</td><td>Brevo infrastructure</td></tr>
 <tr><td>Paddle — <strong>not live</strong></td><td>Card payments are pending Paddle's verification; no card checkout runs today</td><td>Nothing currently. When live: billing details handled by Paddle as merchant of record; we would receive subscription status only</td><td>Paddle infrastructure</td></tr>
-<tr><td>AI provider — <strong>none configured</strong></td><td>The AI triage layer exists in code but no provider key is configured on the production server today</td><td>Nothing currently. If enabled, each reviewed finding would send its metadata (tool, rule, severity, message, file and line) plus about 21 lines of code around the finding to the configured provider (Groq or an OpenAI-compatible API). This page will be updated when that changes.</td><td>—</td></tr>
+<tr><td>Cloudflare Workers AI — <strong>active</strong></td><td>AI fix suggestions, model <code>@cf/openai/gpt-oss-120b</code></td><td>For each finding you ask it to review: the finding metadata (tool, rule, severity, message, file and line) plus a limited code snippet of about 21 lines around the finding — not your whole codebase. Cloudflare's model page states zero data retention for this model.</td><td>Cloudflare infrastructure</td></tr>
 </table></div>
 <p>Website analytics are first-party and run on our own server: page viewed, button clicked, referring domain, device class, and a random visitor id in your browser's local storage. We do not store your IP address for analytics, do not fingerprint, and honor Do Not Track.</p>
 
@@ -63,8 +63,9 @@
 </ul>
 
 <h2>Security changes and incidents</h2>
-<p><strong>Incidents:</strong> as of 20 December 2026, we know of no security incident affecting customer data. If one occurs, we will record it here and notify affected users.</p>
+<p><strong>Incidents:</strong> as of 21 December 2026, we know of no security incident affecting customer data. If one occurs, we will record it here and notify affected users.</p>
 <ul>
+<li><strong>21 Dec 2026</strong> — Transactional email went live through Brevo from <code>support@braimsec.world</code>; AI fix suggestions went live through Cloudflare Workers AI (<code>@cf/openai/gpt-oss-120b</code>, limited snippet around the finding only). This page and the Privacy Policy were updated to name both as active subprocessors.</li>
 <li><strong>20 Dec 2026</strong> — Security dashboard with per-finding detail and rescan; dashboard password login (read-only session); GitHub/GitLab account linking with signed webhooks and encrypted tokens; invoices issued only for confirmed payments; benchmark published with misses (<a href="benchmark.html">results</a>); this Trust Center.</li>
 <li><strong>19 Dec 2026</strong> — Automatic security certificates with public verification; first-party analytics (no IP storage, Do Not Track honored); encrypted off-server backups with a tested restore; instant cancellation and self-service account deletion; rate limiting verified on public endpoints.</li>
 <li><strong>Earlier</strong> — Scan runner isolated from the worker; per-organization isolation and hashed credentials; uptime monitoring. See the <a href="changelog.html">changelog</a> for product releases.</li>
