@@ -156,6 +156,32 @@ window.addEventListener("load", function() {
   </div>
 </section>
 
+
+<section class="block" id="sample-report">
+  <div class="wrap">
+    <h2>كيف يبدو تقرير BraimSec فعلياً</h2>
+    <p class="lead">نتيجة حقيقية من مجموعة اختباراتنا الموسومة — لا عميل ولا مثال مخترع. هذا مستوى التفصيل الذي تحمله كل نتيجة.</p>
+    <div class="report-card">
+      <div class="report-head">
+        <span class="sev sev-critical">حرجة CRITICAL</span>
+        <h3>حقن SQL — إدخال مستخدم مُنسَّق داخل استعلام SQL خام</h3>
+      </div>
+      <p class="report-meta">الملف: <code dir="ltr">vuln_sqli.py</code> · السطر 6 · القاعدة: <code dir="ltr">python.sqlalchemy.security.sqlalchemy-execute-raw-query</code></p>
+      <p class="report-fix">رصد المحرك إدخالاً غير موثوق مُدمجاً في نص SQL خام: من يتحكم بقيمة <code dir="ltr">username</code> يستطيع تغيير الاستعلام نفسه. رسالة الكشف كما سجّلها المحرك: “Avoiding SQL string concatenation: untrusted input concatenated with raw SQL query can result in SQL Injection.”</p>
+      <div class="report-code"><code># flagged (line 6)
+query = "SELECT * FROM users WHERE username = '%s'" % username
+return conn.execute(query).fetchall()
+
+# recommended fix: parameterized query
+return conn.execute(
+    "SELECT * FROM users WHERE username = ?", (username,)
+).fetchall()</code></div>
+      <p class="report-fix"><strong>توصية الإصلاح:</strong> استعمل استعلاماً بمعاملات (prepared statement) حتى يصل إدخال المستخدم كبيانات لا كجزء من SQL — ثم أعد الفحص للتأكد أن النتيجة اختفت.</p>
+      <p class="report-scope"><strong>ما تم فحصه فعلاً:</strong> مجموعة اختباراتنا الموسومة يدوياً: 48 عينة (24 ثغرة مزروعة و24 محصّنة؛ Python وJavaScript وTypeScript) بتاريخ 20 كانون الأول 2026، بمسار المحرك الإنتاجي — قواعد Semgrep 1.178.0 + حزم BraimSec + gitleaks 8.28.0. النتيجة: اكتشاف 21 من 24 ثغرة مزروعة (87.5%)، وإنذارات خاطئة في 10 من 24 عينة آمنة (41.7%). مجموعة صغيرة مزروعة، لا ادعاء عن كودك — المنهجية كاملة مع ما فاتنا وإنذاراتنا الخاطئة منشورة: <a href="benchmark.html">نتائج الاختبارات</a>.</p>
+    </div>
+  </div>
+</section>
+
 <section class="block" id="certificates">
   <div class="wrap">
     <h2>أثبت أن فحصك نظيف</h2>
