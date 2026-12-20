@@ -304,13 +304,31 @@ footer .links a:hover { color: var(--text); }
   .grid3, .grid2, .steps { grid-template-columns: 1fr; }
   .hero { padding: 72px 0 48px; }
   .hero h1 { font-size: 38px; }
-  nav ul { gap: 10px; }
-  nav ul li:nth-child(1), nav ul li:nth-child(2) { display: none; }
-  nav .btn { padding: 9px 16px; font-size: 13px; white-space: nowrap; box-shadow: none; }
+  .wrap { padding: 0 18px; }
+  /* mobile nav: every link stays visible, wrapping onto extra rows */
+  nav .wrap { flex-wrap: wrap; height: auto; min-height: 66px; padding-top: 10px; padding-bottom: 10px; row-gap: 6px; column-gap: 14px; }
+  nav ul { gap: 4px 18px; flex-wrap: wrap; align-items: center; }
+  nav ul a { display: inline-block; padding: 8px 0; }
+  nav .btn { padding: 10px 16px; font-size: 13px; white-space: nowrap; box-shadow: none; min-height: 42px; display: inline-flex; align-items: center; }
   nav .btn .full { display: none; }
   nav .btn .short { display: inline; }
   .brand { font-size: 18px; }
-  .term-body { font-size: 12.5px; }
+  .term-body { font-size: 12.5px; overflow-x: auto; overflow-wrap: anywhere; }
+  section.block { padding: 52px 0; }
+  section.block h2 { font-size: 28px; }
+  .legal h1, .docs h1, .article h1 { font-size: 32px !important; }
+  .legal, .docs { padding: 44px 18px 64px; }
+  .toggle button { padding: 11px 18px; font-size: 14px; }
+  /* tables scroll inside their own box instead of clipping off-screen */
+  .docs table, .article table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .docs th, .docs td { padding: 9px 10px; }
+  .docs p code, .docs li code, .legal code, .article code { overflow-wrap: anywhere; }
+  .docs p, .legal p, .article p { overflow-wrap: break-word; }
+  img { max-width: 100%; height: auto; }
+  .card, .step { padding: 24px 20px; }
+  .price { font-size: 42px; }
+  footer .links { gap: 14px 22px; }
+  footer .links a { padding: 6px 0; }
 }
 
 /* skeleton loading + focus + reduced motion (kept, old palette) */
