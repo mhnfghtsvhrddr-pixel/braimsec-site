@@ -65,9 +65,8 @@ window.addEventListener("load", function() {
     <div class="grid3 pricing-grid">
       <div class="card price-card">
         <h3>Starter</h3>
-        <div class="price" dir="ltr"><span class="p-mo">$10</span><span class="p-yr" style="display:none;">$100</span><small class="per-mo">/month</small><small class="per-yr" style="display:none;">/year</small></div>
-        <p class="price-note note-mo">أو <span dir="ltr">$100</span> سنوياً — توفير <span dir="ltr">$20</span> (شهران مجاناً)</p>
-        <p class="price-note note-yr" style="display:none;">توفير <span dir="ltr">$20</span> مقارنة بالدفع الشهري — شهران مجاناً</p>
+        <div class="price" dir="ltr" aria-live="polite"><span class="p-amount" data-mo="$10" data-yr="$100">$10</span> <small class="p-per" data-mo="/month" data-yr="/year">/month</small></div>
+        <p class="price-note" data-mo="أو $100 سنوياً — توفير $20 (شهران مجاناً)" data-yr="توفير $20 مقارنة بالدفع الشهري — شهران مجاناً">أو <span dir="ltr">$100</span> سنوياً — توفير <span dir="ltr">$20</span> (شهران مجاناً)</p>
         <p class="per">للمطورين الأفراد.</p>
         <ul>
           <li>100 فحص / شهرياً</li>
@@ -83,9 +82,8 @@ window.addEventListener("load", function() {
       <div class="card price-card pop">
         <span class="pop-tag">الموصى بها</span>
         <h3>Pro</h3>
-        <div class="price" dir="ltr"><span class="p-mo">$40</span><span class="p-yr" style="display:none;">$400</span><small class="per-mo">/month</small><small class="per-yr" style="display:none;">/year</small></div>
-        <p class="price-note note-mo">أو <span dir="ltr">$400</span> سنوياً — توفير <span dir="ltr">$80</span> (شهران مجاناً)</p>
-        <p class="price-note note-yr" style="display:none;">توفير <span dir="ltr">$80</span> مقارنة بالدفع الشهري — شهران مجاناً</p>
+        <div class="price" dir="ltr" aria-live="polite"><span class="p-amount" data-mo="$40" data-yr="$400">$40</span> <small class="p-per" data-mo="/month" data-yr="/year">/month</small></div>
+        <p class="price-note" data-mo="أو $400 سنوياً — توفير $80 (شهران مجاناً)" data-yr="توفير $80 مقارنة بالدفع الشهري — شهران مجاناً">أو <span dir="ltr">$400</span> سنوياً — توفير <span dir="ltr">$80</span> (شهران مجاناً)</p>
         <p class="per">للفرق التي تشحن كوداً إنتاجياً.</p>
         <ul>
           <li>1,000 فحص / شهرياً</li>
@@ -100,9 +98,8 @@ window.addEventListener("load", function() {
 
       <div class="card price-card">
         <h3>Advanced</h3>
-        <div class="price" dir="ltr"><span class="p-mo">$120</span><span class="p-yr" style="display:none;">$1,200</span><small class="per-mo">/month</small><small class="per-yr" style="display:none;">/year</small></div>
-        <p class="price-note note-mo">أو <span dir="ltr">$1,200</span> سنوياً — توفير <span dir="ltr">$240</span> (شهران مجاناً)</p>
-        <p class="price-note note-yr" style="display:none;">توفير <span dir="ltr">$240</span> مقارنة بالدفع الشهري — شهران مجاناً</p>
+        <div class="price" dir="ltr" aria-live="polite"><span class="p-amount" data-mo="$120" data-yr="$1,200">$120</span> <small class="p-per" data-mo="/month" data-yr="/year">/month</small></div>
+        <p class="price-note" data-mo="أو $1,200 سنوياً — توفير $240 (شهران مجاناً)" data-yr="توفير $240 مقارنة بالدفع الشهري — شهران مجاناً">أو <span dir="ltr">$1,200</span> سنوياً — توفير <span dir="ltr">$240</span> (شهران مجاناً)</p>
         <p class="per">للمؤسسات ذات متطلبات الامتثال.</p>
         <ul>
           <li>10,000 فحص / شهرياً</li>
@@ -132,7 +129,7 @@ window.addEventListener("load", function() {
     <p class="lead">الحدود الفعلية التي تفرضها المنصة اليوم — لا شيء في هذا الجدول وعد مستقبلي.</p>
     <div class="compare-wrap">
       <table class="compare-table">
-        <thead><tr><th scope="col"></th><th scope="col">Starter<br>10$/شهر · 100$/سنة</th><th scope="col">Pro<br>40$/شهر · 400$/سنة</th><th scope="col">Advanced<br>120$/شهر · 1,200$/سنة</th></tr></thead>
+        <thead><tr><th scope="col"></th><th scope="col">Starter <br>10$/شهر · 100$/سنة</th><th scope="col">Pro <br>40$/شهر · 400$/سنة</th><th scope="col">Advanced <br>120$/شهر · 1,200$/سنة</th></tr></thead>
         <tbody>
         <tr><th scope="row">الفحوصات / شهر</th><td>100</td><td>1,000</td><td>10,000</td></tr>
         <tr><th scope="row">المشاريع</th><td>1</td><td>10</td><td>غير محدود</td></tr>
@@ -191,7 +188,7 @@ window.addEventListener("load", function() {
       </details>
       <details>
         <summary>من يخصم من بطاقتي؟</summary>
-        <p>مدفوعات البطاقات ستُعالَج عبر Paddle.com — وكيلنا الإلكتروني والتاجر المسجّل — بعد اكتمال التوثيق. لحد وقتها، زبائن لبنان بيدفعوا Whish وبيحصلوا على فاتورة قابلة للتنزيل باللوحة بعد التفعيل. راجع <a href="../terms.html">شروط الخدمة</a>.</p>
+        <p>مدفوعات البطاقات ستُعالَج عبر Paddle.com — وكيلنا الإلكتروني والتاجر المسجّل — بعد اكتمال التوثيق. لحد وقتها، زبائن لبنان بيدفعوا Whish وبيحصلوا على فاتورة قابلة للتنزيل باللوحة بعد التفعيل. راجع <a href="terms.html">شروط الخدمة</a>.</p>
       </details>
     </div>
   </div>
@@ -204,12 +201,12 @@ window.addEventListener("load", function() {
     <div class="links">
       <a href="https://wa.me/96176084582?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20BraimSec%21%20%D8%A8%D8%AF%D9%8A%20%D8%A8%D9%84%D9%91%D8%B4.%20%D9%83%D9%8A%D9%81%20%D9%81%D9%8A%D9%86%D9%8A%20%D8%A7%D8%B4%D8%AA%D8%B1%D9%83%D8%9F" target="_blank" rel="noopener">راسلنا واتساب</a>
       <a href="pricing.html">الأسعار</a>
-      <a href="../privacy.html">الخصوصية</a>
+      <a href="privacy.html">الخصوصية</a>
       <a href="mailto:support@braimsec.world">اتصل بنا</a>
     </div>
     <div class="links">
       <a href="../changelog.html">سجل التغييرات</a>
-      <a href="../terms.html">الشروط</a>
+      <a href="terms.html">الشروط</a>
       <a href="../refunds.html">الاسترداد</a>
     </div>
   </div>
@@ -220,12 +217,7 @@ function setBilling(mode) {
   var mo = mode === 'mo';
   document.getElementById('btn-mo').className = mo ? 'on' : '';
   document.getElementById('btn-yr').className = mo ? '' : 'on';
-  document.querySelectorAll('.p-mo').forEach(e => e.style.display = mo ? '' : 'none');
-  document.querySelectorAll('.p-yr').forEach(e => e.style.display = mo ? 'none' : '');
-  document.querySelectorAll('.per-mo').forEach(e => e.style.display = mo ? '' : 'none');
-  document.querySelectorAll('.per-yr').forEach(e => e.style.display = mo ? 'none' : '');
-  document.querySelectorAll('.note-mo').forEach(e => e.style.display = mo ? '' : 'none');
-  document.querySelectorAll('.note-yr').forEach(e => e.style.display = mo ? 'none' : '');
+  document.querySelectorAll('.p-amount, .p-per, .price-note').forEach(e => e.textContent = mo ? e.dataset.mo : e.dataset.yr);
   var cycle = mo ? 'شهري' : 'سنوي';
   var names = { starter: 'Starter', pro: 'Pro', advanced: 'Advanced' };
   ['starter','pro','advanced'].forEach(function(t){
