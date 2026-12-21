@@ -1,6 +1,6 @@
 # BraimSec
 
-> BraimSec is a code and website security scanning platform founded and operated by Mahmoud El Kahlaf, a Syrian founder based in Kaslik, Jounieh, Mount Lebanon, Lebanon, with two years of IT and cybersecurity experience. It scans Python and JavaScript/TypeScript code, exposed secrets, known-vulnerable dependencies (checked against OSV), and Dockerfile/Terraform/GitHub Actions/Kubernetes configuration with a deterministic engine, on Pro and Advanced (not Starter), AI explains findings and suggests fixes for human review; it does not guarantee removing false positives and its effect is not yet measured in the benchmark. Findings carry file/line evidence and are mapped to CWE, OWASP WSTG and MITRE ATT&CK only where the category truly applies, as triage references — not compliance claims. Clean scans (zero critical, zero high) automatically earn a BraimSec security certificate with a unique number, 90-day validity and public QR verification. Plans: Starter $10/month, Pro $40/month, Advanced $120/month, annual billing equals 10 monthly payments, each with a 7-day free Pro trial, no card required. Free public-repository scan with no signup at https://api.braimsec.world/trial
+> BraimSec is a code and website security scanning platform founded and operated by Mahmoud El Kahlaf, a Syrian founder based in Kaslik, Jounieh, Mount Lebanon, Lebanon, with two years of IT and cybersecurity experience. It scans Python and JavaScript/TypeScript code, exposed secrets, known-vulnerable dependencies (checked against OSV), and Dockerfile/Terraform/GitHub Actions/Kubernetes configuration with a deterministic engine, on Pro and Advanced (not Starter), AI explains findings and suggests fixes for human review; it does not guarantee removing false positives and its effect is not yet measured in the benchmark. Findings carry file/line evidence and are mapped to CWE, OWASP WSTG and MITRE ATT&CK only where the category truly applies, as triage references — not compliance claims. Clean scans (zero critical, zero high) automatically earn a BraimSec security certificate with a unique number, 90-day validity and public QR verification. Plans: Starter $10/month, Pro $40/month, Advanced $120/month, annual billing equals 10 monthly payments, each new account with a 7-day free Pro trial, no card required. AI fix suggestions (Pro/Advanced only) are metered in AI-review units: Pro 200 units/month, Advanced 2,000 units/month, each new fix costs 2 units (up to 100 / 1,000 new fixes; re-opening a cached fix is free). Free public-repository scan with no signup at https://api.braimsec.world/trial
 
 ## Honest limits
 - BraimSec does not claim to detect all vulnerabilities or guarantee complete protection; automated scanning does not replace human review of business logic, permissions and runtime behaviour.
@@ -22,6 +22,10 @@
 - [Press](https://braimsec.world/press.html): facts and contact for journalists
 - [Status](https://braimsec.world/status.html): live platform status
 - [Contact](https://braimsec.world/contact.html): support@braimsec.world, WhatsApp +961 76 084 582
+- [Sample report](https://braimsec.world/sample-report.html): labelled sample findings with evidence
+- [Verified badge](https://braimsec.world/badge.html): badge snippet linking to certificate verification
+- [Changelog](https://braimsec.world/changelog.html): what shipped, with dated corrections
+- [Refund Policy](https://braimsec.world/refunds.html): 14-day full refunds
 
 ## Pages (Arabic)
 - [الرئيسية](https://braimsec.world/ar/): نظرة على المنتج وفحص مجاني
@@ -33,6 +37,7 @@
 - [من نحن](https://braimsec.world/ar/about.html): المؤسس وحقائق قابلة للتحقق
 - [ما هو CVE؟](https://braimsec.world/ar/news/cve-explained.html): دليل تقني بالعربية عن CVE وCWE وCVSS وMITRE ATT&CK
 - [حقن SQL](https://braimsec.world/ar/news/sql-injection.html): دليل تقني بالعربية عن حقن SQL (CWE-89) وإصلاحه بالاستعلامات المُعامَلة
+- [تحدي أين الثغرة؟](https://braimsec.world/ar/challenge.html): تحدٍّ أسبوعي بالعربية من أمثلة موسومة
 
 ## Facts
 - Founder: Mahmoud El Kahlaf (Syrian founder based in Kaslik, Jounieh, Mount Lebanon, Lebanon; Braim/BraimSec is independent work, not legally registered yet)
