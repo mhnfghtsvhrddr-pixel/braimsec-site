@@ -56,7 +56,8 @@
   <p>ارفع أرشيفاً أو افحص مستودعاً مرتبطاً، ثم اقرأ النتائج المفصلة: كل ثغرة مع خطورتها وملفها وسطرها وسببها وخطوات إعادة إنتاج آمنة واقتراح إصلاح — والشرح متوفر بالعربية في اللوحة وفي API.</p>
   <pre dir="ltr"><code>curl -X POST https://api.braimsec.world/api/scans \
   -H 'X-API-Key: YOUR_API_KEY' \
-  -F 'file=@myapp.zip'
+  -F 'file=@myapp.zip' \
+  -F 'permission_confirmed=true'
 
 # {"scan_id": "a1b2c3d4e5f6", "status": "queued"}</code></pre>
   <pre dir="ltr"><code>curl -H 'X-API-Key: YOUR_API_KEY' \
