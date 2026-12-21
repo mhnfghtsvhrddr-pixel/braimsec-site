@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.userpilot.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.userpilot.io; connect-src 'self' https://api.braimsec.world https://*.userpilot.io; form-action 'self' https://api.braimsec.world mailto:; base-uri 'self'; object-src 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="theme-color" content="#050c1d">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تقرير فحص تجريبي — BraimSec</title><meta name="author" content="Mahmoud El Kahlaf">
+<meta name="description" content="تقرير فحص BraimSec تجريبي كامل وموسوم من مجموعة اختباراتنا — لا عميل. اقرأه قبل أن تجرّب.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="rtl.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap">
+<meta property="og:title" content="تقرير فحص تجريبي — BraimSec">
+<meta property="og:description" content="تقرير فحص BraimSec تجريبي كامل وموسوم من مجموعة اختباراتنا — لا عميل. اقرأه قبل أن تجرّب.">
+<meta property="og:locale" content="ar_LB"><meta property="og:type" content="website">
+<meta property="og:url" content="https://braimsec.world/ar/sample-report.html">
+<meta property="og:image" content="https://braimsec.world/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://braimsec.world/assets/og.jpg">
+<link rel="canonical" href="https://braimsec.world/ar/sample-report.html"><link rel="alternate" hreflang="en" href="https://braimsec.world/sample-report.html"><link rel="alternate" hreflang="ar" href="https://braimsec.world/ar/sample-report.html"><link rel="alternate" hreflang="x-default" href="https://braimsec.world/sample-report.html"></head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3z" stroke="#38e1ff" stroke-width="2" fill="rgba(56,225,255,.10)"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke="#2f6bff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Braim<span>Sec</span>
+    </a>
+    <ul>
+      <li><a href="index.html#how">كيف يعمل</a></li>
+      <li><a href="pricing.html">الأسعار</a></li>
+      <li><a href="docs.html">التوثيق</a></li>
+      <li><a href="about.html">من نحن</a></li>
+      <li><a href="../sample-report.html">English</a></li>
+      <li><a href="contact.html">تواصل معنا</a></li><li><a class="btn" href="https://api.braimsec.world/trial?lang=ar">التجربة المجانية</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="legal">
+
+  <h1>تقرير فحص تجريبي</h1>
+  <p class="updated">عينة كاملة — اقرأها قبل أن تجرّب أي شيء. محدّثة في 21 كانون الأول 2026.</p>
+  <div class="keybox"><p><strong>عينة موسومة كذلك صراحة:</strong> النتائج أدناه نتائج حقيقية من مجموعة اختبارات BraimSec الموسومة يدوياً (ملفات كتبتها BraimSec بثغرات مزروعة). ليست عميلاً ولا دراسة حالة، ولا يُعرض أي كود عميل.</p></div>
+
+  <h2>الملخص التنفيذي</h2>
+  <ul>
+    <li><strong>النطاق:</strong> 3 ملفات Python عينة من المجموعة الموسومة (<code dir="ltr">vuln_sqli.py</code>، <code dir="ltr">vuln_xss.py</code>، <code dir="ltr">vuln_yaml.py</code>).</li>
+    <li><strong>النتيجة:</strong> 3 نتائج — حرجتان، عالية واحدة، 0 متوسطة، 0 منخفضة. لن تُصدر شهادة فحص نظيف لهذا النطاق.</li>
+    <li><strong>الطريقة:</strong> محرك حتمي (قواعد Semgrep مع حزم BraimSec، وgitleaks للأسرار، وOSV للتبعيات). كل نتيجة تحمل أداتها وقاعدتها وملفها وسطرها: أدلة، لا تخمين ذكاء اصطناعي.</li>
+    <li><strong>ترتيب الإصلاح:</strong> حقن SQL وYAML غير الآمن أولاً (اختراق مباشر للبيانات/الكود)، ثم XSS المنعكسة.</li>
+  </ul>
+
+  <h2>النتائج</h2>
+
+  <h3>1. حرجة CRITICAL — حقن SQL ‏(CWE-89)</h3>
+  <p><strong>الملف:</strong> <code dir="ltr">vuln_sqli.py</code> · <strong>السطر:</strong> 5–6 · <strong>القاعدة:</strong> <code dir="ltr">python.sqlalchemy.security.sqlalchemy-execute-raw-query</code></p>
+  <p><strong>الدليل:</strong> إدخال غير موثوق مُنسَّق مباشرة داخل نص SQL خام، فمن يتحكم بقيمة <code dir="ltr">username</code> يستطيع تغيير الاستعلام نفسه. رسالة المحرك: “Avoiding SQL string concatenation: untrusted input concatenated with raw SQL query can result in SQL Injection.”</p>
+  <div class="report-code"><code># flagged
+query = "SELECT * FROM users WHERE username = '%s'" % username
+return conn.execute(query).fetchall()
+
+# recommended fix: parameterized query
+return conn.execute(
+    "SELECT * FROM users WHERE username = ?", (username,)
+).fetchall()</code></div>
+  <p><strong>الإصلاح:</strong> استعلام بمعاملات (prepared statement) حتى يصل إدخال المستخدم كبيانات لا كجزء من SQL — ثم إعادة الفحص للتأكد أن النتيجة اختفت. <strong>حالة التحقق:</strong> نتيجة جديدة؛ لا فحص سابق لهذه العينة للمقارنة، فلا تُعلَّم كمُصلحة.</p>
+
+  <h3>2. عالية HIGH — برمجة عبر المواقع منعكسة XSS ‏(CWE-79)</h3>
+  <p><strong>الملف:</strong> <code dir="ltr">vuln_xss.py</code> · <strong>السطر:</strong> 3–5</p>
+  <p><strong>الدليل:</strong> معامل الطلب <code dir="ltr">name</code> يُعكس داخل HTML بلا تهريب، فرابط مُعدّ خصيصاً يستطيع حقن وسوم/سكربت في متصفح الضحية.</p>
+  <div class="report-code"><code># flagged
+name = request.args.get("name", "")
+return "&lt;h1&gt;Hello " + name + "&lt;/h1&gt;"
+
+# recommended fix: escape output (or use template autoescaping)
+from markupsafe import escape
+return f"&lt;h1&gt;Hello {escape(name)}&lt;/h1&gt;"</code></div>
+  <p><strong>الإصلاح:</strong> تهريب المخرجات غير الموثوقة حسب سياق HTML، أو العرض عبر محرك قوالب بهروب تلقائي مفعّل. <strong>حالة التحقق:</strong> جديدة.</p>
+
+  <h3>3. حرجة CRITICAL — فك تسلسل YAML غير آمن ‏(CWE-502)</h3>
+  <p><strong>الملف:</strong> <code dir="ltr">vuln_yaml.py</code> · <strong>السطر:</strong> 5</p>
+  <p><strong>الدليل:</strong> يُستدعى <code dir="ltr">yaml.unsafe_load</code> على بيانات طلب خام؛ تحميل YAML غير الآمن يستطيع بناء كائنات Python اعتباطية، ما يقود لتنفيذ كود عن بُعد.</p>
+  <div class="report-code"><code># flagged
+return yaml.unsafe_load(request.data)
+
+# recommended fix
+return yaml.safe_load(request.data)</code></div>
+  <p><strong>الإصلاح:</strong> استعمال <code dir="ltr">yaml.safe_load</code> للإدخال غير الموثوق والتحقق من بنية الناتج. <strong>حالة التحقق:</strong> جديدة.</p>
+
+  <h2>ما لا يدّعيه هذا التقرير</h2>
+  <ul>
+    <li>عينة موسومة كتبتها BraimSec، لا فحص عميل ولا دراسة حالة.</li>
+    <li>الفحص الآلي لا يحل محل التحقق البشري من منطق العمل والصلاحيات وسلوك وقت التشغيل.</li>
+    <li>اقتراحات إصلاح الذكاء الاصطناعي (Pro/Advanced) ليست جزءاً من هذه العينة وأثرها لم يُقَس بعد في اختبارنا المرجعي؛ الذكاء الاصطناعي لا يولّد النتائج أبداً.</li>
+    <li>سياق الاختبار المرجعي، 21 كانون الأول 2026: 103 عينات موسومة يدوياً كتبتها BraimSec (51 فيها ثغرة مزروعة و52 محصّنة)، والقواعد ضُبطت على هذه المجموعة — اكتُشفت 51 من 51 ثغرة مزروعة وإنذارات كاذبة على 0 من 52 عينة سليمة، على هذه المجموعة. مجموعة صغيرة مزروعة، لا إثبات على قواعد كود حقيقية: <a href="benchmark.html">نتائج الاختبارات ومنهجيتها</a>.</li>
+  </ul>
+  <p><a class="btn btn-cta" href="https://api.braimsec.world/trial?lang=ar">افحص مشروعك مجاناً</a> <a class="btn btn-ghost" href="pricing.html">شاهد الأسعار</a></p>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 Braim. جميع الحقوق محفوظة.</p>
+    <div class="links">
+      <a href="about.html">من نحن</a>
+      <a href="../why.html">لماذا BraimSec</a>
+      <a href="pricing.html">الأسعار</a>
+      <a href="terms.html">الشروط</a>
+      <a href="privacy.html">الخصوصية</a>
+      <a href="status.html">حالة الخدمات</a>
+      <a href="contact.html">التواصل</a>
+    </div>
+  </div>
+</footer>
+<script defer src="../assets/track.js"></script>
+</body>
+</html>
