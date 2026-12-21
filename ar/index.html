@@ -78,7 +78,7 @@ window.addEventListener("load", function() {
         try { localStorage.setItem('braimsec_hero_draft', input.value); } catch (e) {}
       });
       form.addEventListener('submit', function (ev) {
-        if (!/^https:\/\/(github|gitlab)\.com\/.+/.test(input.value.trim())) {
+        if (!/^https:\/\/(github|gitlab)\.com\/(?:[^\/\s]+\/)+[^\/\s]+\/?$/.test(input.value.trim())) {
           ev.preventDefault();
           note.setAttribute('role', 'alert');
           note.textContent = 'هالرابط ما بيبين رابط مستودع عام على GitHub/GitLab — تأكد منه وعيد المحاولة. نصك محفوظ هون، ما ضاع شي.';
@@ -103,7 +103,7 @@ window.addEventListener("load", function() {
 </header>
 
 
-<section class="block" id="tools"><div class="wrap"><h2>أدوات منظمة في ست مجموعات</h2><p class="lead">كل ما تحتاجه لتأمين كودك، مرتباً بدل العرض العشوائي.</p><div class="pills"><span class="pill on">الكل</span><span class="pill">فحص</span><span class="pill">تحليل</span><span class="pill">إصلاح</span><span class="pill">تقارير</span><span class="pill">مراقبة</span><span class="pill">توثيق</span></div><div class="tools-grid"><div class="card tool-card"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#38e1ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></span><h3>فحص المواقع والتطبيقات</h3><p>الصق رابط مستودع عام أو ارفع ZIP واحصل على فحص أمني مجاني بلا تسجيل.</p></div><div class="card tool-card"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#38e1ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6"/></svg></span><h3>تحليل الكود واكتشاف الثغرات</h3><p>محرك Semgrep وقواعد BraimSec وكشف الأسرار المسرّبة وفحص التبعيات الضعيفة.</p></div><div class="card tool-card"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#38e1ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg></span><h3>اقتراح إصلاحات أمنية بالذكاء الاصطناعي</h3><p>في Pro وAdvanced: لنتيجة تختارها، شرح بالعربية واقتراح إصلاح تراجعه قبل التطبيق.</p></div><div class="card tool-card"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#38e1ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h5M10 17h5"/></svg></span><h3>التقارير الأمنية</h3><p>تقرير غني لكل نتيجة مع الملف والسطر والخطورة، وتصدير SARIF وPDF.</p></div><div class="card tool-card"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#38e1ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 6-2 7-2 7h16s-2-1-2-7"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg></span><h3>المراقبة والتنبيهات</h3><p>فحص تلقائي عند كل Pull Request وجدولة دورية وتنبيه عند ظهور ثغرة تبعية جديدة.</p></div><div class="card tool-card"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#38e1ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg></span><h3>توثيق النتائج وإدارة المشاريع</h3><p>شهادة فحص قابلة للتحقق بـQR ولوحة واحدة لكل مشاريعك ونتائجك.</p></div></div></div></section>
+<section class="block" id="tools"><div class="wrap"><h2>أدوات منظمة في ست مجموعات</h2><p class="lead">كل ما تحتاجه لتأمين كودك، مرتباً بدل العرض العشوائي.</p><div class="pills" role="group" aria-label="Tools"><button type="button" class="pill on" data-filter="all" aria-pressed="true">الكل</button><button type="button" class="pill" data-filter="scan" aria-pressed="false">فحص</button><button type="button" class="pill" data-filter="analyze" aria-pressed="false">تحليل</button><button type="button" class="pill" data-filter="fix" aria-pressed="false">إصلاح</button><button type="button" class="pill" data-filter="reports" aria-pressed="false">تقارير</button><button type="button" class="pill" data-filter="monitor" aria-pressed="false">مراقبة</button><button type="button" class="pill" data-filter="document" aria-pressed="false">توثيق</button></div><div class="tools-grid"><div class="card tool-card" data-cat="scan"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#38e1ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></span><h3>فحص المستودعات وكود التطبيقات</h3><p>الصق رابط مستودع عام أو ارفع ZIP واحصل على فحص أمني مجاني بلا تسجيل.</p></div><div class="card tool-card" data-cat="analyze"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#38e1ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6"/></svg></span><h3>تحليل الكود واكتشاف الثغرات</h3><p>محرك Semgrep وقواعد BraimSec وكشف الأسرار المسرّبة وفحص التبعيات الضعيفة.</p></div><div class="card tool-card" data-cat="fix"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#38e1ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg></span><h3>اقتراح إصلاحات أمنية بالذكاء الاصطناعي</h3><p>في Pro وAdvanced: لنتيجة تختارها، شرح بالعربية واقتراح إصلاح تراجعه قبل التطبيق.</p></div><div class="card tool-card" data-cat="reports"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#38e1ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h5M10 17h5"/></svg></span><h3>التقارير الأمنية</h3><p>تقرير غني لكل نتيجة مع الملف والسطر والخطورة، وتصدير SARIF (تقارير PDF في Pro وAdvanced).</p></div><div class="card tool-card" data-cat="monitor"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#38e1ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 6-2 7-2 7h16s-2-1-2-7"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg></span><h3>المراقبة والتنبيهات</h3><p>فحص تلقائي عند كل Pull Request وجدولة دورية وتنبيه عند ظهور ثغرة تبعية جديدة.</p></div><div class="card tool-card" data-cat="document"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#38e1ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg></span><h3>توثيق النتائج وإدارة المشاريع</h3><p>شهادة فحص قابلة للتحقق بـQR ولوحة واحدة لكل مشاريعك ونتائجك.</p></div></div></div></section>
 <section class="block" id="history"><div class="wrap"><div class="card history-card"><h2>فحوصاتك السابقة دائماً بيدك</h2><p>ارجع إلى أي فحص سابق، قارن النتائج بين فحصين، واعرف بالضبط أي ثغرات أُصلحت وأيها ما زالت مفتوحة — وأدر أكثر من مشروع من حساب واحد.</p><div class="history-points"><span class="pill">سجل الفحوصات</span><span class="pill">مقارنة النتائج</span><span class="pill">جديد / مُصلح / باقٍ</span><span class="pill">مشاريع متعددة</span></div></div></div></section>
 <section class="block" id="features">
   <div class="wrap">
@@ -113,7 +113,7 @@ window.addEventListener("load", function() {
       <div class="card">
         <span class="icon">🔍</span>
         <h3>محرّك حتمي</h3>
-        <p>مئات قواعد الفحص الأمني وكشف الأسرار المسرّبة تعمل مع كل فحص. نفس الكود، نفس النتائج — دائماً. بلا صناديق سوداء متقلبة.</p>
+        <p>قواعد الفحص الأمني وكشف الأسرار المسرّبة تعمل مع كل فحص. نفس الكود، نفس النتائج — دائماً. بلا صناديق سوداء متقلبة.</p>
       </div>
       <div class="card">
         <span class="icon">🧠</span>
@@ -232,7 +232,7 @@ return conn.execute(
         <h3>Advanced</h3>
         <div class="price">$120<small>/شهرياً</small></div>
         <p class="per">أو $1,200/سنوياً</p>
-        <p>للمؤسسات ذات متطلبات الامتثال والدعم المخصص.</p>
+        <p>للفرق الأكبر التي تحتاج سجل تدقيق ودعماً ذا أولوية.</p>
       </div>
     </div>
     <p class="section-cta"><a class="btn btn-ghost" href="pricing.html">قارن الخطط بالتفصيل</a></p>
@@ -278,7 +278,7 @@ return conn.execute(
       </details>
       <details>
         <summary>هل توفرون نشراً محلياً (on-premise)؟</summary>
-        <p>النشر المحلي على خارطة الطريق لعملاء المؤسسات. <a href="mailto:support@braimsec.world?subject=On-premise%20inquiry">تحدث معنا</a> إذا كنت تحتاجه.</p>
+        <p>النشر المحلي غير متاح حالياً. <a href="mailto:support@braimsec.world?subject=On-premise%20inquiry">تحدث معنا</a> إذا كنت تحتاجه.</p>
       </details>
     </div>
   </div>
@@ -286,7 +286,7 @@ return conn.execute(
 
 <footer>
   <div class="wrap">
-    <div class="trust-badges"><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2" stroke="#3fb950" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#3fb950" stroke-width="2"/></svg>اتصال مشفّر SSL</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3z" stroke="#3fb950" stroke-width="2"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke="#2f6bff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>كودك لا يُستخدم لتدريب الذكاء الاصطناعي</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#3fb950" stroke-width="2"/><path d="M8.5 12.5l2.5 2.5 4.5-5.5" stroke="#3fb950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>ضمان استرداد خلال 14 يوماً</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="#3fb950" stroke-width="2"/><path d="M4 21c0-4 3.5-6.5 8-6.5s8 2.5 8 6.5" stroke="#3fb950" stroke-width="2" stroke-linecap="round"/></svg>دعم بشري حقيقي</span></div>
+    <div class="trust-badges"><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2" stroke="#3fb950" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#3fb950" stroke-width="2"/></svg>اتصال مشفّر HTTPS/TLS</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3z" stroke="#3fb950" stroke-width="2"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke="#2f6bff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>كودك لا يُستخدم لتدريب الذكاء الاصطناعي</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#3fb950" stroke-width="2"/><path d="M8.5 12.5l2.5 2.5 4.5-5.5" stroke="#3fb950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>ضمان استرداد خلال 14 يوماً</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="#3fb950" stroke-width="2"/><path d="M4 21c0-4 3.5-6.5 8-6.5s8 2.5 8 6.5" stroke="#3fb950" stroke-width="2" stroke-linecap="round"/></svg>دعم بشري حقيقي</span></div>
     <p>© 2026 Braim. جميع الحقوق محفوظة.</p>
     <div class="links">
       <a href="https://wa.me/96176084582?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20BraimSec%21%20%D8%A8%D8%AF%D9%8A%20%D8%A8%D9%84%D9%91%D8%B4.%20%D9%83%D9%8A%D9%81%20%D9%81%D9%8A%D9%86%D9%8A%20%D8%A7%D8%B4%D8%AA%D8%B1%D9%83%D8%9F" target="_blank" rel="noopener">راسلنا واتساب</a>
@@ -317,13 +317,11 @@ return conn.execute(
 (function () {
   var lines = [
     { t: 'braimsec scan ./payments-api --format sarif', c: 't-cmd', type: true },
-    { t: '[engine]  26 findings · 25 rules + 1 secret · 4.2s', c: 't-dim' },
-    { t: '[triage]  judging each finding independently…', c: 't-dim' },
-    { t: '  ✓  pickle.loads() on user input .......... ', c: 't-ok', v: ['TRUE POSITIVE  0.99', 't-verdict-tp'] },
-    { t: '  ✓  shell command built from URL param .... ', c: 't-ok', v: ['TRUE POSITIVE  0.96', 't-verdict-tp'] },
-    { t: '  ✗  demo exploit script (no real sink) ..... ', c: 't-no', v: ['false positive', 't-verdict-fp'] },
-    { t: '  ✗  missing SRI on static CDN script ...... ', c: 't-no', v: ['false positive', 't-verdict-fp'] },
-    { t: '[triage]  2 real vulnerabilities · 24 rejected noise', c: 't-hi' },
+    { t: '[engine]  deterministic scan · rules + secrets + dependencies', c: 't-dim' },
+    { t: '  !  pickle.loads() on user input — app.py:42', c: 't-ok' },
+    { t: '  !  shell command built from URL param — api.py:17', c: 't-ok' },
+    { t: '[evidence]  every finding: tool · rule · file · line', c: 't-dim' },
+    { t: '[fix]  Pro/Advanced: AI suggests a fix — you review it', c: 't-hi' },
     { t: '[done]    report.sarif written — ready for CI', c: 't-dim' }
   ];
   var el = document.getElementById('term');
@@ -359,5 +357,6 @@ return conn.execute(
   setTimeout(nextLine, 600);
 })();
 </script>
+<script>(function(){var pills=document.querySelectorAll('.pills .pill[data-filter]');var cards=document.querySelectorAll('.tool-card[data-cat]');pills.forEach(function(p){p.addEventListener('click',function(){pills.forEach(function(x){x.classList.toggle('on',x===p);x.setAttribute('aria-pressed',x===p?'true':'false');});var f=p.getAttribute('data-filter');cards.forEach(function(c){c.style.display=(f==='all'||c.getAttribute('data-cat')===f)?'':'none';});});});})();</script>
 <script defer src="../assets/track.js"></script></body>
 </html>
