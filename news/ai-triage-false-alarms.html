@@ -33,12 +33,12 @@
 <p class="meta">By <a href="../about.html">Mahmoud El Kahlaf</a>, founder · 19 December 2026 · Updated 21 December 2026</p>
 <p>Most static analysis tools have the same failure mode: they report everything that might be a problem, developers drown in warnings, and within a few weeks nobody reads the scanner output at all. The real vulnerability is still in there — buried under noise.</p>
 <h2>Two layers, two jobs</h2>
-<p>BraimSec splits the work. First, a deterministic detection engine runs 100+ checks over Python and JavaScript/TypeScript code: leaked secrets, injection flaws, insecure configuration, and more. Same code, same results, every time.</p>
+<p>BraimSec splits the work. First, a deterministic detection engine runs deterministic checks over Python and JavaScript/TypeScript code: leaked secrets, injection flaws, insecure configuration, and more. Same code, same results, every time.</p>
 <p>Then, on Pro and Advanced, AI can explain a finding in context and suggest a fix, with written reasoning you review before applying. It does not guarantee removing false positives, and its effect on false-alarm rates is not yet measured in our benchmark. A test fixture with a fake password and a production file with a real leaked key look similar to a pattern matcher; they do not look similar in context.</p>
 <h2>Why it matters</h2>
 <ul><li>Developers fix findings instead of ignoring the tool.</li>
-<li>Severity reflects reality, so critical issues get attention first.</li>
-<li>Every verdict carries reasoning, so a human can disagree with evidence.</li></ul>
+<li>Severity and evidence are shown per finding, so critical issues can be judged first.</li>
+<li>Every finding carries its evidence, so a human can disagree with it.</li></ul>
 <p>The aim is an honest list: what the engine found, where, and the evidence for it — plus, on Pro and Advanced, AI-suggested fixes for your review, GitHub pull-request comments, scheduled scans, and PDF reports on paid plans.</p><div class="cta-box author-box"><h2>About the author</h2><p>Mahmoud El Kahlaf is the founder of BraimSec, based in Kaslik, Lebanon, with two years of IT and cybersecurity experience. Credentials (personal training credentials, not company accreditation): <a href="https://hyperstack.id/credential/fe468677-520f-47e3-a78f-e3834e3ca3d3">AML Transaction Monitoring — Sumsub Academy</a> · <a href="https://www.credly.com/badges/65dec741-b083-439b-a5b1-b07c7690d439">IBM SkillsBuild Getting Started with Cybersecurity</a>. Methodology references: <a href="https://owasp.org/www-project-web-security-testing-guide/">OWASP WSTG</a>, <a href="https://cwe.mitre.org/">CWE</a>, <a href="https://attack.mitre.org/">MITRE ATT&amp;CK</a> — used as triage references where a finding truly maps, not as compliance claims.</p></div><div class="cta-box"><h2>Try BraimSec free</h2>
 <p>Paste a public GitHub or GitLab repository and get a free scan summary — no signup, no card. Full plans start at $10/month with a 7-day free trial.</p>
 <p><a class="btn" href="https://api.braimsec.world/trial">Scan free</a></p></div></main></body></html>
