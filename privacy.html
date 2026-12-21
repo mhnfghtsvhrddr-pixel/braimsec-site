@@ -51,7 +51,7 @@
     <li><strong>Code you submit:</strong> source code, archives, or repository references you provide for scanning, plus the scan results we generate.</li>
     <li><strong>Usage data:</strong> API calls, scan counts, and basic diagnostic logs needed to operate and secure the Service.</li>
     <li><strong>Anonymous website analytics:</strong> our marketing site records first-party, anonymous visit statistics (page viewed, button clicked, referring domain, mobile/desktop, and a random visitor id stored in your browser's local storage) so we can see how many people visit and what they use. We do not store your IP address for this, do not fingerprint your device, never record what you type into forms, use no advertising or cross-site tracking cookies, and honor your browser's Do Not Track setting.</li>
-    <li><strong>Billing data:</strong> subscription and invoice records we issue. We do not store card details; card payments are not live yet (see below).</li>
+    <li><strong>Billing data:</strong> subscription and invoice records we issue. We do not store card details; monthly card payments are processed by Whop (see below).</li>
   </ul>
 
   <h2>3. How we use your data</h2>
@@ -66,7 +66,7 @@
   </div>
 
   <h2>4. Payments</h2>
-<p>Customers in Lebanon currently pay manually via Whish, arranged over WhatsApp; we see the sender details Whish shows us and issue an invoice once payment is confirmed. Card payments via Paddle are pending Paddle's verification and are not live yet; when they launch, Paddle will act as Merchant of Record and process payment information under Paddle's privacy policy, and we will receive only the subscription status and billing metadata needed to provision your plan. This page and the <a href="trust.html">Trust Center</a> will be updated when that changes.</p>
+<p>Customers in Lebanon currently pay manually via Whish, arranged over WhatsApp; we see the sender details Whish shows us and issue an invoice once payment is confirmed. Monthly card payments are processed by Whop; Whop processes payment information under its own privacy policy, and we receive only the purchase/receipt details needed to activate your plan. We never see or store your card number. Annual billing is via Whish / contact for now.</p>
 
   <h2>5. Data retention</h2>
   <p>Submitted code (uploaded archives and cloned repositories) is deleted when the scan completes or fails. Findings summaries and account data are kept so your dashboard and history work, until you delete your account from the dashboard (Billing tab, confirm by typing DELETE) or ask us to delete them. Encrypted backups rotate out within 7 daily copies. See the <a href="trust.html">Trust Center</a> for detail.</p>
@@ -74,7 +74,7 @@
   <h2>6. Sharing</h2>
   <p>We do not sell your personal data. We share data only with:</p>
   <ul>
-    <li><strong>Whish</strong> — for manual payments in Lebanon; <strong>Paddle.com</strong> — only once card payments launch (pending verification today);</li>
+    <li><strong>Whish</strong> — for manual payments in Lebanon; <strong>Whop</strong> — for monthly card payments;</li>
     <li><strong>Brevo</strong> — sends our automatic/transactional email from support@braimsec.world; it receives the recipient email address and message content;</li>
     <li><strong>Cloudflare Workers AI</strong> — generates AI fix suggestions (model @cf/openai/gpt-oss-120b). For each finding you ask it to review it receives the finding metadata (tool, rule, severity, message, file and line) plus a limited code snippet of about 21 lines around the finding, not your whole codebase. Cloudflare's model page states zero data retention for this model;</li>
     <li><strong>Infrastructure providers</strong> — hosting, bound by confidentiality;</li>
