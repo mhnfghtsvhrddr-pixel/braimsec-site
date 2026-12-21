@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.userpilot.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.userpilot.io; connect-src 'self' https://api.braimsec.world https://*.userpilot.io; form-action 'self' https://api.braimsec.world mailto:; base-uri 'self'; object-src 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="theme-color" content="#050c1d">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sample scan report — BraimSec</title><meta name="author" content="Mahmoud El Kahlaf">
+<meta name="description" content="A complete, labelled sample BraimSec scan report from our own test corpus — not a customer. Read it before you try.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap">
+<meta property="og:title" content="Sample scan report — BraimSec">
+<meta property="og:description" content="A complete, labelled sample BraimSec scan report from our own test corpus — not a customer. Read it before you try.">
+<meta property="og:locale" content="en_US"><meta property="og:type" content="website">
+<meta property="og:url" content="https://braimsec.world/sample-report.html">
+<meta property="og:image" content="https://braimsec.world/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://braimsec.world/assets/og.jpg">
+<link rel="canonical" href="https://braimsec.world/sample-report.html"><link rel="alternate" hreflang="en" href="https://braimsec.world/sample-report.html"><link rel="alternate" hreflang="ar" href="https://braimsec.world/ar/sample-report.html"><link rel="alternate" hreflang="x-default" href="https://braimsec.world/sample-report.html"></head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3z" stroke="#38e1ff" stroke-width="2" fill="rgba(56,225,255,.10)"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke="#2f6bff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Braim<span>Sec</span>
+    </a>
+    <ul>
+      <li><a href="index.html#how">How it works</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="docs.html">Docs</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="ar/sample-report.html">عربي</a></li>
+      <li><a href="contact.html">Contact</a></li><li><a class="btn" href="https://api.braimsec.world/trial">Free trial</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="legal">
+
+  <h1>Sample scan report</h1>
+  <p class="updated">Complete sample — read it before you try anything. Updated 21 December 2026.</p>
+  <div class="keybox"><p><strong>Sample, labelled as such:</strong> the findings below are real results from BraimSec's own hand-labelled test corpus (files written by BraimSec with planted vulnerabilities). This is not a customer, not a case study, and no customer code is shown.</p></div>
+
+  <h2>Executive summary</h2>
+  <ul>
+    <li><strong>Scope:</strong> 3 sample Python files from the labelled corpus (<code>vuln_sqli.py</code>, <code>vuln_xss.py</code>, <code>vuln_yaml.py</code>).</li>
+    <li><strong>Result:</strong> 3 findings — 2 critical, 1 high, 0 medium, 0 low. No clean-scan certificate would be issued for this scope.</li>
+    <li><strong>Method:</strong> deterministic engine (Semgrep rules plus BraimSec packs, gitleaks for secrets, OSV for dependencies). Every finding carries tool, rule, file and line: evidence, not AI guessing.</li>
+    <li><strong>Fix order:</strong> SQL injection and unsafe YAML first (direct data/code compromise), then reflected XSS.</li>
+  </ul>
+
+  <h2>Findings</h2>
+
+  <h3>1. CRITICAL — SQL injection (CWE-89)</h3>
+  <p><strong>File:</strong> <code>vuln_sqli.py</code> · <strong>Line:</strong> 5–6 · <strong>Rule:</strong> <code>python.sqlalchemy.security.sqlalchemy-execute-raw-query</code></p>
+  <p><strong>Evidence:</strong> untrusted input is formatted directly into a raw SQL string, so whoever controls <code>username</code> can change the query itself. Engine message: “Avoiding SQL string concatenation: untrusted input concatenated with raw SQL query can result in SQL Injection.”</p>
+  <div class="report-code"><code># flagged
+query = "SELECT * FROM users WHERE username = '%s'" % username
+return conn.execute(query).fetchall()
+
+# recommended fix: parameterized query
+return conn.execute(
+    "SELECT * FROM users WHERE username = ?", (username,)
+).fetchall()</code></div>
+  <p><strong>Fix:</strong> use a parameterized query (prepared statement) so user input is sent as data, never as SQL — then re-scan to confirm the finding is gone. <strong>Verification status:</strong> new finding; no previous scan of this sample to compare against, so it is not marked fixed.</p>
+
+  <h3>2. HIGH — Cross-site scripting, reflected (CWE-79)</h3>
+  <p><strong>File:</strong> <code>vuln_xss.py</code> · <strong>Line:</strong> 3–5</p>
+  <p><strong>Evidence:</strong> the <code>name</code> request parameter is reflected into HTML without escaping, so a crafted link can inject markup/script into the victim's browser.</p>
+  <div class="report-code"><code># flagged
+name = request.args.get("name", "")
+return "&lt;h1&gt;Hello " + name + "&lt;/h1&gt;"
+
+# recommended fix: escape output (or use template autoescaping)
+from markupsafe import escape
+return f"&lt;h1&gt;Hello {escape(name)}&lt;/h1&gt;"</code></div>
+  <p><strong>Fix:</strong> escape untrusted output for its HTML context, or render through a template engine with autoescaping on. <strong>Verification status:</strong> new.</p>
+
+  <h3>3. CRITICAL — Unsafe YAML deserialization (CWE-502)</h3>
+  <p><strong>File:</strong> <code>vuln_yaml.py</code> · <strong>Line:</strong> 5</p>
+  <p><strong>Evidence:</strong> <code>yaml.unsafe_load</code> is called on raw request data; unsafe YAML loading can construct arbitrary Python objects, leading to remote code execution.</p>
+  <div class="report-code"><code># flagged
+return yaml.unsafe_load(request.data)
+
+# recommended fix
+return yaml.safe_load(request.data)</code></div>
+  <p><strong>Fix:</strong> use <code>yaml.safe_load</code> for untrusted input and validate the resulting structure. <strong>Verification status:</strong> new.</p>
+
+  <h2>What this report does not claim</h2>
+  <ul>
+    <li>It is a labelled sample written by BraimSec, not a customer scan and not a case study.</li>
+    <li>An automated scan does not replace human verification of business logic, permissions, or runtime behaviour.</li>
+    <li>AI fix suggestions (Pro/Advanced) are not part of this sample and their effect is not yet measured in our benchmark; AI never generates findings.</li>
+    <li>Benchmark context, 21 December 2026: 103 hand-labelled samples written by BraimSec (51 planted-vulnerable, 52 hardened), rules tuned on that corpus — 51 of 51 planted vulnerabilities detected, false alarms on 0 of 52 safe samples, on this corpus. Small planted corpus, not proof on real codebases: <a href="benchmark.html">benchmark results and methodology</a>.</li>
+  </ul>
+  <p><a class="btn btn-cta" href="https://api.braimsec.world/trial">Scan your project free</a> <a class="btn btn-ghost" href="pricing.html">See pricing</a></p>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 Braim. All rights reserved.</p>
+    <div class="links">
+      <a href="about.html">About</a>
+      <a href="why.html">Why BraimSec</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="terms.html">Terms</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="status.html">Service status</a>
+      <a href="contact.html">Contact</a>
+    </div>
+  </div>
+</footer>
+<script defer src="assets/track.js"></script>
+</body>
+</html>
