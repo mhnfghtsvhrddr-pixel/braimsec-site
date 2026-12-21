@@ -64,9 +64,8 @@ window.addEventListener("load", function() {
     <div class="grid3 pricing-grid">
       <div class="card price-card">
         <h3>Starter</h3>
-        <div class="price"><span class="p-mo">$10</span><span class="p-yr" style="display:none;">$100</span><small class="per-mo">/month</small><small class="per-yr" style="display:none;">/year</small></div>
-        <p class="price-note note-mo">or $100 billed yearly — save $20 (2 months free)</p>
-        <p class="price-note note-yr" style="display:none;">Save $20 vs paying monthly — 2 months free</p>
+        <div class="price" aria-live="polite"><span class="p-amount" data-mo="$10" data-yr="$100">$10</span> <small class="p-per" data-mo="/month" data-yr="/year">/month</small></div>
+        <p class="price-note" data-mo="or $100 billed yearly — save $20 (2 months free)" data-yr="Save $20 vs paying monthly — 2 months free">or $100 billed yearly — save $20 (2 months free)</p>
         <p class="per">For individual developers.</p>
         <ul>
           <li>100 scans / month</li>
@@ -82,9 +81,8 @@ window.addEventListener("load", function() {
       <div class="card price-card pop">
         <span class="pop-tag">RECOMMENDED</span>
         <h3>Pro</h3>
-        <div class="price"><span class="p-mo">$40</span><span class="p-yr" style="display:none;">$400</span><small class="per-mo">/month</small><small class="per-yr" style="display:none;">/year</small></div>
-        <p class="price-note note-mo">or $400 billed yearly — save $80 (2 months free)</p>
-        <p class="price-note note-yr" style="display:none;">Save $80 vs paying monthly — 2 months free</p>
+        <div class="price" aria-live="polite"><span class="p-amount" data-mo="$40" data-yr="$400">$40</span> <small class="p-per" data-mo="/month" data-yr="/year">/month</small></div>
+        <p class="price-note" data-mo="or $400 billed yearly — save $80 (2 months free)" data-yr="Save $80 vs paying monthly — 2 months free">or $400 billed yearly — save $80 (2 months free)</p>
         <p class="per">For teams shipping production code.</p>
         <ul>
           <li>1,000 scans / month</li>
@@ -99,9 +97,8 @@ window.addEventListener("load", function() {
 
       <div class="card price-card">
         <h3>Advanced</h3>
-        <div class="price"><span class="p-mo">$120</span><span class="p-yr" style="display:none;">$1,200</span><small class="per-mo">/month</small><small class="per-yr" style="display:none;">/year</small></div>
-        <p class="price-note note-mo">or $1,200 billed yearly — save $240 (2 months free)</p>
-        <p class="price-note note-yr" style="display:none;">Save $240 vs paying monthly — 2 months free</p>
+        <div class="price" aria-live="polite"><span class="p-amount" data-mo="$120" data-yr="$1,200">$120</span> <small class="p-per" data-mo="/month" data-yr="/year">/month</small></div>
+        <p class="price-note" data-mo="or $1,200 billed yearly — save $240 (2 months free)" data-yr="Save $240 vs paying monthly — 2 months free">or $1,200 billed yearly — save $240 (2 months free)</p>
         <p class="per">For organizations with compliance needs.</p>
         <ul>
           <li>10,000 scans / month</li>
@@ -131,7 +128,7 @@ window.addEventListener("load", function() {
     <p class="lead">The actual limits the platform enforces today — nothing on this table is a roadmap promise.</p>
     <div class="compare-wrap">
       <table class="compare-table">
-        <thead><tr><th scope="col"></th><th scope="col">Starter<br>$10/mo · $100/yr</th><th scope="col">Pro<br>$40/mo · $400/yr</th><th scope="col">Advanced<br>$120/mo · $1,200/yr</th></tr></thead>
+        <thead><tr><th scope="col"></th><th scope="col">Starter <br>$10/mo · $100/yr</th><th scope="col">Pro <br>$40/mo · $400/yr</th><th scope="col">Advanced <br>$120/mo · $1,200/yr</th></tr></thead>
         <tbody>
         <tr><th scope="row">Scans / month</th><td>100</td><td>1,000</td><td>10,000</td></tr>
         <tr><th scope="row">Projects</th><td>1</td><td>10</td><td>Unlimited</td></tr>
@@ -219,12 +216,7 @@ function setBilling(mode) {
   var mo = mode === 'mo';
   document.getElementById('btn-mo').className = mo ? 'on' : '';
   document.getElementById('btn-yr').className = mo ? '' : 'on';
-  document.querySelectorAll('.p-mo').forEach(e => e.style.display = mo ? '' : 'none');
-  document.querySelectorAll('.p-yr').forEach(e => e.style.display = mo ? 'none' : '');
-  document.querySelectorAll('.per-mo').forEach(e => e.style.display = mo ? '' : 'none');
-  document.querySelectorAll('.per-yr').forEach(e => e.style.display = mo ? 'none' : '');
-  document.querySelectorAll('.note-mo').forEach(e => e.style.display = mo ? '' : 'none');
-  document.querySelectorAll('.note-yr').forEach(e => e.style.display = mo ? 'none' : '');
+  document.querySelectorAll('.p-amount, .p-per, .price-note').forEach(e => e.textContent = mo ? e.dataset.mo : e.dataset.yr);
   var cycle = mo ? 'monthly' : 'annual';
   var names = { starter: 'Starter', pro: 'Pro', advanced: 'Advanced' };
   ['starter','pro','advanced'].forEach(function(t){
