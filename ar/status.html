@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="theme-color" content="#050c1d">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حالة الخدمات — BraimSec</title><meta name="description" content="حالة منصة BraimSec الحية: API وقاعدة البيانات والعامل والتجربة.">
+<link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="rtl.css"><link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<style>.article{max-width:760px;margin:0 auto;padding:56px 24px 72px}.article h1{font-size:40px;margin:14px 0 16px}.kicker{color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:1.5px;font-size:13px}.row{display:flex;justify-content:space-between;border:1px solid var(--border);border-radius:12px;padding:16px 20px;margin-bottom:12px;font-size:16px}.ok{color:#3fb950;font-weight:700}.bad{color:#f85149;font-weight:700}.muted{color:var(--muted);font-size:14px}</style><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap">
+<meta property="og:title" content="حالة الخدمات — BraimSec">
+<meta property="og:description" content="حالة منصة BraimSec الحية: API وقاعدة البيانات والعامل والتجربة.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://braimsec.world/ar/status.html">
+<meta property="og:image" content="https://braimsec.world/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://braimsec.world/assets/og.jpg">
+</head>
+<body><nav><div class="wrap"><a class="brand" href="index.html">Braim<span>Sec</span></a><ul><li><a href="pricing.html">الأسعار</a></li><li><a href="docs.html">التوثيق</a></li><li><a href="news.html">الأخبار</a></li><li><a href="about.html">من نحن</a></li><li><a href="../status.html">English</a></li><li><a class="btn" href="https://api.braimsec.world/trial?lang=ar">التجربة المجانية</a></li></ul></div></nav>
+<main class="article"><span class="kicker">BraimSec</span><h1>حالة المنصة</h1>
+<div id="rows" aria-live="polite"><div class="skeleton" aria-label="جارٍ تحميل حالة الخدمات"><i></i><i></i><i></i></div></div>
+<p class="muted" id="checked"></p>
+<p class="muted">يُفحص حياً من متصفحك مقابل <a href="https://api.braimsec.world/api/health">api.braimsec.world/api/health</a>. مشكلة؟ <a href="https://wa.me/96176084582">راسلنا واتساب</a>.</p>
+</main>
+<footer><div class="wrap"><p>© 2026 Braim. جميع الحقوق محفوظة.</p><div class="links"><a href="about.html">من نحن</a><a href="pricing.html">الأسعار</a><a href="terms.html">الشروط</a><a href="privacy.html">الخصوصية</a><a href="status.html">حالة الخدمات</a><a href="mailto:support@braimsec.world">التواصل</a></div></div></footer>
+<script>
+fetch('https://api.braimsec.world/api/health').then(function(r){return r.json()}).then(function(d){
+  var names={database:'قاعدة البيانات',broker:'وسيط المهام',worker:'عامل الفحص'};
+  var html='<div class="row"><span>API</span><span class="'+(d.status==='ok'?'ok':'bad')+'">'+(d.status==='ok'?'تعمل':'متدهورة')+'</span></div>';
+  Object.keys(names).forEach(function(k){var v=(d.checks||{})[k];html+='<div class="row"><span>'+names[k]+'</span><span class="'+(v==='ok'?'ok':'bad')+'">'+(v==='ok'?'تعمل':(v||'غير معروفة'))+'</span></div>';});
+  document.getElementById('rows').innerHTML=html;
+  document.getElementById('checked').textContent='آخر فحص: '+new Date().toLocaleString('ar-LB');
+}).catch(function(){
+  document.getElementById('rows').innerHTML='<div class="row"><span>API</span><span class="bad">غير قابلة للوصول مؤقتاً — هذا عادة قصير. أعد المحاولة بعد دقيقة؛ بياناتك وتقدمك غير متأثرين.</span></div>';
+});
+</script><script defer src="../assets/track.js"></script></body></html>
