@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="theme-color" content="#050c1d">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>من نحن — BraimSec</title>
+<meta name="description" content="ما هي BraimSec، ماذا تفعل المنصة، ومن يقف وراءها — بصراحة، وبحقائق قابلة للتحقق.">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="rtl.css">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap">
+<meta property="og:title" content="من نحن — BraimSec">
+<meta property="og:description" content="ما هي BraimSec، ماذا تفعل المنصة، ومن يقف وراءها — بصراحة، وبحقائق قابلة للتحقق.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://braimsec.world/ar/about.html">
+<meta property="og:image" content="https://braimsec.world/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://braimsec.world/assets/og.jpg">
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3z" stroke="#38e1ff" stroke-width="2" fill="rgba(56,225,255,.10)"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke="#2f6bff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Braim<span>Sec</span>
+    </a>
+    <ul>
+      <li><a href="index.html#how">كيف يعمل</a></li>
+      <li><a href="pricing.html">الأسعار</a></li>
+      <li><a href="docs.html">التوثيق</a></li>
+      <li><a href="about.html">من نحن</a></li>
+      <li><a href="../about.html">English</a></li>
+      <li><a class="btn" href="https://api.braimsec.world/trial?lang=ar">التجربة المجانية</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="legal">
+  <h1>من نحن</h1>
+  <p class="updated">بصراحة، وبحقائق يمكنك التحقق منها.</p>
+
+  <h2>ما هي BraimSec</h2>
+  <p>BraimSec منصة فحص أمني للكود. تفحص كودك بحثاً عن الثغرات والأسرار المكشوفة والتبعيات الضعيفة، وتشرح كل نتيجة مع أدلتها (الأداة، القاعدة، الملف والسطر)، وتقترح الإصلاحات، وتصدر شهادة قابلة للتحقق عندما يخرج الفحص نظيفاً. الهدف بسيط: نتائج أقل وأفضل — وإثبات عندما يكون كودك نظيفاً، بدل تقرير لا يستطيع أحد التحقق منه.</p>
+  <p><strong>Braim</strong> هي الشركة الأم، و<strong>BraimSec</strong> أول منتجاتها.</p>
+
+  <h2>من يقف وراءها</h2>
+  <p>أسّس BraimSec ويديرها <strong>محمود الخلف</strong>، مؤسس سوري مقيم في الكسليك، لبنان، بخبرة سنتين في تقنية المعلومات والأمن السيبراني. العمل اليوم بيد شخص واحد: نفس الشخص يبني المنصة ويديرها ويرد على الدعم.</p>
+  <div class="keybox">
+    <p><strong>بصراحة:</strong> الشركة غير مسجلة قانونياً بعد. نقول ذلك هنا وفي <a href="trust.html">مركز الثقة</a> وللصحافة، لأن شركة أمن تخفي وضعها لا يحق لها أن تطلب كودك. التسجيل الرسمي هو الطريق الذي نعمل عليه.</p>
+  </div>
+
+  <h2>ماذا تفعل المنصة</h2>
+  <ul>
+    <li><strong>فحص الكود</strong> — محرك حتمي (قواعد Semgrep مع حزم BraimSec الخاصة) للغتي Python وJavaScript/TypeScript، وكشف الأسرار بـgitleaks، وفحص التبعيات (SCA) مقابل تنبيهات OSV. كل نتيجة تحمل أداتها وقاعدتها وملفها وسطرها: أدلة، لا تخمين ذكاء اصطناعي.</li>
+    <li><strong>اقتراح إصلاحات بالذكاء الاصطناعي</strong> — لنتيجة تختارها، يقترح نموذج ذكاء اصطناعي إصلاحاً للكود مع سببه وتحفظاته. الذكاء الاصطناعي لا يولّد النتائج أبداً؛ يساعد فقط في إصلاح ما وجده المحرك. يُرسل إلى المزوّد فقط بيانات النتيجة ومقتطف محدود حولها — راجع <a href="privacy.html">سياسة الخصوصية</a>.</li>
+    <li><strong>الشهادات</strong> — فحص بلا نتائج حرجة أو عالية يمنح شهادة تلقائية: رقم فريد، رمز QR، صفحة تحقق عامة، صلاحية 90 يوماً. الشهادة صادرة عن BraimSec نفسها — ليست اعتماداً خارجياً ولا تسجيلاً حكومياً — وتقول ذلك صراحة.</li>
+    <li><strong>GitHub وGitLab</strong> — اربط حسابك، اختر المستودعات، واحصل على فحوصات لطلبات الدمج مع تعليقات، إضافة إلى فحوصات مجدولة ومراقبة التبعيات.</li>
+    <li><strong>السجل والمقارنة</strong> — عد إلى الفحوصات السابقة، قارن النتائج، واعرف الثغرات التي أُصلحت والجديدة والباقية، عبر مشاريع متعددة من حساب واحد.</li>
+  </ul>
+
+  <h2>حقائق قابلة للتحقق</h2>
+  <ul>
+    <li>شهادة فحص موقعنا <strong>BS-2026-1219-001</strong>، صالحة حتى 19 آذار 2027: <a href="https://api.braimsec.world/verify/BS-2026-1219-001">تحقق منها علناً</a>.</li>
+    <li>شهادة المؤسس — مراقبة معاملات مكافحة غسل الأموال AML (Sumsub Academy): <a href="https://hyperstack.id/credential/fe468677-520f-47e3-a78f-e3834e3ca3d3">تحقق</a>.</li>
+    <li>شهادة المؤسس — IBM SkillsBuild «البدء في الأمن السيبراني» (21 كانون الأول 2026): <a href="https://www.credly.com/badges/65dec741-b083-439b-a5b1-b07c7690d439">تحقق على Credly</a>. هاتان شهادتا تدريب شخصيتان، لا اعتماد للشركة.</li>
+    <li>الكشف مقاس على مجموعة اختباراتنا المرجعية الموسومة يدوياً: 48 عينة (24 فيها ثغرات مزروعة و24 محصّنة) بتاريخ 20 كانون الأول 2026: اكتُشفت 21 من 24 ثغرة مزروعة (كشف 87.5%)، وإنذارات كاذبة على 10 من 24 عينة سليمة (41.7%). مجموعة صغيرة مزروعة، منشورة مع إخفاقاتها: <a href="benchmark.html">نتائج الاختبارات ومنهجيتها</a>.</li>
+    <li>كيف نتعامل مع كودك ومن يعالجه وما لسنا عليه: <a href="trust.html">مركز الثقة</a>. حالة المنصة الحية: <a href="status.html">حالة الخدمات</a>.</li>
+  </ul>
+  <p>لا ندّعي زبائن أو إيرادات أو تغطية لا نملكها. عندما يصل أول الزبائن ويوافقوا على ذكر أسمائهم، ستظهر كلماتهم هنا حرفياً — لا قبل ذلك.</p>
+
+  <h2>التواصل</h2>
+  <p>راسلنا على <a href="mailto:support@braimsec.world">support@braimsec.world</a> أو عبر <a href="https://wa.me/96176084582">واتساب</a>. الدعم إنسان حقيقي، وهدفنا الرد خلال يوم عمل واحد.</p>
+  <p><a class="btn btn-cta" href="https://api.braimsec.world/trial?lang=ar">ابدأ الفحص الأمني</a> <a class="btn btn-ghost" href="../why.html">لماذا BraimSec</a></p>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 Braim. جميع الحقوق محفوظة.</p>
+    <div class="links">
+      <a href="about.html">من نحن</a>
+      <a href="../why.html">لماذا BraimSec</a>
+      <a href="pricing.html">الأسعار</a>
+      <a href="terms.html">الشروط</a>
+      <a href="privacy.html">الخصوصية</a>
+      <a href="status.html">حالة الخدمات</a>
+      <a href="mailto:support@braimsec.world">التواصل</a>
+    </div>
+  </div>
+</footer>
+<script defer src="../assets/track.js"></script>
+</body>
+</html>
