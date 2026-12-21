@@ -46,11 +46,11 @@
 <li>SCA was not exercised: the corpus contains no dependency manifests.</li>
 <li>Reproduce with one command from the repository: <code>python3 benchmark/run_ground_truth.py</code> (needs <code>SEMGREP_BIN</code>/<code>GITLEAKS_BIN</code> if not on PATH). It rewrites <code>benchmark/results.json</code>.</li>
 </ul>
-<h2>AI triage — not measured here</h2>
-<p>BraimSec's AI layer reviews findings and rejects false alarms with a written verdict, but no AI provider key was configured for this run, so the layer did not execute and <strong>we claim no before/after AI numbers</strong>. When it is measured on this same corpus, the results will be added here with the model and date named. Update, 21 December 2026: an AI provider (Cloudflare Workers AI, model <code>@cf/openai/gpt-oss-120b</code>) is now configured for AI fix suggestions, but it has not yet been measured on this corpus, so the numbers above remain engine-only.</p>
+<h2>AI explanation/fix suggestions — not measured here</h2>
+<p>On Pro and Advanced, BraimSec's AI explains findings and suggests fixes for human review; it does not guarantee removing false positives. No AI provider key was configured for this run, so AI did not execute and <strong>we claim no before/after AI numbers</strong>. When it is measured on this same corpus, the results will be added here with the model and date named. Update, 21 December 2026: an AI provider (Cloudflare Workers AI, model <code>@cf/openai/gpt-oss-120b</code>) is now configured for AI fix suggestions, but it has not yet been measured on this corpus, so the numbers above remain engine-only.</p>
 <h2>Limits — read before quoting</h2>
 <ul>
-<li>48 small, planted samples written by us. This measures detection on known patterns, not performance on real-world codebases. Do not generalize these percentages.</li>
+<li>103 small, planted samples written by us, and the rules were tuned on this corpus. This measures detection on known patterns, not performance on real-world codebases. Do not generalize these percentages.</li>
 <li>Safe samples are short; audit rules that need whole-app context (CSRF middleware, response handling) false-alarm more here than in a full application.</li>
 <li>One run, one day, pinned tool versions above. Registry rules change; rerunning later may move the numbers.</li>
 </ul>
