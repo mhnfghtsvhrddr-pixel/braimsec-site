@@ -36,5 +36,6 @@
 ## Facts
 - Founder: Mahmoud El Kahlaf (Syrian cybersecurity founder based in Lebanon)
 - Certificate example: https://api.braimsec.world/verify/BS-2026-1219-001 (issued by BraimSec itself, not a government accreditation)
+- Payment: monthly card payment via Whop (Starter https://whop.com/braimsec-world/braimsec-starter/ , Pro https://whop.com/braimsec-world/braimsec-pro/ , Advanced https://whop.com/braimsec-world/braimsec-advanced/); annual billing and Lebanon payments via Whish / contact for now. After paying on Whop, send the receipt to BraimSec for manual plan activation.
 - Contact: support@braimsec.world, WhatsApp +96176084582
 - Updated: 21 December 2026
