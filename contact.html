@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.userpilot.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.userpilot.io; connect-src 'self' https://api.braimsec.world https://*.userpilot.io; form-action 'self' https://api.braimsec.world mailto:; base-uri 'self'; object-src 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="theme-color" content="#050c1d">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — BraimSec</title>
+<meta name="description" content="Contact BraimSec: support@braimsec.world or WhatsApp +961 76 084 582. A real human replies; we aim for one business day.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap">
+<meta property="og:title" content="Contact — BraimSec">
+<meta property="og:description" content="Email support@braimsec.world or message us on WhatsApp. A real human replies.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://braimsec.world/contact.html">
+<meta property="og:image" content="https://braimsec.world/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://braimsec.world/assets/og.jpg">
+<link rel="alternate" hreflang="ar" href="https://braimsec.world/ar/contact.html">
+<style>
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:24px 0}
+.contact-card{border:1px solid var(--border);border-radius:14px;padding:22px;background:var(--card)}
+.contact-card h2{margin-top:0;font-size:20px}
+.contact-card p{color:var(--muted)}
+.mailto-form{border:1px solid var(--border);border-radius:14px;padding:22px;background:var(--card);margin:24px 0}
+.mailto-form label{display:block;font-weight:700;margin:14px 0 6px}
+.mailto-form input,.mailto-form textarea{width:100%;box-sizing:border-box;background:var(--bg2);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:12px;font:inherit}
+.mailto-form textarea{min-height:140px;resize:vertical}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="brand" href="index.html">Braim<span>Sec</span></a><ul><li><a href="index.html#how">How it works</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="docs.html">Docs</a></li><li><a href="faq.html">FAQ</a></li><li><a href="contact.html">Contact</a></li><li><a href="ar/contact.html">عربي</a></li><li><a class="btn" href="https://api.braimsec.world/trial">Free trial</a></li></ul></div></nav>
+<main><section class="block"><div class="wrap">
+<h1>Contact BraimSec</h1>
+<p class="lead">Support is a real human — the founder. We aim to reply within one business day; that is a goal, not a guaranteed SLA. Before writing, the <a href="faq.html#troubleshooting">troubleshooting section</a> answers the common failures (failed scan, rejected upload, webhook, GitHub/GitLab, trial limits, AI fix).</p>
+<div class="contact-grid">
+<div class="contact-card"><h2>Email</h2><p>The official address for support, billing and security reports.</p><p><a href="mailto:support@braimsec.world">support@braimsec.world</a></p></div>
+<div class="contact-card"><h2>WhatsApp</h2><p>Fastest for getting started and for Whish payment confirmation from Lebanon.</p><p><a href="https://wa.me/96176084582">+961 76 084 582</a></p></div>
+<div class="contact-card"><h2>Security report</h2><p>Found a vulnerability in BraimSec itself? Email us — details in <a href=".well-known/security.txt">security.txt</a>. Please do not test against other customers' data.</p></div>
+</div>
+<h2>Write to us</h2>
+<p>This is a <strong>mailto form</strong>: pressing the button opens your own email app with the message pre-filled, addressed to support@braimsec.world. Nothing is sent from this website and nothing you type here is stored by us — the message only leaves your device when you press send in your email app.</p>
+<form class="mailto-form" action="mailto:support@braimsec.world" method="get" enctype="text/plain">
+<label for="c-subject">Subject</label>
+<input id="c-subject" name="subject" type="text" placeholder="e.g. Scan failed — scan id …">
+<label for="c-body">Message</label>
+<textarea id="c-body" name="body" placeholder="What happened, the exact error message, and your scan id if you have one."></textarea>
+<p style="margin-top:16px"><button class="btn btn-cta" type="submit">Open in my email app</button></p>
+</form>
+<h2>What to include (and what never to send)</h2>
+<ul>
+<li>Include: your scan id, the exact error text, the repository provider (GitHub/GitLab) or upload size, and roughly when it happened.</li>
+<li>Never send: passwords, API keys, webhook secrets, OAuth tokens, or your source code. We will never ask for them — support cannot recover deleted code, because submitted code is deleted after scanning.</li>
+<li>Billing from Lebanon: pay by Whish to <b dir="ltr">+96176084582</b>, then send the transfer screenshot on WhatsApp. Card checkout is still pending verification — see <a href="pricing.html">pricing</a>.</li>
+</ul>
+<p>Live platform state: <a href="status.html">service status</a>. How we handle your code: <a href="trust.html">Trust Center</a> and <a href="privacy.html">Privacy Policy</a>.</p>
+</div></section></main>
+<footer><div class="wrap"><p>© 2026 Braim. All rights reserved.</p><div class="links"><a href="index.html">Home</a><a href="pricing.html">Pricing</a><a href="faq.html">FAQ</a><a href="about.html">About</a><a href="privacy.html">Privacy</a><a href="status.html">Service status</a><a href="contact.html">Contact</a></div></div></footer>
+<script defer src="assets/track.js"></script>
+</body>
+</html>
