@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.userpilot.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.userpilot.io; connect-src 'self' https://api.braimsec.world https://*.userpilot.io; form-action 'self' https://api.braimsec.world mailto:; base-uri 'self'; object-src 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="theme-color" content="#050c1d">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تحدي «أين الثغرة؟» الأسبوعي — BraimSec</title><meta name="author" content="Mahmoud El Kahlaf"><meta name="description" content="تحدٍّ أسبوعي: عشرة أسطر كود فيها ثغرة واحدة. جدها بنفسك ثم افتح الحل والشرح والإصلاح.">
+<link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="rtl.css"><link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<style>.article{max-width:760px;margin:0 auto;padding:56px 24px 72px}.article h1{font-size:38px;line-height:1.25;margin:14px 0 16px}.article h2{font-size:24px;margin:34px 0 10px}.article p,.article li{color:var(--muted);font-size:17px;line-height:1.85}.kicker{color:var(--accent);font-weight:700;font-size:13px}pre{direction:ltr;text-align:left;background:#0d1420;border:1px solid var(--border);border-radius:12px;padding:18px;overflow-x:auto;font-size:14px;line-height:1.7;color:#c9d6e3}details{border:1px solid var(--border);border-radius:14px;padding:18px 22px;margin-top:24px}summary{cursor:pointer;font-weight:700;font-size:17px}.cta-box{border:1px solid var(--border);border-radius:14px;padding:24px;margin-top:40px}code{direction:ltr;unicode-bidi:embed}.meta{color:var(--muted);font-size:14px}</style><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap">
+<meta property="og:title" content="تحدي «أين الثغرة؟» الأسبوعي — BraimSec">
+<meta property="og:description" content="عشرة أسطر كود، ثغرة واحدة. جدها ثم افتح الحل.">
+<meta property="og:locale" content="ar_LB"><meta property="og:type" content="website">
+<meta property="og:url" content="https://braimsec.world/ar/challenge.html">
+<meta property="og:image" content="https://braimsec.world/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://braimsec.world/ar/challenge.html"></head>
+<body><nav><div class="wrap"><a class="brand" href="index.html">Braim<span>Sec</span></a><ul><li><a href="index.html#how">كيف يعمل</a></li><li><a href="pricing.html">الأسعار</a></li><li><a href="docs.html">التوثيق</a></li><li><a href="about.html">من نحن</a></li><li><a href="contact.html">تواصل معنا</a></li><li><a class="btn" href="https://api.braimsec.world/trial?lang=ar">التجربة المجانية</a></li></ul></div></nav>
+<main class="article"><span class="kicker">تحدي أسبوعي</span><h1>أين الثغرة؟</h1>
+<p class="meta">التحدي رقم 1 · 21 كانون الأول 2026 · الكود من أمثلة BraimSec الموسومة، كتبناه بثغرة مزروعة عمداً — ليس كود عميل.</p>
+<p>عشرة أسطر Python تبحث عن مستخدم بالاسم. في مكان ما ثغرة واحدة خطيرة. جدها قبل أن تفتح الحل:</p>
+<pre>import sqlite3
+
+def find_user(conn, name):
+    cur = conn.cursor()
+    query = "SELECT id, email FROM users WHERE name = '" + name + "'"
+    cur.execute(query)
+    return cur.fetchone()
+
+# usage: find_user(conn, request.args["name"])</pre>
+<p>تلميح: ماذا يحدث إذا كان الاسم المُدخل <code>' OR '1'='1</code>؟</p>
+<details><summary>افتح الحل والشرح</summary>
+<h2>الثغرة: حقن SQL (CWE-89)</h2>
+<p>يُدمج مدخل المستخدم مباشرة في نص الاستعلام، فيستطيع المهاجم تغيير منطق الاستعلام نفسه: إدخال <code>' OR '1'='1</code> يجعل الشرط صحيحاً دائماً ويرجع أول مستخدم في الجدول، وبصيغ أخرى يمكن استخراج بيانات أو تجاوز تسجيل الدخول.</p>
+<h2>الإصلاح: استعلام مُعامَل</h2>
+<pre>def find_user(conn, name):
+    cur = conn.cursor()
+    cur.execute(
+        "SELECT id, email FROM users WHERE name = ?",
+        (name,),
+    )
+    return cur.fetchone()</pre>
+<p>القيمة تمرّ منفصلة عن نص الاستعلام، فتُعامل دائماً كبيانات لا ككود. اقرأ الشرح الكامل في <a href="news/sql-injection.html">مقال حقن SQL</a>.</p>
+</details>
+<p>تحدٍّ جديد كل أسبوع من أمثلتنا الموسومة. وجدتها بسرعة؟ جرّب الفحص على مشروعك — بإذنك وملكيتك فقط.</p>
+<div class="cta-box"><h2 style="margin-top:0">افحص مشروعك مجاناً</h2><p>الصق رابط مستودعك العام واحصل على تقرير بالأدلة — بلا تسجيل وبلا بطاقة.</p><p><a class="btn btn-cta" href="https://api.braimsec.world/trial?lang=ar">افحص مشروعك مجاناً</a></p></div>
+</main><script defer src="../assets/track.js"></script></body></html>
