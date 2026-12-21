@@ -1,12 +1,12 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.userpilot.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.userpilot.io; connect-src 'self' https://api.braimsec.world https://*.userpilot.io; form-action 'self' https://api.braimsec.world mailto:; base-uri 'self'; object-src 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="theme-color" content="#050c1d">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Status — BraimSec</title><meta name="author" content="Mahmoud El Kahlaf"><meta name="description" content="Live status of the BraimSec platform: API, database, worker and trial.">
+<title>Status — BraimSec</title><meta name="author" content="Mahmoud El Kahlaf"><meta name="description" content="Live status of the BraimSec platform: API, database, job broker and scan worker.">
 <link rel="stylesheet" href="assets/style.css"><link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <style>.article{max-width:760px;margin:0 auto;padding:56px 24px 72px}.article h1{font-size:40px;margin:14px 0 16px}.kicker{color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:1.5px;font-size:13px}.row{display:flex;justify-content:space-between;border:1px solid var(--border);border-radius:12px;padding:16px 20px;margin-bottom:12px;font-size:16px}.ok{color:#3fb950;font-weight:700}.bad{color:#f85149;font-weight:700}.muted{color:var(--muted);font-size:14px}</style><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap">
 <meta property="og:title" content="Status — BraimSec">
-<meta property="og:description" content="Live status of the BraimSec platform: API, database, worker and trial.">
+<meta property="og:description" content="Live status of the BraimSec platform: API, database, job broker and scan worker.">
 <meta property="og:locale" content="en_US"><meta property="og:type" content="website">
 <meta property="og:url" content="https://braimsec.world/status.html">
 <meta property="og:image" content="https://braimsec.world/assets/og.jpg">
@@ -22,10 +22,11 @@
 <p class="muted">Checked live from your browser against <a href="https://api.braimsec.world/api/health">api.braimsec.world/api/health</a>. Problems? <a href="https://wa.me/96176084582">Message us on WhatsApp</a>.</p>
 </main>
 <script>
+function esc(s){var e=document.createElement('div');e.textContent=String(s==null?'':s);return e.innerHTML;}
 fetch('https://api.braimsec.world/api/health').then(function(r){return r.json()}).then(function(d){
   var names={database:'Database',broker:'Job broker',worker:'Scan worker'};
   var html='<div class="row"><span>API</span><span class="'+(d.status==='ok'?'ok':'bad')+'">'+(d.status==='ok'?'Operational':'Degraded')+'</span></div>';
-  Object.keys(names).forEach(function(k){var v=(d.checks||{})[k];html+='<div class="row"><span>'+names[k]+'</span><span class="'+(v==='ok'?'ok':'bad')+'">'+(v==='ok'?'Operational':(v||'Unknown'))+'</span></div>';});
+  Object.keys(names).forEach(function(k){var v=(d.checks||{})[k];html+='<div class="row"><span>'+names[k]+'</span><span class="'+(v==='ok'?'ok':'bad')+'">'+(v==='ok'?'Operational':esc(v||'Unknown'))+'</span></div>';});
   document.getElementById('rows').innerHTML=html;
   document.getElementById('checked').textContent='Last checked: '+new Date().toLocaleString();
 }).catch(function(){
