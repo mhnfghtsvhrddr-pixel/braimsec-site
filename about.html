@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="theme-color" content="#050c1d">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About — BraimSec</title>
+<meta name="description" content="What BraimSec is, what the platform does, and who is behind it — stated plainly, with verifiable facts.">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap">
+<meta property="og:title" content="About — BraimSec">
+<meta property="og:description" content="What BraimSec is, what the platform does, and who is behind it — stated plainly, with verifiable facts.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://braimsec.world/about.html">
+<meta property="og:image" content="https://braimsec.world/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://braimsec.world/assets/og.jpg">
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3z" stroke="#38e1ff" stroke-width="2" fill="rgba(56,225,255,.10)"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke="#2f6bff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Braim<span>Sec</span>
+    </a>
+    <ul>
+      <li><a href="index.html#how">How it works</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="docs.html">Docs</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="ar/about.html">عربي</a></li>
+      <li><a class="btn" href="https://api.braimsec.world/trial">Free trial</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="legal">
+  <h1>About BraimSec</h1>
+  <p class="updated">Stated plainly, with facts you can verify.</p>
+
+  <h2>What BraimSec is</h2>
+  <p>BraimSec is a code security scanning platform. It scans your code for vulnerabilities, exposed secrets, and vulnerable dependencies, explains each finding with its evidence (tool, rule, file and line), suggests fixes, and issues a verifiable certificate when a scan comes back clean. The goal is simple: fewer, better findings — and proof when your code is clean, instead of a report nobody can check.</p>
+  <p><strong>Braim</strong> is the parent company; <strong>BraimSec</strong> is its first product.</p>
+
+  <h2>Who is behind it</h2>
+  <p>BraimSec was founded and is operated by <strong>Mahmoud El Kahlaf</strong>, a Syrian founder based in Kaslik, Lebanon, with two years of IT and cybersecurity experience. It is a one-person operation today: the same person builds the platform, runs it, and answers support.</p>
+  <div class="keybox">
+    <p><strong>Plainly:</strong> the company is not yet legally registered. We say so here, in the <a href="trust.html">Trust Center</a>, and to the press, because a security company that hides its own status has no business asking for your code. Official registration is the path we are working toward.</p>
+  </div>
+
+  <h2>What the platform does</h2>
+  <ul>
+    <li><strong>Code scanning</strong> — a deterministic engine (Semgrep rules plus BraimSec custom packs) for Python and JavaScript/TypeScript, secret detection with gitleaks, and dependency scanning (SCA) against OSV advisories. Every finding carries its tool, rule, file and line: evidence, not AI guessing.</li>
+    <li><strong>AI fix suggestions</strong> — for a finding you choose, an AI model proposes a code fix with its reason and caveats. The AI never generates findings; it only helps fix what the engine found. Only the finding metadata and a limited snippet around it are sent to the provider — see the <a href="privacy.html">Privacy Policy</a>.</li>
+    <li><strong>Certificates</strong> — a scan with no critical or high findings earns an automatic certificate: unique number, QR code, public verification page, 90-day validity. It is issued by BraimSec itself — not external accreditation and not government registration — and says exactly that.</li>
+    <li><strong>GitHub and GitLab</strong> — connect your account, pick repositories, and get scans on pull/merge requests with comments, plus scheduled scans and dependency monitoring.</li>
+    <li><strong>History and comparison</strong> — return to previous scans, compare results, and see which vulnerabilities were fixed, which are new, and which remain, across multiple projects from one account.</li>
+  </ul>
+
+  <h2>Verifiable facts</h2>
+  <ul>
+    <li>Our own scan certificate <strong>BS-2026-1219-001</strong>, valid until 19 March 2027: <a href="https://api.braimsec.world/verify/BS-2026-1219-001">verify it publicly</a>.</li>
+    <li>Founder credential — AML Transaction Monitoring (Sumsub Academy): <a href="https://hyperstack.id/credential/fe468677-520f-47e3-a78f-e3834e3ca3d3">verify</a>.</li>
+    <li>Founder credential — IBM SkillsBuild “Getting Started with Cybersecurity” (21 December 2026): <a href="https://www.credly.com/badges/65dec741-b083-439b-a5b1-b07c7690d439">verify on Credly</a>. These are personal training credentials, not company accreditation.</li>
+    <li>Detection measured on our hand-labelled benchmark corpus of 48 samples (24 planted-vulnerable, 24 hardened) on 20 December 2026: 21 of 24 planted vulnerabilities detected (87.5% recall), false alarms on 10 of 24 safe samples (41.7%). Small planted corpus, published with its misses: <a href="benchmark.html">benchmark results and methodology</a>.</li>
+    <li>How we handle your code, who processes it, and what we are not: <a href="trust.html">Trust Center</a>. Live platform state: <a href="status.html">service status</a>.</li>
+  </ul>
+  <p>We do not claim customers, revenue, or coverage we do not have. When the first customers arrive and consent to be named, their words will appear here verbatim — not before.</p>
+
+  <h2>Contact</h2>
+  <p>Email <a href="mailto:support@braimsec.world">support@braimsec.world</a> or message us on <a href="https://wa.me/96176084582">WhatsApp</a>. Support is a real human; we aim to reply within one business day.</p>
+  <p><a class="btn btn-cta" href="https://api.braimsec.world/trial">Start a free scan</a> <a class="btn btn-ghost" href="why.html">Why BraimSec</a></p>
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 Braim. All rights reserved.</p>
+    <div class="links">
+      <a href="about.html">About</a>
+      <a href="why.html">Why BraimSec</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="terms.html">Terms</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="status.html">Service status</a>
+      <a href="mailto:support@braimsec.world">Contact</a>
+    </div>
+  </div>
+</footer>
+<script defer src="assets/track.js"></script>
+</body>
+</html>
