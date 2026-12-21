@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="theme-color" content="#050c1d">
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.userpilot.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.userpilot.io; connect-src 'self' https://api.braimsec.world https://*.userpilot.io; form-action 'self' https://api.braimsec.world mailto:; base-uri 'self'; object-src 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="theme-color" content="#050c1d">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BraimSec Trust Center — what the system actually does</title><meta name="description" content="Where BraimSec processes data, who can access it, how deletion works, how to report a vulnerability, and what we do not claim.">
 <link rel="stylesheet" href="assets/style.css"><link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -10,7 +10,7 @@
 <meta property="og:type" content="website"><meta property="og:url" content="https://braimsec.world/trust.html">
 <meta property="og:image" content="https://braimsec.world/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://braimsec.world/assets/og.jpg">
-</head><body><nav><div class="wrap"><a class="brand" href="index.html">Braim<span>Sec</span></a><ul><li><a href="index.html#how">How it works</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="docs.html">Docs</a></li><li><a href="news.html">News</a></li><li><a href="about.html">About</a></li><li><a href="ar/trust.html">عربي</a></li><li><a class="btn" href="https://api.braimsec.world/trial">Free trial</a></li></ul></div></nav>
+</head><body><nav><div class="wrap"><a class="brand" href="index.html">Braim<span>Sec</span></a><ul><li><a href="index.html#how">How it works</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="docs.html">Docs</a></li><li><a href="news.html">News</a></li><li><a href="about.html">About</a></li><li><a href="ar/trust.html">عربي</a></li><li><a href="contact.html">Contact</a></li><li><a class="btn" href="https://api.braimsec.world/trial">Free trial</a></li></ul></div></nav>
 <main class="article"><span class="kicker">Trust Center</span><h1>What the system actually does</h1>
 <p>Last updated <strong>21 December 2026</strong>. This page describes the system as it runs today — not a roadmap and not a promise. Where something is not in place, we say so.</p>
 
@@ -24,6 +24,7 @@
 <li><strong>Isolated run, then deletion:</strong> uploaded archives and cloned repositories live in a temporary directory on our New Jersey server only while the scan runs, and are deleted when the scan completes or fails. Support cannot retrieve your code afterwards.</li>
 <li><strong>Secrets in findings are masked</strong> before storage and on display; webhook signing secrets and OAuth tokens are stored encrypted, API keys only as hashes.</li>
 <li><strong>AI sees a snippet, not your codebase:</strong> only when you ask for an AI fix suggestion, and only the finding metadata plus about 21 lines around it (see the table below).</li>
+<li><strong>Evidence snippets:</strong> for each finding we retain a short excerpt of the flagged lines only (the flagged range plus one context line on each side, at most 5 lines), never your full file. Secret values inside the excerpt are masked before storage — only the first 4 and last 2 characters of a long value remain visible — and the excerpt is deleted together with the scan results it belongs to.</li>
 </ul>
 
 <h2>Where data is processed, and who receives it</h2>
