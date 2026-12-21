@@ -4,19 +4,19 @@
 <meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.userpilot.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.userpilot.io; connect-src 'self' https://api.braimsec.world https://*.userpilot.io; form-action 'self' https://api.braimsec.world mailto:; base-uri 'self'; object-src 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#050c1d">
-<title>BraimSec — Code security scanning, minus the noise</title>
+<title>BraimSec — Code security scanning, minus the noise</title><meta name="author" content="Mahmoud El Kahlaf">
 <meta name="description" content="BraimSec scans Python and JavaScript/TypeScript code with a deterministic engine, then an AI triage layer separates real vulnerabilities from false alarms.">
 <meta property="og:title" content="BraimSec — Code security scanning, minus the noise.">
 <meta property="og:description" content="BraimSec scans Python and JavaScript/TypeScript code with a deterministic engine, then an AI triage layer separates real vulnerabilities from false alarms.">
-<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US"><meta property="og:type" content="website">
 <meta property="og:url" content="https://braimsec.world/">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:image" content="https://braimsec.world/assets/og.jpg">
 <meta name="twitter:image" content="https://braimsec.world/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<link rel="canonical" href="https://braimsec.world/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"BraimSec","applicationCategory":"SecurityApplication","operatingSystem":"Web","url":"https://braimsec.world/","offers":{"@type":"Offer","price":"10","priceCurrency":"USD"},"description":"AI-powered code security scanning with false-alarm triage and QR-verifiable security certificates."}</script>
+
+
 
 <link rel="stylesheet" href="assets/style.css">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -33,7 +33,7 @@ window.addEventListener("load", function() {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap">
-</head>
+<link rel="canonical" href="https://braimsec.world/"><link rel="alternate" hreflang="en" href="https://braimsec.world/"><link rel="alternate" hreflang="ar" href="https://braimsec.world/ar/"><link rel="alternate" hreflang="x-default" href="https://braimsec.world/"><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://braimsec.world/#organization", "name": "BraimSec", "url": "https://braimsec.world/", "logo": "https://braimsec.world/assets/favicon.svg", "email": "support@braimsec.world", "founder": {"@type": "Person", "name": "Mahmoud El Kahlaf", "url": "https://braimsec.world/about.html", "sameAs": ["https://www.credly.com/badges/65dec741-b083-439b-a5b1-b07c7690d439", "https://hyperstack.id/credential/fe468677-520f-47e3-a78f-e3834e3ca3d3"]}, "contactPoint": {"@type": "ContactPoint", "contactType": "customer support", "email": "support@braimsec.world", "availableLanguage": ["en", "ar"]}}, {"@type": "WebSite", "@id": "https://braimsec.world/#website", "url": "https://braimsec.world/", "name": "BraimSec", "inLanguage": ["en", "ar"], "publisher": {"@id": "https://braimsec.world/#organization"}}, {"@type": "SoftwareApplication", "name": "BraimSec", "applicationCategory": "SecurityApplication", "operatingSystem": "Web", "url": "https://braimsec.world/", "inLanguage": "en", "description": "BraimSec scans Python and JavaScript/TypeScript code with a deterministic engine, then an AI triage layer separates real vulnerabilities from false alarms.", "publisher": {"@id": "https://braimsec.world/#organization"}, "offers": [{"@type": "Offer", "name": "Starter", "price": "10", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Pro", "price": "40", "priceCurrency": "USD"}, {"@type": "Offer", "name": "Advanced", "price": "120", "priceCurrency": "USD"}]}]}</script></head>
 <body>
 <nav>
   <div class="wrap">
@@ -182,7 +182,7 @@ return conn.execute(
     "SELECT * FROM users WHERE username = ?", (username,)
 ).fetchall()</code></div>
       <p class="report-fix"><strong>Recommendation:</strong> use a parameterized query (prepared statement) so user input is sent as data, never as SQL — then re-scan to confirm the finding is gone.</p>
-      <p class="report-scope"><strong>What was actually scanned:</strong> our hand-labeled benchmark corpus of 48 samples (24 planted-vulnerable, 24 hardened; Python, JavaScript, TypeScript) on 20 December 2026, with the production engine path — Semgrep 1.178.0 registry rules + BraimSec custom packs + gitleaks 8.28.0. Result: 21 of 24 planted vulnerabilities detected (87.5% recall), false alarms on 10 of 24 safe samples (41.7%). Small planted corpus, not a claim about your codebase — full methodology, misses and false alarms are published: <a href="benchmark.html">benchmark results</a>.</p>
+      <p class="report-scope"><strong>What was actually scanned:</strong> our hand-labeled benchmark corpus of 48 samples (24 planted-vulnerable, 24 hardened; Python, JavaScript, TypeScript) on 20 December 2026, with the production engine path — Semgrep 1.178.0 registry rules + BraimSec custom packs + gitleaks 8.28.0. Result: 21 of 24 planted vulnerabilities detected (87.5% recall), false alarms on 10 of 24 safe samples (41.7%). Small planted corpus, not a claim about your codebase — Update 21 December 2026: the corpus was expanded to 103 samples and false alarms on the original 48 fell to 0 — full methodology, misses and false alarms are published: <a href="benchmark.html">benchmark results</a>.</p>
     </div>
   </div>
 </section>
