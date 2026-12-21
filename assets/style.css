@@ -400,7 +400,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
   .section-cta { text-align: center; margin-top: 22px; }
 
   section.pricing-block { padding-top: 34px; padding-bottom: 40px; }
-  section.pricing-block h2.pricing-title { font-size: 36px; line-height: 1.2; margin-bottom: 8px; }
+  section.pricing-block .pricing-title { font-size: 36px; line-height: 1.2; margin-bottom: 8px; }
   section.pricing-block p.lead { margin-bottom: 0; }
   .toggle { width: fit-content; max-width: 100%; margin: 22px auto 30px; }
   .toggle button {
