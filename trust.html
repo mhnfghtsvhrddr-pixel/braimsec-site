@@ -33,7 +33,7 @@
 <tr><td>InterServer (Premium VPS)</td><td>Runs the API, dashboard, scan workers and database</td><td>Account data, scan findings, and your code <em>only while a scan runs</em></td><td>New Jersey, USA</td></tr>
 <tr><td>GitHub Pages</td><td>Hosts this static marketing site</td><td>Page requests only — no account data, no submitted code</td><td>GitHub infrastructure</td></tr>
 <tr><td>Namecheap</td><td>Domain, DNS, and forwarding of <code>support@braimsec.world</code> mail</td><td>Emails you send to our support address</td><td>Namecheap infrastructure</td></tr>
-<tr><td>Google Fonts</td><td>Fonts on the marketing site</td><td>Your browser requests font files from Google (IP address and browser agent, as with any web request)</td><td>Google infrastructure</td></tr>
+<tr><td>Google Fonts</td><td>Fonts on the marketing site</td><td>Your browser requests font files from Google (IP address and browser agent, as with any web request)</td><td>Google infrastructure</td></tr><tr><td>Userpilot</td><td>Onboarding/analytics on the home and pricing pages only</td><td>Standard browser/request data and page-interaction events; never your repository URL, code, or form contents</td><td>Userpilot infrastructure</td></tr>
 <tr><td>Whish</td><td>Manual payment for customers in Lebanon</td><td>The transfer itself, arranged over WhatsApp; we see the sender details Whish shows us</td><td>Lebanon</td></tr>
 <tr><td>WhatsApp (Meta)</td><td>Support and subscription contact, if you message us there</td><td>Your phone number and the messages you send</td><td>Meta infrastructure</td></tr>
 <tr><td>GitHub / GitLab (optional)</td><td>Only if <em>you</em> link your account: repository listing, webhooks, PR/MR comments</td><td>An OAuth token (stored encrypted on our server), repository metadata, and code cloned for scans you trigger</td><td>GitHub / GitLab infrastructure</td></tr>
@@ -41,13 +41,13 @@
 <tr><td>Whop — <strong>active</strong></td><td>Monthly card payments for Starter / Pro / Advanced</td><td>Billing details are handled by Whop; we receive the purchase/receipt details needed to activate your plan. We never see or store your card number.</td><td>Whop infrastructure</td></tr>
 <tr><td>Cloudflare Workers AI — <strong>active</strong></td><td>AI fix suggestions, model <code>@cf/openai/gpt-oss-120b</code></td><td>For each finding you ask it to review: the finding metadata (tool, rule, severity, message, file and line) plus a limited code snippet of about 21 lines around the finding — not your whole codebase. Cloudflare's model page states zero data retention for this model.</td><td>Cloudflare infrastructure</td></tr>
 </table></div>
-<p>Website analytics are first-party and run on our own server: page viewed, button clicked, referring domain, device class, and a random visitor id in your browser's local storage. We do not store your IP address for analytics, do not fingerprint, and honor Do Not Track.</p>
+<p>Our own website analytics are first-party and run on our own server (Userpilot, above, is the one third-party exception, on the home and pricing pages only): page viewed, button clicked, referring domain, device class, and a random visitor id in your browser's local storage. We do not store your IP address for analytics, do not fingerprint, and honor Do Not Track.</p>
 
 <h2>Who can access customer data</h2>
 <ul>
 <li><strong>One person.</strong> BraimSec is operated by its founder alone. There is no support team, no security team, and no other employees with access. The founder holds server root access and reads support mail.</li>
 <li><strong>Your code cannot be inspected after a scan</strong> — it is deleted when the scan finishes (see below), so support cannot retrieve it.</li>
-<li>API keys are stored only as SHA-256 hashes; passwords as salted scrypt hashes; dashboard and analytics sessions as hashes. Raw secrets are never stored.</li>
+<li>API keys are stored only as SHA-256 hashes; passwords as salted scrypt hashes; dashboard and analytics sessions as hashes. Webhook signing secrets and OAuth tokens are stored encrypted, never in plain text.</li>
 <li>Data is isolated per organization; a key scoped to one project sees only that project. The dashboard password session is read-only — write operations require a real API key.</li>
 <li>Security-relevant actions (key creation/revocation, logins, deletions, billing events) are written to an audit log. Entry points are rate-limited, and all traffic runs over HTTPS/TLS.</li>
 </ul>
@@ -57,7 +57,7 @@
 <li><strong>Submitted code: deleted after the scan.</strong> Uploaded archives and cloned repositories live in a temporary directory that is removed when the scan completes or fails. This is why a rescan of an uploaded zip asks you to re-upload.</li>
 <li><strong>Findings and account data are kept</strong> — rule, file, line, severity, message, and your email if you left one — so your dashboard, history and diffs work. There is currently no automatic expiry for findings; they remain until you delete your account or ask us to delete them.</li>
 <li><strong>Backups:</strong> nightly server backups plus an encrypted off-server copy pulled daily; the last 7 encrypted copies are kept. The encryption password is stored separately from the backups and never on the server.</li>
-<li><strong>Delete your account yourself:</strong> in the dashboard Billing tab, press “Delete account &amp; data” and confirm by typing <code>DELETE</code>. Your organization, keys, scans, findings, invoices and other organization rows are removed from the live database immediately. Encrypted backups rotate out within 7 daily copies. This cannot be undone.</li>
+<li><strong>Delete your account yourself:</strong> in the dashboard Subscription tab, press “Delete account &amp; data” and confirm by typing <code>DELETE</code>. Your organization, keys, scans, findings, invoices and other organization rows are removed from the live database immediately. Encrypted backups rotate out within 7 daily copies. This cannot be undone.</li>
 <li>You can also email <a href="mailto:support@braimsec.world">support@braimsec.world</a> to request access, export, correction or deletion of your data.</li>
 </ul>
 
