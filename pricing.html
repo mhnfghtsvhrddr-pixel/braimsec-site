@@ -73,6 +73,7 @@ window.addEventListener("load", function() {
           <li><strong>Reports:</strong> SARIF export (PDF from Pro)</li>
           <li><strong>AI fix reviews:</strong> not included (from Pro)</li>
           <li>Python + JavaScript/TypeScript, secret detection, dependency scan</li>
+          <li><strong>Workflow:</strong> GitHub/GitLab linking + PR/MR scans and comments, CI examples, API access (webhooks from Pro)</li>
           <li>Clean-scan certificate · WhatsApp + email support</li>
         </ul>
         <p style="margin-top:20px;display:flex;flex-direction:column;gap:10px;"><a class="btn" href="https://whop.com/braimsec-world/braimsec-starter/" target="_blank" rel="noopener">Pay by card via Whop — $10/month</a><a class="btn btn-ghost" id="choose-starter" href="https://wa.me/96176084582?text=Hi%20BraimSec%21%20I%27d%20like%20to%20subscribe%20to%20the%20Starter%20plan%20%28monthly%29." target="_blank" rel="noopener">Choose Starter via WhatsApp / Whish (Lebanon)</a></p>
@@ -89,7 +90,7 @@ window.addEventListener("load", function() {
           <li><strong>1,000 scans / month</strong></li>
           <li><strong>Reports:</strong> SARIF + <strong>PDF reports</strong></li>
           <li><strong>AI:</strong> <strong>200 AI fix reviews / month</strong> with reasoning</li>
-          <li><strong>Workflow:</strong> GitHub/GitLab PR scans, webhooks, CI examples, API access</li>
+          <li><strong>Workflow:</strong> everything in Starter (incl. GitHub/GitLab PR/MR scans) + <strong>webhooks &amp; alerts</strong></li>
           <li>Everything in Starter · WhatsApp + email support</li>
         </ul>
         <p style="margin-top:20px;display:flex;flex-direction:column;gap:10px;"><a class="btn" href="https://whop.com/braimsec-world/braimsec-pro/" target="_blank" rel="noopener">Pay by card via Whop — $40/month</a><a class="btn btn-ghost" id="choose-pro" href="https://wa.me/96176084582?text=Hi%20BraimSec%21%20I%27d%20like%20to%20subscribe%20to%20the%20Pro%20plan%20%28monthly%29." target="_blank" rel="noopener">Choose Pro via WhatsApp / Whish (Lebanon)</a></p>
@@ -136,7 +137,7 @@ window.addEventListener("load", function() {
     </div>
     <div class="calc-checks">
       <label><input type="checkbox" id="calc-pdf"> I need PDF reports</label>
-      <label><input type="checkbox" id="calc-webhooks"> I need webhooks / PR workflow</label>
+      <label><input type="checkbox" id="calc-webhooks"> I need webhooks / alerts (PR scans are in every plan)</label>
       <label><input type="checkbox" id="calc-audit"> I need an audit log</label>
     </div>
     <div class="calc-result" id="calc-result" aria-live="polite"></div>
@@ -154,14 +155,14 @@ window.addEventListener("load", function() {
           <li><strong>Exposed secrets</strong> with gitleaks (API keys, tokens, private keys)</li>
           <li><strong>Vulnerable dependencies</strong> (SCA via OSV: requirements.txt, package-lock.json, go.mod, Cargo.lock, Gemfile.lock)</li>
           <li><strong>Configuration:</strong> Dockerfile, Terraform and GitHub Actions security rules</li>
-          <li><strong>Integrations:</strong> GitHub/GitLab OAuth linking, PR/MR scans and comments, webhooks (Pro and up), CI examples, SARIF for GitHub code scanning, PDF reports (Pro and up)</li>
+          <li><strong>Integrations:</strong> GitHub/GitLab OAuth linking and PR/MR scans and comments (every plan), webhooks (Pro and up), CI examples, SARIF for GitHub code scanning, PDF reports (Pro and up)</li>
         </ul>
       </div>
       <div class="card">
         <h3>How results are verified</h3>
         <ul>
           <li>Every finding carries its <strong>evidence</strong>: tool, rule, file, line and message — the engine found it, the AI did not invent it</li>
-          <li>Measured on our hand-labelled benchmark of 48 samples: <strong>87.5% recall, 41.7% false alarms</strong> — misses published too: <a href="benchmark.html">benchmark results</a></li>
+          <li>Measured on 21 December 2026 on our hand-labelled benchmark of 103 samples written by BraimSec (51 planted-vulnerable, 52 hardened), with the rules tuned on that corpus: <strong>51 of 51 planted vulnerabilities detected and false alarms on 0 of 52 safe samples, on this corpus</strong> — a small planted corpus, not a claim about your codebase; the earlier 48-sample run of 20 December 2026 (87.5% recall, 41.7% false alarms) is kept as dated history: <a href="benchmark.html">benchmark results</a></li>
           <li>After fixing, <strong>rescan</strong> and compare: new / fixed / remaining, per project</li>
           <li><strong>AI code fix is available</strong> on Pro (200/month) and Advanced (2,000/month): a suggested diff with reason and caveats — you review and apply it</li>
         </ul>
@@ -211,7 +212,7 @@ window.addEventListener("load", function() {
         <tr><th scope="row">Security certificate (clean scan)</th><td>✓</td><td>✓</td><td>✓</td></tr>
         <tr><th scope="row">GitHub / GitLab linking + PR scans + CI examples</th><td>✓</td><td>✓</td><td>✓</td></tr>
         <tr><th scope="row">Webhooks &amp; alerts</th><td>—</td><td>✓</td><td>✓</td></tr>
-        <tr><th scope="row">AI triage / fix suggestions</th><td>—</td><td>200 AI reviews/mo *</td><td>2,000 AI reviews/mo *</td></tr>
+        <tr><th scope="row">AI explanation / fix suggestions (not measured in benchmark)</th><td>—</td><td>200 AI reviews/mo *</td><td>2,000 AI reviews/mo *</td></tr>
         <tr><th scope="row">Audit log</th><td>—</td><td>—</td><td>✓</td></tr>
         <tr><th scope="row">Support</th><td>WhatsApp + email, aim: reply within 1 business day (goal, not SLA)</td><td>Same</td><td>Priority queue, same channels (goal, not SLA)</td></tr>
         </tbody>
@@ -315,7 +316,7 @@ function setBilling(mode) {
     var p=fit[0];var why=[];
     why.push(need.projects+' project(s)');why.push(need.scans+' scans/month');why.push(need.seats+' seat(s)');
     if(need.ai>0)why.push(need.ai+' AI fix reviews/month');
-    if(need.pdf)why.push('PDF reports');if(need.webhooks)why.push('webhooks / PR workflow');if(need.audit)why.push('audit log');
+    if(need.pdf)why.push('PDF reports');if(need.webhooks)why.push('webhooks / alerts');if(need.audit)why.push('audit log');
     el.innerHTML='<strong>'+p.name+'</strong> — $'+p.mo+'/month or $'+p.yr.toLocaleString()+'/year (annual = 2 months free).<br>Why: it is the cheapest plan covering '+why.join(', ')+'.'+(p.name==='Starter'?' You do not need a bigger plan for this.':'');
   }
   ['calc-projects','calc-scans','calc-seats','calc-ai','calc-pdf','calc-webhooks','calc-audit'].forEach(function(id){
