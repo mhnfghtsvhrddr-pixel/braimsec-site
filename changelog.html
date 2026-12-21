@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#050c1d">
 <title>Changelog — BraimSec</title><meta name="author" content="Mahmoud El Kahlaf">
-<meta name="description" content="BraimSec changelog: what shipped, when.">
+<meta name="description" content="BraimSec changelog: what shipped and when, including dated corrections when an earlier entry turned out wrong.">
 <link rel="stylesheet" href="assets/style.css">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <style>
@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap">
 <meta property="og:title" content="Changelog — BraimSec">
-<meta property="og:description" content="BraimSec changelog: what shipped, when.">
+<meta property="og:description" content="BraimSec changelog: what shipped and when, including dated corrections when an earlier entry turned out wrong.">
 <meta property="og:locale" content="en_US"><meta property="og:type" content="website">
 <meta property="og:url" content="https://braimsec.world/changelog.html">
 <meta property="og:image" content="https://braimsec.world/assets/og.jpg">
@@ -58,7 +58,7 @@
     <ul>
       <li>AI fix generation is live via Cloudflare Workers AI (<code>@cf/openai/gpt-oss-120b</code>): a limited snippet around each finding is sent, never the whole codebase. See the <a href="trust.html">Trust Center</a>.</li>
       <li>Transactional email is live via Brevo from <code>support@braimsec.world</code> — welcome, trial-expiry and cancellation notices. (Correction: an earlier entry dated this October 20; the sending service was only activated on December 21.)</li>
-      <li>Correction: crypto checkout via NOWPayments (entry of October 5) is not enabled; card payment is pending Paddle verification and Whish is available for Lebanon.</li>
+      <li>Correction: crypto checkout via NOWPayments (entry of October 5) is not enabled and is not a way to pay today.</li>
       <li>Update (later on December 21): monthly card payment is now live via Whop for Starter / Pro / Advanced, linked from the <a href="pricing.html">pricing page</a>. Annual billing remains via Whish / contact for now.</li>
     </ul>
   </div>
@@ -67,7 +67,7 @@
     <span class="date">December 5, 2026</span>
     <h2>Certifications &amp; Arabic site</h2>
     <ul>
-      <li>New Certifications section on the homepage: AML Transaction Monitoring, issued to Mahmoud El Kahlaf by Sumsub Academy on 11 October 2026 — <a href="https://hyperstack.id/credential/fe468677-520f-47e3-a78f-e3834e3ca3d3" target="_blank" rel="noopener">verify credential</a>.</li>
+      <li>Founder credential published: AML Transaction Monitoring (personal training credential, not company accreditation), issued to Mahmoud El Kahlaf by Sumsub Academy on 11 October 2026 — <a href="https://hyperstack.id/credential/fe468677-520f-47e3-a78f-e3834e3ca3d3" target="_blank" rel="noopener">verify credential</a>.</li>
       <li>Arabic version of the site is live at <a href="https://braimsec.world/ar/">braimsec.world/ar/</a> — homepage and pricing in Arabic.</li>
     </ul>
   </div>
@@ -76,7 +76,7 @@
     <span class="date">October 21, 2026</span>
     <h2>Try it without signing up</h2>
     <ul>
-      <li>Public trial scans: paste any public GitHub repo URL at braimsec.world/trial — no account needed.</li>
+      <li>Public trial scans: paste any public GitHub or GitLab repo URL at api.braimsec.world/trial — no account needed.</li>
       <li>Trial API for developers: <code>POST /api/trial/scans</code> (see <a href="docs.html">Docs</a>).</li>
       <li>Cleaner trial summaries: duplicate rule-family findings on the same line are merged, with the top 5 shown by severity.</li>
       <li>Site refresh: official launch polish across braimsec.world.</li>
@@ -85,9 +85,9 @@
 
   <div class="release">
     <span class="date">October 20, 2026</span>
-    <h2>Email notifications</h2>
+    <h2>Backups &amp; API reference</h2>
     <ul>
-      <li>Transactional email is live: scan-failure alerts and trial notifications via <code>support@braimsec.world</code>.</li>
+      <li><em>Correction (December 21): transactional email was not live on this date; it was activated on December 21 via Brevo — see the entry above.</em></li>
       <li>Nightly backups verified with a successful restore test.</li>
       <li>Interactive API reference at api.braimsec.world/docs with strict documentation linting.</li>
     </ul>
@@ -95,10 +95,9 @@
 
   <div class="release">
     <span class="date">October 5, 2026</span>
-    <h2>Crypto payments</h2>
+    <h2>Crypto payments — not enabled</h2>
     <ul>
-      <li>Pay with USDT (BNB Smart Chain) via NOWPayments — hosted invoice, automatic plan activation on confirmation.</li>
-      <li>Checkout page with plan and billing-cycle selection.</li>
+      <li><em>Correction (December 21): crypto checkout via NOWPayments is not enabled and is not a way to pay today. Monthly card payment is via Whop; annual and Lebanon payments are via Whish / contact.</em></li>
     </ul>
   </div>
 
@@ -127,7 +126,7 @@
     <ul>
       <li>braimsec.world goes live: product pages, pricing, terms, privacy, and refund policy.</li>
       <li>Subscription billing with Starter, Pro, and Advanced plans; 7-day free trial on every plan.</li>
-      <li>Core scanning: Python and JavaScript/TypeScript, deterministic engine plus AI triage, SARIF export.</li>
+      <li>Core scanning: Python and JavaScript/TypeScript, deterministic engine, SARIF export.</li>
     </ul>
   </div>
 </div>
