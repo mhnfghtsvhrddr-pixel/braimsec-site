@@ -79,7 +79,7 @@ window.addEventListener("load", function() {
         try { localStorage.setItem('braimsec_hero_draft', input.value); } catch (e) {}
       });
       form.addEventListener('submit', function (ev) {
-        if (!/^https:\/\/(github|gitlab)\.com\/.+/.test(input.value.trim())) {
+        if (!/^https:\/\/(github|gitlab)\.com\/(?:[^\/\s]+\/)+[^\/\s]+\/?$/.test(input.value.trim())) {
           ev.preventDefault();
           note.setAttribute('role', 'alert');
           note.textContent = "That doesn't look like a public GitHub/GitLab repo URL — check it and try again. Your text is saved here, nothing is lost.";
@@ -104,7 +104,7 @@ window.addEventListener("load", function() {
 </header>
 
 
-<section class="block" id="tools"><div class="wrap"><h2>Tools organized in six groups</h2><p class="lead">Everything you need to secure your code, organized instead of scattered.</p><div class="pills"><span class="pill on">All</span><span class="pill">Scan</span><span class="pill">Analyze</span><span class="pill">Fix</span><span class="pill">Reports</span><span class="pill">Monitor</span><span class="pill">Document</span></div><div class="tools-grid"><div class="card tool-card"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#38e1ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></span><h3>Website & app scanning</h3><p>Paste a public repo URL or upload a ZIP and get a free security scan, no signup.</p></div><div class="card tool-card"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#38e1ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6"/></svg></span><h3>Code analysis & vulnerability detection</h3><p>Semgrep engine, BraimSec rules, leaked-secret detection and dependency scanning.</p></div><div class="card tool-card"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#38e1ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg></span><h3>AI security fix suggestions</h3><p>On Pro and Advanced: for a finding you choose, an explanation and a fix suggestion you review before applying it.</p></div><div class="card tool-card"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#38e1ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h5M10 17h5"/></svg></span><h3>Security reports</h3><p>Rich per-finding report with file, line and severity, plus SARIF and PDF export.</p></div><div class="card tool-card"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#38e1ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 6-2 7-2 7h16s-2-1-2-7"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg></span><h3>Monitoring & alerts</h3><p>Automatic scans on every pull request, schedules, and alerts for new dependency flaws.</p></div><div class="card tool-card"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#38e1ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg></span><h3>Documentation & project management</h3><p>QR-verifiable scan certificate and one dashboard for all your projects and results.</p></div></div></div></section>
+<section class="block" id="tools"><div class="wrap"><h2>Tools organized in six groups</h2><p class="lead">Everything you need to secure your code, organized instead of scattered.</p><div class="pills" role="group" aria-label="Tools"><button type="button" class="pill on" data-filter="all" aria-pressed="true">All</button><button type="button" class="pill" data-filter="scan" aria-pressed="false">Scan</button><button type="button" class="pill" data-filter="analyze" aria-pressed="false">Analyze</button><button type="button" class="pill" data-filter="fix" aria-pressed="false">Fix</button><button type="button" class="pill" data-filter="reports" aria-pressed="false">Reports</button><button type="button" class="pill" data-filter="monitor" aria-pressed="false">Monitor</button><button type="button" class="pill" data-filter="document" aria-pressed="false">Document</button></div><div class="tools-grid"><div class="card tool-card" data-cat="scan"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#38e1ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></span><h3>Repository &amp; app code scanning</h3><p>Paste a public repo URL or upload a ZIP and get a free security scan, no signup.</p></div><div class="card tool-card" data-cat="analyze"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#38e1ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6"/></svg></span><h3>Code analysis & vulnerability detection</h3><p>Semgrep engine, BraimSec rules, leaked-secret detection and dependency scanning.</p></div><div class="card tool-card" data-cat="fix"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#38e1ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg></span><h3>AI security fix suggestions</h3><p>On Pro and Advanced: for a finding you choose, an explanation and a fix suggestion you review before applying it.</p></div><div class="card tool-card" data-cat="reports"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#38e1ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h5M10 17h5"/></svg></span><h3>Security reports</h3><p>Rich per-finding report with file, line and severity, plus SARIF export (PDF reports on Pro and Advanced).</p></div><div class="card tool-card" data-cat="monitor"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#38e1ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 6-2 7-2 7h16s-2-1-2-7"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg></span><h3>Monitoring & alerts</h3><p>Automatic scans on every pull request, schedules, and alerts for new dependency flaws.</p></div><div class="card tool-card" data-cat="document"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#38e1ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg></span><h3>Documentation & project management</h3><p>QR-verifiable scan certificate and one dashboard for all your projects and results.</p></div></div></div></section>
 <section class="block" id="history"><div class="wrap"><div class="card history-card"><h2>Your previous scans are always at hand</h2><p>Return to any previous scan, compare results between two scans, and see exactly which vulnerabilities were fixed and which are still open — and manage multiple projects from one account.</p><div class="history-points"><span class="pill">Scan history</span><span class="pill">Result comparison</span><span class="pill">New / fixed / remaining</span><span class="pill">Multiple projects</span></div></div></div></section>
 <section class="block" id="features">
   <div class="wrap">
@@ -114,7 +114,7 @@ window.addEventListener("load", function() {
       <div class="card">
         <span class="icon">🔍</span>
         <h3>Deterministic engine</h3>
-        <p>Hundreds of security rules plus secret detection run on every scan. Same code, same results — every time. No flaky black boxes.</p>
+        <p>Security rules plus secret detection run on every scan. Same code, same results — every time. No flaky black boxes.</p>
       </div>
       <div class="card">
         <span class="icon">🧠</span>
@@ -233,7 +233,7 @@ return conn.execute(
         <h3>Advanced</h3>
         <div class="price">$120<small>/mo</small></div>
         <p class="per">or $1,200/year</p>
-        <p>For organizations with compliance needs and dedicated support.</p>
+        <p>For larger teams that need an audit log and priority support.</p>
       </div>
     </div>
     <p class="section-cta"><a class="btn btn-ghost" href="pricing.html">Compare plans in detail</a></p>
@@ -246,7 +246,7 @@ return conn.execute(
     <div class="grid">
       <div class="card"><h3>3 steps</h3><p>Paste a public repo link, run the scan, read the report. No signup needed for a trial scan.</p></div>
       <div class="card"><h3>7 days</h3><p>Every new account gets a full Pro trial for 7 days. No card is taken, so nothing is charged when it ends.</p></div>
-      <div class="card"><h3>1 step to cancel</h3><p>Dashboard, Billing tab, “Cancel subscription”. Immediate, and your data is kept unless you delete it.</p></div>
+      <div class="card"><h3>1 step to cancel</h3><p>Dashboard, Subscription tab, “Cancel subscription”. Immediate, and your data is kept unless you delete it.</p></div>
       <div class="card"><h3>Support</h3><p>Real human support on WhatsApp and email. We aim to reply within one business day — that is a goal, not a guarantee.</p></div>
     </div>
   </div>
@@ -275,11 +275,11 @@ return conn.execute(
       </details>
       <details>
         <summary>How do I cancel instantly?</summary>
-        <p>One step: open the dashboard, Billing tab, press “Cancel subscription”. It takes effect immediately — no card is taken for the trial, so nothing is charged. Access continues until the trial/period ends, then free quotas apply and your data is kept. Deleting your account and data is also available in the same tab.</p>
+        <p>One step: open the dashboard, Subscription tab, press “Cancel subscription”. It takes effect immediately — no card is taken for the trial, so nothing is charged. Access continues until the trial/period ends, then free quotas apply and your data is kept. Deleting your account and data is also available in the same tab.</p>
       </details>
       <details>
         <summary>Do you offer on-premise deployment?</summary>
-        <p>On-premise is on the roadmap for enterprise customers. <a href="mailto:support@braimsec.world?subject=On-premise%20inquiry">Talk to us</a> if you need it.</p>
+        <p>On-premise deployment is not offered today. <a href="mailto:support@braimsec.world?subject=On-premise%20inquiry">Talk to us</a> if you need it.</p>
       </details>
     </div>
   </div>
@@ -287,7 +287,7 @@ return conn.execute(
 
 <footer>
   <div class="wrap">
-    <div class="trust-badges"><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2" stroke="#3fb950" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#3fb950" stroke-width="2"/></svg>SSL encrypted connection</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3z" stroke="#3fb950" stroke-width="2"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke="#2f6bff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Your code never trains AI models</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#3fb950" stroke-width="2"/><path d="M8.5 12.5l2.5 2.5 4.5-5.5" stroke="#3fb950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>14-day money-back guarantee</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="#3fb950" stroke-width="2"/><path d="M4 21c0-4 3.5-6.5 8-6.5s8 2.5 8 6.5" stroke="#3fb950" stroke-width="2" stroke-linecap="round"/></svg>Real human support</span></div>
+    <div class="trust-badges"><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2" stroke="#3fb950" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#3fb950" stroke-width="2"/></svg>HTTPS/TLS encrypted connection</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3z" stroke="#3fb950" stroke-width="2"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke="#2f6bff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Your code never trains AI models</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#3fb950" stroke-width="2"/><path d="M8.5 12.5l2.5 2.5 4.5-5.5" stroke="#3fb950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>14-day money-back guarantee</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="#3fb950" stroke-width="2"/><path d="M4 21c0-4 3.5-6.5 8-6.5s8 2.5 8 6.5" stroke="#3fb950" stroke-width="2" stroke-linecap="round"/></svg>Real human support</span></div>
     <p>© 2026 Braim. All rights reserved.</p>
     <div class="links">
       <a href="https://wa.me/96176084582?text=Hi%20BraimSec%21%20I%27d%20like%20to%20get%20started.%20How%20do%20I%20subscribe%3F" target="_blank" rel="noopener">WhatsApp us</a>
@@ -318,13 +318,11 @@ return conn.execute(
 (function () {
   var lines = [
     { t: 'braimsec scan ./payments-api --format sarif', c: 't-cmd', type: true },
-    { t: '[engine]  26 findings · 25 rules + 1 secret · 4.2s', c: 't-dim' },
-    { t: '[triage]  judging each finding independently…', c: 't-dim' },
-    { t: '  ✓  pickle.loads() on user input .......... ', c: 't-ok', v: ['TRUE POSITIVE  0.99', 't-verdict-tp'] },
-    { t: '  ✓  shell command built from URL param .... ', c: 't-ok', v: ['TRUE POSITIVE  0.96', 't-verdict-tp'] },
-    { t: '  ✗  demo exploit script (no real sink) ..... ', c: 't-no', v: ['false positive', 't-verdict-fp'] },
-    { t: '  ✗  missing SRI on static CDN script ...... ', c: 't-no', v: ['false positive', 't-verdict-fp'] },
-    { t: '[triage]  2 real vulnerabilities · 24 rejected noise', c: 't-hi' },
+    { t: '[engine]  deterministic scan · rules + secrets + dependencies', c: 't-dim' },
+    { t: '  !  pickle.loads() on user input — app.py:42', c: 't-ok' },
+    { t: '  !  shell command built from URL param — api.py:17', c: 't-ok' },
+    { t: '[evidence]  every finding: tool · rule · file · line', c: 't-dim' },
+    { t: '[fix]  Pro/Advanced: AI suggests a fix — you review it', c: 't-hi' },
     { t: '[done]    report.sarif written — ready for CI', c: 't-dim' }
   ];
   var el = document.getElementById('term');
@@ -360,5 +358,6 @@ return conn.execute(
   setTimeout(nextLine, 600);
 })();
 </script>
+<script>(function(){var pills=document.querySelectorAll('.pills .pill[data-filter]');var cards=document.querySelectorAll('.tool-card[data-cat]');pills.forEach(function(p){p.addEventListener('click',function(){pills.forEach(function(x){x.classList.toggle('on',x===p);x.setAttribute('aria-pressed',x===p?'true':'false');});var f=p.getAttribute('data-filter');cards.forEach(function(c){c.style.display=(f==='all'||c.getAttribute('data-cat')===f)?'':'none';});});});})();</script>
 <script defer src="assets/track.js"></script></body>
 </html>
