@@ -74,6 +74,7 @@ window.addEventListener("load", function() {
           <li><strong>التقارير:</strong> تصدير SARIF (وPDF من Pro)</li>
           <li><strong>مراجعات إصلاح AI:</strong> غير مشمولة (من Pro)</li>
           <li>Python + JavaScript/TypeScript، كشف الأسرار، فحص التبعيات</li>
+          <li><strong>سير العمل:</strong> ربط GitHub/GitLab + فحوصات وتعليقات PR/MR، أمثلة CI، وصول API (webhooks من Pro)</li>
           <li>شهادة فحص نظيف · دعم واتساب وبريد</li>
         </ul>
         <p style="margin-top:20px;display:flex;flex-direction:column;gap:10px;"><a class="btn" href="https://whop.com/braimsec-world/braimsec-starter/" target="_blank" rel="noopener">ادفع بالبطاقة عبر Whop</a><a class="btn btn-ghost" id="choose-starter" href="https://wa.me/96176084582?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20BraimSec%21%20%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B4%D8%AA%D8%B1%D9%83%20%D8%A8%D8%AE%D8%B7%D8%A9%20Starter%20%28%D8%B4%D9%87%D8%B1%D9%8A%29." target="_blank" rel="noopener">اختر Starter عبر واتساب / Whish (لبنان)</a></p>
@@ -90,7 +91,7 @@ window.addEventListener("load", function() {
           <li><strong>1,000 فحص / شهرياً</strong></li>
           <li><strong>التقارير:</strong> SARIF + <strong>تقارير PDF</strong></li>
           <li><strong>الذكاء الاصطناعي:</strong> <strong>200 مراجعة إصلاح AI / شهرياً</strong> مع تعليل</li>
-          <li><strong>سير العمل:</strong> فحوصات PR على GitHub/GitLab، webhooks، أمثلة CI، وصول API</li>
+          <li><strong>سير العمل:</strong> كل ما في Starter (بما فيه فحوصات PR/MR على GitHub/GitLab) + <strong>webhooks وتنبيهات</strong></li>
           <li>كل مزايا Starter · دعم واتساب وبريد</li>
         </ul>
         <p style="margin-top:20px;display:flex;flex-direction:column;gap:10px;"><a class="btn" href="https://whop.com/braimsec-world/braimsec-pro/" target="_blank" rel="noopener">ادفع بالبطاقة عبر Whop</a><a class="btn btn-ghost" id="choose-pro" href="https://wa.me/96176084582?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20BraimSec%21%20%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B4%D8%AA%D8%B1%D9%83%20%D8%A8%D8%AE%D8%B7%D8%A9%20Pro%20%28%D8%B4%D9%87%D8%B1%D9%8A%29." target="_blank" rel="noopener">اختر Pro عبر واتساب / Whish (لبنان)</a></p>
@@ -137,7 +138,7 @@ window.addEventListener("load", function() {
     </div>
     <div class="calc-checks">
       <label><input type="checkbox" id="calc-pdf"> أحتاج تقارير PDF</label>
-      <label><input type="checkbox" id="calc-webhooks"> أحتاج webhooks / سير عمل PR</label>
+      <label><input type="checkbox" id="calc-webhooks"> أحتاج webhooks / تنبيهات (فحص PR في كل الخطط)</label>
       <label><input type="checkbox" id="calc-audit"> أحتاج سجل تدقيق</label>
     </div>
     <div class="calc-result" id="calc-result" aria-live="polite"></div>
@@ -155,14 +156,14 @@ window.addEventListener("load", function() {
           <li><strong>الأسرار المكشوفة</strong> بـgitleaks (مفاتيح API، رموز، مفاتيح خاصة)</li>
           <li><strong>التبعيات الضعيفة</strong> (SCA عبر OSV: ‏requirements.txt وpackage-lock.json وgo.mod وCargo.lock وGemfile.lock)</li>
           <li><strong>الإعدادات:</strong> قواعد أمن Dockerfile وTerraform وGitHub Actions</li>
-          <li><strong>التكاملات:</strong> ربط GitHub/GitLab عبر OAuth، فحوصات وتعليقات PR/MR، webhooks (من Pro)، أمثلة CI، SARIF لفحص كود GitHub، تقارير PDF (من Pro)</li>
+          <li><strong>التكاملات:</strong> ربط GitHub/GitLab عبر OAuth وفحوصات وتعليقات PR/MR (كل الخطط)، webhooks (من Pro)، أمثلة CI، SARIF لفحص كود GitHub، تقارير PDF (من Pro)</li>
         </ul>
       </div>
       <div class="card">
         <h3>كيف تتحقق من النتائج</h3>
         <ul>
           <li>كل نتيجة تحمل <strong>أدلتها</strong>: الأداة والقاعدة والملف والسطر والرسالة — المحرك وجدها، والذكاء الاصطناعي لم يخترعها</li>
-          <li>مقاس على مجموعة اختباراتنا المرجعية من 48 عينة: <strong>كشف 87.5% وإنذارات كاذبة 41.7%</strong> — والإخفاقات منشورة أيضاً: <a href="benchmark.html">نتائج الاختبارات</a></li>
+          <li>مقاس في 21 كانون الأول 2026 على مجموعة اختباراتنا المرجعية الموسومة يدوياً من 103 عينات كتبتها BraimSec (51 فيها ثغرة مزروعة و52 محصّنة)، والقواعد ضُبطت على هذه المجموعة: <strong>اكتُشفت 51 من 51 ثغرة مزروعة وإنذارات كاذبة على 0 من 52 عينة سليمة، على هذه المجموعة</strong> — مجموعة صغيرة مزروعة، لا ادعاء عن كودك؛ وتشغيل 20 كانون الأول 2026 على 48 عينة (كشف 87.5% وإنذارات كاذبة 41.7%) محفوظ كتاريخ مؤرّخ: <a href="benchmark.html">نتائج الاختبارات</a></li>
           <li>بعد الإصلاح، <strong>أعد الفحص</strong> وقارن: جديد / مُصلح / باقٍ، لكل مشروع</li>
           <li><strong>إصلاح الكود بالذكاء الاصطناعي متاح</strong> في Pro ‏(200/شهرياً) وAdvanced ‏(2,000/شهرياً): فرق مقترح مع السبب والتحفظات — أنت تراجعه وتطبّقه</li>
         </ul>
@@ -212,7 +213,7 @@ window.addEventListener("load", function() {
         <tr><th scope="row">شهادة أمان (فحص نظيف)</th><td>✓</td><td>✓</td><td>✓</td></tr>
         <tr><th scope="row">ربط GitHub / GitLab + فحص PR + أمثلة CI</th><td>✓</td><td>✓</td><td>✓</td></tr>
         <tr><th scope="row">Webhooks وتنبيهات</th><td>—</td><td>✓</td><td>✓</td></tr>
-        <tr><th scope="row">فرز/إصلاح بمساعدة AI</th><td>—</td><td>200 مراجعة AI/شهر *</td><td>2,000 مراجعة AI/شهر *</td></tr>
+        <tr><th scope="row">شرح/اقتراح إصلاح بمساعدة AI (غير مقاس في الاختبار المرجعي)</th><td>—</td><td>200 مراجعة AI/شهر *</td><td>2,000 مراجعة AI/شهر *</td></tr>
         <tr><th scope="row">سجل تدقيق</th><td>—</td><td>—</td><td>✓</td></tr>
         <tr><th scope="row">الدعم</th><td>واتساب + بريد، الهدف الرد خلال يوم عمل (هدف لا اتفاقية SLA)</td><td>نفسه</td><td>أولوية بالطابور، نفس القنوات (هدف لا SLA)</td></tr>
         </tbody>
@@ -316,7 +317,7 @@ function setBilling(mode) {
     var p=fit[0];var why=[];
     why.push(need.projects+' مشروع');why.push(need.scans+' فحص/شهرياً');why.push(need.seats+' مقعد');
     if(need.ai>0)why.push(need.ai+' مراجعة إصلاح AI/شهرياً');
-    if(need.pdf)why.push('تقارير PDF');if(need.webhooks)why.push('webhooks / سير عمل PR');if(need.audit)why.push('سجل تدقيق');
+    if(need.pdf)why.push('تقارير PDF');if(need.webhooks)why.push('webhooks / تنبيهات');if(need.audit)why.push('سجل تدقيق');
     el.innerHTML='<strong>'+p.name+'</strong> — $'+p.mo+'/شهرياً أو $'+p.yr.toLocaleString()+'/سنوياً (السنوي = شهران مجاناً).<br>لماذا: هي أرخص خطة تغطي '+why.join('، ')+'.'+(p.name==='Starter'?' لا تحتاج خطة أكبر لهذا.':'');
   }
   ['calc-projects','calc-scans','calc-seats','calc-ai','calc-pdf','calc-webhooks','calc-audit'].forEach(function(id){
