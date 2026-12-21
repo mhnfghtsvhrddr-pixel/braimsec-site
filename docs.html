@@ -75,12 +75,14 @@
   <p><span class="method post">POST</span> <code>/api/scans</code> — multipart form. Upload a zip of your code:</p>
 <pre><code>curl -X POST https://api.braimsec.world/api/scans \
   -H 'X-API-Key: YOUR_API_KEY' \
-  -F 'file=@myapp.zip'
+  -F 'file=@myapp.zip' \
+  -F 'permission_confirmed=true'
 
 # {"scan_id": "a1b2c3d4e5f6", "status": "queued"}</code></pre>
   <table>
     <tr><th>Field</th><th>Type</th><th>Description</th></tr>
     <tr><td><code>file</code></td><td>file</td><td>Zip archive of the code to scan.</td></tr>
+    <tr><td><code>permission_confirmed</code></td><td>string</td><td>Required: <code>true</code> — you confirm you own the target or have permission to scan it. Without it the scan is rejected (400).</td></tr>
     <tr><td><code>project_id</code></td><td>string</td><td>Optional. File the scan under one of your projects.</td></tr>
     <tr><td><code>baseline_scan_id</code></td><td>string</td><td>Optional. Incremental rescan against a previous scan's baseline (server-local paths only; zip uploads are always full scans).</td></tr>
     <tr><td><code>webhook_url</code></td><td>string</td><td>Optional. We POST a signed JSON payload to this URL when the scan finishes. The signing secret is returned once in the response as <code>webhook_secret</code>.</td></tr>
