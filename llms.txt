@@ -1,17 +1,40 @@
 # BraimSec
 
-> BraimSec is an AI-powered code and website security scanning platform founded 26 September 2026 by Mahmoud Al-Khalaf, based in Kaslik, Jounieh, Lebanon. It scans Python and JavaScript/TypeScript with a deterministic engine (100+ checks, secret detection), then an AI triage layer separates real vulnerabilities from false alarms with a written verdict per finding. Clean scans (zero critical, zero high) automatically earn a security certificate with a unique number, 90-day validity and public QR verification. Plans: Starter $10/month, Pro $40/month, Advanced $120/month, each with a 7-day free trial. Free public-repository scan with no signup at https://api.braimsec.world/trial
+> BraimSec is a code and website security scanning platform founded and operated by Mahmoud El Kahlaf, a Syrian founder based in Kaslik, Lebanon, with two years of IT and cybersecurity experience. It scans Python and JavaScript/TypeScript code, exposed secrets, known-vulnerable dependencies (checked against OSV), and Dockerfile/Terraform/GitHub Actions/Kubernetes configuration with a deterministic engine, then an AI triage layer separates real vulnerabilities from false alarms with a written verdict per finding. Findings carry file/line evidence and are mapped to CWE, OWASP WSTG and MITRE ATT&CK only where the category truly applies, as triage references — not compliance claims. Clean scans (zero critical, zero high) automatically earn a BraimSec security certificate with a unique number, 90-day validity and public QR verification. Plans: Starter $10/month, Pro $40/month, Advanced $120/month, annual billing equals 10 monthly payments, each with a 7-day free Pro trial, no card required. Free public-repository scan with no signup at https://api.braimsec.world/trial
 
-## Pages
+## Honest limits
+- BraimSec does not claim to detect all vulnerabilities or guarantee complete protection; automated scanning does not replace human review of business logic, permissions and runtime behaviour.
+- No SOC 2, ISO 27001, HIPAA or GDPR certification is claimed. The company is not legally registered yet.
+- The security certificate is issued by BraimSec itself for a specific scan, scope and date; it is not government registration or external accreditation.
+- Benchmark (updated 21 December 2026): 103 hand-labeled planted samples (51 vulnerable, 52 safe); results and limits are published at https://braimsec.world/benchmark.html — a small internal corpus, not proof of performance on real codebases.
+- Founder credentials are personal training credentials, not company accreditation: AML Transaction Monitoring (Sumsub Academy) https://hyperstack.id/credential/fe468677-520f-47e3-a78f-e3834e3ca3d3 and IBM SkillsBuild "Getting Started with Cybersecurity" https://www.credly.com/badges/65dec741-b083-439b-a5b1-b07c7690d439
+
+## Pages (English)
 - [Home](https://braimsec.world/): product overview and free repo scan
-- [Why BraimSec](https://braimsec.world/why.html): comparison and honest-by-design principles
-- [Pricing](https://braimsec.world/pricing.html): plans and trial
-- [News](https://braimsec.world/news.html): product announcements and guides
-- [Verified badge](https://braimsec.world/badge.html): embed the clean-scan badge
-- [Status](https://braimsec.world/status.html): live platform status
+- [Pricing](https://braimsec.world/pricing.html): plans, limits, calculator, what the scan checks and cannot guarantee
+- [Documentation](https://braimsec.world/docs.html): API, SARIF, CI integration
+- [FAQ](https://braimsec.world/faq.html): trial, cancellation, data protection, troubleshooting
+- [Benchmark](https://braimsec.world/benchmark.html): measured detection, methodology, published misses
+- [Trust Center](https://braimsec.world/trust.html): data handling, retention, subprocessors, disclosure policy, what we are not
+- [About](https://braimsec.world/about.html): founder, verifiable facts, credentials
+- [Why BraimSec](https://braimsec.world/why.html): honest-by-design principles
+- [News](https://braimsec.world/news.html): product announcements and engineering notes
 - [Press](https://braimsec.world/press.html): facts and contact for journalists
+- [Status](https://braimsec.world/status.html): live platform status
+- [Contact](https://braimsec.world/contact.html): support@braimsec.world, WhatsApp +961 76 084 582
+
+## Pages (Arabic)
+- [الرئيسية](https://braimsec.world/ar/): نظرة على المنتج وفحص مجاني
+- [الأسعار](https://braimsec.world/ar/pricing.html): الخطط والحدود وحاسبة الخطة
+- [التوثيق](https://braimsec.world/ar/docs.html): API وربط CI
+- [الأسئلة الشائعة](https://braimsec.world/ar/faq.html): التجربة والإلغاء وحماية البيانات
+- [نتائج الاختبارات](https://braimsec.world/ar/benchmark.html): اكتشاف مقاس ومنهجية وحدود
+- [مركز الثقة](https://braimsec.world/ar/trust.html): التعامل مع البيانات وما لا ندّعيه
+- [من نحن](https://braimsec.world/ar/about.html): المؤسس وحقائق قابلة للتحقق
+- [ما هو CVE؟](https://braimsec.world/ar/news/cve-explained.html): دليل تقني بالعربية عن CVE وCWE وCVSS وMITRE ATT&CK
 
 ## Facts
-- Founder: Mahmoud Al-Khalaf (Syrian cybersecurity entrepreneur based in Lebanon)
+- Founder: Mahmoud El Kahlaf (Syrian cybersecurity founder based in Lebanon)
 - Certificate example: https://api.braimsec.world/verify/BS-2026-1219-001 (issued by BraimSec itself, not a government accreditation)
 - Contact: support@braimsec.world, WhatsApp +96176084582
+- Updated: 21 December 2026
