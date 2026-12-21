@@ -96,7 +96,7 @@
 #  "severity_summary": {"error": 2, "warning": 3, "note": 2}}</code></pre>
 
   <h3>Read findings</h3>
-  <p><span class="method get">GET</span> <code>/api/scans/{scan_id}/results</code> — full finding list (filter with <code>?severity=error</code>). Each finding carries file, line, column, rule id, severity, message, the detecting tool, and the AI triage verdict.</p>
+  <p><span class="method get">GET</span> <code>/api/scans/{scan_id}/results</code> — full finding list (filter with <code>?severity=error</code>). Each finding carries file, line, column, rule id, severity, message, the detecting tool, and its evidence. (AI explanation/fix suggestions are Pro/Advanced, on request.)</p>
 <pre><code>curl -H 'X-API-Key: YOUR_API_KEY' \
   'https://api.braimsec.world/api/scans/a1b2c3d4e5f6/results?severity=error'
 
