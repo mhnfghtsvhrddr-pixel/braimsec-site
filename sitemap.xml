@@ -1,36 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://braimsec.world/</loc></url>
-  <url><loc>https://braimsec.world/pricing.html</loc></url>
-  <url><loc>https://braimsec.world/ar/</loc></url>
-  <url><loc>https://braimsec.world/ar/pricing.html</loc></url>
-  <url><loc>https://braimsec.world/terms.html</loc></url>
-  <url><loc>https://braimsec.world/privacy.html</loc></url>
-  <url><loc>https://braimsec.world/refunds.html</loc></url>
-  <url><loc>https://braimsec.world/docs.html</loc></url>
-  <url><loc>https://braimsec.world/ar/docs.html</loc></url>
-  <url><loc>https://braimsec.world/changelog.html</loc></url>
-  <url><loc>https://braimsec.world/news.html</loc></url>
-  <url><loc>https://braimsec.world/news/automatic-security-certificates.html</loc></url>
-  <url><loc>https://braimsec.world/news/ai-triage-false-alarms.html</loc></url>
-  <url><loc>https://braimsec.world/news/what-a-clean-scan-should-prove.html</loc></url>
-  <url><loc>https://braimsec.world/news/free-public-repository-scanning.html</loc></url>
-  <url><loc>https://braimsec.world/why.html</loc></url>
-  <url><loc>https://braimsec.world/badge.html</loc></url>
-  <url><loc>https://braimsec.world/status.html</loc></url>
-  <url><loc>https://braimsec.world/ar/news.html</loc></url>
-  <url><loc>https://braimsec.world/press.html</loc></url>
-  <url><loc>https://braimsec.world/faq.html</loc></url>
-  <url><loc>https://braimsec.world/ar/faq.html</loc></url>
-  <url><loc>https://braimsec.world/benchmark.html</loc></url>
-  <url><loc>https://braimsec.world/ar/benchmark.html</loc></url>
-  <url><loc>https://braimsec.world/trust.html</loc></url>
-  <url><loc>https://braimsec.world/ar/trust.html</loc></url>
-  <url><loc>https://braimsec.world/about.html</loc></url>
-  <url><loc>https://braimsec.world/ar/about.html</loc></url>
-  <url><loc>https://braimsec.world/ar/privacy.html</loc></url>
-  <url><loc>https://braimsec.world/ar/terms.html</loc></url>
-  <url><loc>https://braimsec.world/ar/status.html</loc></url>
-  <url><loc>https://braimsec.world/contact.html</loc></url>
-  <url><loc>https://braimsec.world/ar/contact.html</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://braimsec.world/</loc><lastmod>2026-12-21</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://braimsec.world/"/><xhtml:link rel="alternate" hreflang="ar" href="https://braimsec.world/ar/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://braimsec.world/"/></url>
+  <url><loc>https://braimsec.world/pricing.html</loc><lastmod>2026-12-21</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://braimsec.world/pricing.html"/><xhtml:link rel="alternate" hreflang="ar" href="https://braimsec.world/ar/pricing.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://braimsec.world/pricing.html"/></url>
+  <url><loc>https://braimsec.world/docs.html</loc><lastmod>2026-12-21</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://braimsec.world/docs.html"/><xhtml:link rel="alternate" hreflang="ar" href="https://braimsec.world/ar/docs.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://braimsec.world/docs.html"/></url>
+  <url><loc>https://braimsec.world/faq.html</loc><lastmod>2026-12-21</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://braimsec.world/faq.html"/><xhtml:link rel="alternate" hreflang="ar" href="https://braimsec.world/ar/faq.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://braimsec.world/faq.html"/></url>
+  <url><loc>https://braimsec.world/benchmark.html</loc><lastmod>2026-12-21</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://braimsec.world/benchmark.html"/><xhtml:link rel="alternate" hreflang="ar" href="https://braimsec.world/ar/benchmark.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://braimsec.world/benchmark.html"/></url>
+  <url><loc>https://braimsec.world/trust.html</loc><lastmod>2026-12-21</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://braimsec.world/trust.html"/><xhtml:link rel="alternate" hreflang="ar" href="https://braimsec.world/ar/trust.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://braimsec.world/trust.html"/></url>
+  <url><loc>https://braimsec.world/about.html</loc><lastmod>2026-12-21</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://braimsec.world/about.html"/><xhtml:link rel="alternate" hreflang="ar" href="https://braimsec.world/ar/about.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://braimsec.world/about.html"/></url>
+  <url><loc>https://braimsec.world/contact.html</loc><lastmod>2026-12-21</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://braimsec.world/contact.html"/><xhtml:link rel="alternate" hreflang="ar" href="https://braimsec.world/ar/contact.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://braimsec.world/contact.html"/></url>
+  <url><loc>https://braimsec.world/news.html</loc><lastmod>2026-12-21</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://braimsec.world/news.html"/><xhtml:link rel="alternate" hreflang="ar" href="https://braimsec.world/ar/news.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://braimsec.world/news.html"/></url>
+  <url><loc>https://braimsec.world/why.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://braimsec.world/badge.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://braimsec.world/press.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://braimsec.world/changelog.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://braimsec.world/status.html</loc><lastmod>2026-12-21</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://braimsec.world/status.html"/><xhtml:link rel="alternate" hreflang="ar" href="https://braimsec.world/ar/status.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://braimsec.world/status.html"/></url>
+  <url><loc>https://braimsec.world/privacy.html</loc><lastmod>2026-12-21</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://braimsec.world/privacy.html"/><xhtml:link rel="alternate" hreflang="ar" href="https://braimsec.world/ar/privacy.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://braimsec.world/privacy.html"/></url>
+  <url><loc>https://braimsec.world/terms.html</loc><lastmod>2026-12-21</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://braimsec.world/terms.html"/><xhtml:link rel="alternate" hreflang="ar" href="https://braimsec.world/ar/terms.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://braimsec.world/terms.html"/></url>
+  <url><loc>https://braimsec.world/refunds.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://braimsec.world/news/automatic-security-certificates.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://braimsec.world/news/ai-triage-false-alarms.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://braimsec.world/news/what-a-clean-scan-should-prove.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://braimsec.world/news/free-public-repository-scanning.html</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://braimsec.world/ar/</loc><lastmod>2026-12-21</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://braimsec.world/"/><xhtml:link rel="alternate" hreflang="ar" href="https://braimsec.world/ar/"/><xhtml:link rel="alternate" hreflang="x-default" href="https://braimsec.world/"/></url>
+  <url><loc>https://braimsec.world/ar/pricing.html</loc><lastmod>2026-12-21</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://braimsec.world/pricing.html"/><xhtml:link rel="alternate" hreflang="ar" href="https://braimsec.world/ar/pricing.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://braimsec.world/pricing.html"/></url>
+  <url><loc>https://braimsec.world/ar/docs.html</loc><lastmod>2026-12-21</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://braimsec.world/docs.html"/><xhtml:link rel="alternate" hreflang="ar" href="https://braimsec.world/ar/docs.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://braimsec.world/docs.html"/></url>
+  <url><loc>https://braimsec.world/ar/faq.html</loc><lastmod>2026-12-21</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://braimsec.world/faq.html"/><xhtml:link rel="alternate" hreflang="ar" href="https://braimsec.world/ar/faq.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://braimsec.world/faq.html"/></url>
+  <url><loc>https://braimsec.world/ar/benchmark.html</loc><lastmod>2026-12-21</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://braimsec.world/benchmark.html"/><xhtml:link rel="alternate" hreflang="ar" href="https://braimsec.world/ar/benchmark.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://braimsec.world/benchmark.html"/></url>
+  <url><loc>https://braimsec.world/ar/trust.html</loc><lastmod>2026-12-21</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://braimsec.world/trust.html"/><xhtml:link rel="alternate" hreflang="ar" href="https://braimsec.world/ar/trust.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://braimsec.world/trust.html"/></url>
+  <url><loc>https://braimsec.world/ar/about.html</loc><lastmod>2026-12-21</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://braimsec.world/about.html"/><xhtml:link rel="alternate" hreflang="ar" href="https://braimsec.world/ar/about.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://braimsec.world/about.html"/></url>
+  <url><loc>https://braimsec.world/ar/contact.html</loc><lastmod>2026-12-21</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://braimsec.world/contact.html"/><xhtml:link rel="alternate" hreflang="ar" href="https://braimsec.world/ar/contact.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://braimsec.world/contact.html"/></url>
+  <url><loc>https://braimsec.world/ar/news.html</loc><lastmod>2026-12-21</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://braimsec.world/news.html"/><xhtml:link rel="alternate" hreflang="ar" href="https://braimsec.world/ar/news.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://braimsec.world/news.html"/></url>
+  <url><loc>https://braimsec.world/ar/status.html</loc><lastmod>2026-12-21</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://braimsec.world/status.html"/><xhtml:link rel="alternate" hreflang="ar" href="https://braimsec.world/ar/status.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://braimsec.world/status.html"/></url>
+  <url><loc>https://braimsec.world/ar/privacy.html</loc><lastmod>2026-12-21</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://braimsec.world/privacy.html"/><xhtml:link rel="alternate" hreflang="ar" href="https://braimsec.world/ar/privacy.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://braimsec.world/privacy.html"/></url>
+  <url><loc>https://braimsec.world/ar/terms.html</loc><lastmod>2026-12-21</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://braimsec.world/terms.html"/><xhtml:link rel="alternate" hreflang="ar" href="https://braimsec.world/ar/terms.html"/><xhtml:link rel="alternate" hreflang="x-default" href="https://braimsec.world/terms.html"/></url>
+  <url><loc>https://braimsec.world/ar/news/cve-explained.html</loc><lastmod>2026-12-21</lastmod></url>
 </urlset>
