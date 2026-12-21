@@ -58,14 +58,14 @@ window.addEventListener("load", function() {
     </div>
 
     <div class="toggle">
-      <button id="btn-mo" class="on" onclick="setBilling('mo')">شهري</button>
-      <button id="btn-yr" onclick="setBilling('yr')">سنوي <span style="font-size:12px;">(شهران مجاناً)</span></button>
+      <button type="button" id="btn-mo" class="on" aria-pressed="true" onclick="setBilling('mo')">شهري</button>
+      <button type="button" id="btn-yr" aria-pressed="false" onclick="setBilling('yr')">سنوي <span style="font-size:12px;">(شهران مجاناً)</span></button>
     </div>
 
     <div class="grid3 pricing-grid">
       <div class="card price-card">
         <h3>Starter</h3>
-        <div class="price" dir="ltr" aria-live="polite"><span class="p-amount" data-mo="$10" data-yr="$100">$10</span> <small class="p-per" data-mo="/month" data-yr="/year">/month</small></div>
+        <div class="price" dir="ltr" aria-live="polite"><span class="p-amount" data-mo="$10" data-yr="$100">$10</span> <small class="p-per" data-mo="/شهرياً" data-yr="/سنوياً">/شهرياً</small></div>
         <p class="price-note" data-mo="أو $100 سنوياً — توفير $20 (شهران مجاناً)" data-yr="توفير $20 مقارنة بالدفع الشهري — شهران مجاناً">أو <span dir="ltr">$100</span> سنوياً — توفير <span dir="ltr">$20</span> (شهران مجاناً)</p>
         <p class="per">للمطورين الأفراد.</p>
         <ul>
@@ -77,48 +77,48 @@ window.addEventListener("load", function() {
           <li><strong>سير العمل:</strong> ربط GitHub/GitLab + فحوصات وتعليقات PR/MR، أمثلة CI، وصول API (webhooks من Pro)</li>
           <li>شهادة فحص نظيف · دعم واتساب وبريد</li>
         </ul>
-        <p style="margin-top:20px;display:flex;flex-direction:column;gap:10px;"><a class="btn" href="https://whop.com/braimsec-world/braimsec-starter/" target="_blank" rel="noopener">ادفع بالبطاقة عبر Whop</a><a class="btn btn-ghost" id="choose-starter" href="https://wa.me/96176084582?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20BraimSec%21%20%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B4%D8%AA%D8%B1%D9%83%20%D8%A8%D8%AE%D8%B7%D8%A9%20Starter%20%28%D8%B4%D9%87%D8%B1%D9%8A%29." target="_blank" rel="noopener">اختر Starter عبر واتساب / Whish (لبنان)</a></p>
+        <p style="margin-top:20px;display:flex;flex-direction:column;gap:10px;"><a class="btn whop-btn" data-mo="ادفع بالبطاقة عبر Whop — $10/شهرياً" data-yr="Whop شهري فقط — $10/شهرياً (السنوي عبر Whish/واتساب)" href="https://whop.com/braimsec-world/braimsec-starter/" target="_blank" rel="noopener">ادفع بالبطاقة عبر Whop — $10/شهرياً</a><a class="btn btn-ghost" id="choose-starter" href="https://wa.me/96176084582?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20BraimSec%21%20%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B4%D8%AA%D8%B1%D9%83%20%D8%A8%D8%AE%D8%B7%D8%A9%20Starter%20%28%D8%B4%D9%87%D8%B1%D9%8A%29." target="_blank" rel="noopener">اختر Starter عبر واتساب / Whish (لبنان)</a></p>
       </div>
 
       <div class="card price-card pop">
         <span class="pop-tag">الموصى بها</span>
         <h3>Pro</h3>
-        <div class="price" dir="ltr" aria-live="polite"><span class="p-amount" data-mo="$40" data-yr="$400">$40</span> <small class="p-per" data-mo="/month" data-yr="/year">/month</small></div>
+        <div class="price" dir="ltr" aria-live="polite"><span class="p-amount" data-mo="$40" data-yr="$400">$40</span> <small class="p-per" data-mo="/شهرياً" data-yr="/سنوياً">/شهرياً</small></div>
         <p class="price-note" data-mo="أو $400 سنوياً — توفير $80 (شهران مجاناً)" data-yr="توفير $80 مقارنة بالدفع الشهري — شهران مجاناً">أو <span dir="ltr">$400</span> سنوياً — توفير <span dir="ltr">$80</span> (شهران مجاناً)</p>
         <p class="per">للفرق التي تشحن كوداً إنتاجياً.</p>
         <ul>
           <li><strong>10 مشاريع</strong> · <strong>3 مقاعد</strong> (مستخدمين)</li>
           <li><strong>1,000 فحص / شهرياً</strong></li>
           <li><strong>التقارير:</strong> SARIF + <strong>تقارير PDF</strong></li>
-          <li><strong>الذكاء الاصطناعي:</strong> <strong>200 مراجعة إصلاح AI / شهرياً</strong> مع تعليل</li>
+          <li><strong>الذكاء الاصطناعي:</strong> <strong>200 وحدة مراجعة AI / شهرياً</strong> — كل إصلاح جديد يكلف وحدتين (حتى 100 إصلاح جديد؛ إعادة فتح إصلاح محفوظ مجانية)</li>
           <li><strong>سير العمل:</strong> كل ما في Starter (بما فيه فحوصات PR/MR على GitHub/GitLab) + <strong>webhooks وتنبيهات</strong></li>
           <li>كل مزايا Starter · دعم واتساب وبريد</li>
         </ul>
-        <p style="margin-top:20px;display:flex;flex-direction:column;gap:10px;"><a class="btn" href="https://whop.com/braimsec-world/braimsec-pro/" target="_blank" rel="noopener">ادفع بالبطاقة عبر Whop</a><a class="btn btn-ghost" id="choose-pro" href="https://wa.me/96176084582?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20BraimSec%21%20%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B4%D8%AA%D8%B1%D9%83%20%D8%A8%D8%AE%D8%B7%D8%A9%20Pro%20%28%D8%B4%D9%87%D8%B1%D9%8A%29." target="_blank" rel="noopener">اختر Pro عبر واتساب / Whish (لبنان)</a></p>
+        <p style="margin-top:20px;display:flex;flex-direction:column;gap:10px;"><a class="btn whop-btn" data-mo="ادفع بالبطاقة عبر Whop — $40/شهرياً" data-yr="Whop شهري فقط — $40/شهرياً (السنوي عبر Whish/واتساب)" href="https://whop.com/braimsec-world/braimsec-pro/" target="_blank" rel="noopener">ادفع بالبطاقة عبر Whop — $40/شهرياً</a><a class="btn btn-ghost" id="choose-pro" href="https://wa.me/96176084582?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20BraimSec%21%20%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B4%D8%AA%D8%B1%D9%83%20%D8%A8%D8%AE%D8%B7%D8%A9%20Pro%20%28%D8%B4%D9%87%D8%B1%D9%8A%29." target="_blank" rel="noopener">اختر Pro عبر واتساب / Whish (لبنان)</a></p>
       </div>
 
       <div class="card price-card">
         <h3>Advanced</h3>
-        <div class="price" dir="ltr" aria-live="polite"><span class="p-amount" data-mo="$120" data-yr="$1,200">$120</span> <small class="p-per" data-mo="/month" data-yr="/year">/month</small></div>
+        <div class="price" dir="ltr" aria-live="polite"><span class="p-amount" data-mo="$120" data-yr="$1,200">$120</span> <small class="p-per" data-mo="/شهرياً" data-yr="/سنوياً">/شهرياً</small></div>
         <p class="price-note" data-mo="أو $1,200 سنوياً — توفير $240 (شهران مجاناً)" data-yr="توفير $240 مقارنة بالدفع الشهري — شهران مجاناً">أو <span dir="ltr">$1,200</span> سنوياً — توفير <span dir="ltr">$240</span> (شهران مجاناً)</p>
-        <p class="per">للمؤسسات ذات متطلبات الامتثال.</p>
+        <p class="per">للفرق الأكبر التي تحتاج سجل تدقيق.</p>
         <ul>
           <li><strong>مشاريع غير محدودة</strong> · <strong>10 مقاعد</strong> (مستخدمين)</li>
           <li><strong>10,000 فحص / شهرياً</strong></li>
           <li><strong>التقارير:</strong> SARIF + تقارير PDF</li>
-          <li><strong>الذكاء الاصطناعي:</strong> <strong>2,000 مراجعة إصلاح AI / شهرياً</strong></li>
+          <li><strong>الذكاء الاصطناعي:</strong> <strong>2,000 وحدة مراجعة AI / شهرياً</strong> — كل إصلاح جديد يكلف وحدتين (حتى 1,000 إصلاح جديد؛ إعادة الفتح مجانية)</li>
           <li><strong>سجل تدقيق</strong> للإجراءات الأمنية، للمساءلة</li>
           <li>كل مزايا Pro · <strong>دعم ذو أولوية</strong> (هدف الرد خلال يوم عمل — هدف، لا اتفاقية مستوى خدمة)</li>
           <li>SSO / SAML <span class="soon">مخطط لها — غير مشمولة حالياً</span></li>
         </ul>
-        <p style="margin-top:20px;display:flex;flex-direction:column;gap:10px;"><a class="btn" href="https://whop.com/braimsec-world/braimsec-advanced/" target="_blank" rel="noopener">ادفع بالبطاقة عبر Whop</a><a class="btn btn-ghost" id="choose-advanced" href="https://wa.me/96176084582?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20BraimSec%21%20%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B4%D8%AA%D8%B1%D9%83%20%D8%A8%D8%AE%D8%B7%D8%A9%20Advanced%20%28%D8%B4%D9%87%D8%B1%D9%8A%29." target="_blank" rel="noopener">اختر Advanced عبر واتساب / Whish (لبنان)</a></p>
+        <p style="margin-top:20px;display:flex;flex-direction:column;gap:10px;"><a class="btn whop-btn" data-mo="ادفع بالبطاقة عبر Whop — $120/شهرياً" data-yr="Whop شهري فقط — $120/شهرياً (السنوي عبر Whish/واتساب)" href="https://whop.com/braimsec-world/braimsec-advanced/" target="_blank" rel="noopener">ادفع بالبطاقة عبر Whop — $120/شهرياً</a><a class="btn btn-ghost" id="choose-advanced" href="https://wa.me/96176084582?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20BraimSec%21%20%D8%A8%D8%AF%D9%8A%20%D8%A7%D8%B4%D8%AA%D8%B1%D9%83%20%D8%A8%D8%AE%D8%B7%D8%A9%20Advanced%20%28%D8%B4%D9%87%D8%B1%D9%8A%29." target="_blank" rel="noopener">اختر Advanced عبر واتساب / Whish (لبنان)</a></p>
       </div>
     </div>
 
     <div class="pricing-cta">
-      <a class="btn btn-cta" href="https://api.braimsec.world/trial"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>بلّش مجاناً — 7 أيام بلا بطاقة</a>
+      <a class="btn btn-cta" href="https://api.braimsec.world/trial?lang=ar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>بلّش مجاناً — 7 أيام بلا بطاقة</a>
       <p class="cta-note">شغّل فحصاً تجريبياً مجانياً الآن — بلا بطاقة. الدفع الشهري بالبطاقة صار متاحاً عبر Whop (استخدم زر «ادفع بالبطاقة عبر Whop» في كل خطة). الدفع السنوي عبر Whish / التواصل حالياً. بعد الدفع على Whop، أرسل لنا الإيصال واتساب أو بالإيميل لنفعّل خطتك. <strong>التفعيل اليدوي خلال 24 ساعة من استلام الإيصال.</strong></p>
-      <div class="trust-badges"><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2" stroke="#3fb950" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#3fb950" stroke-width="2"/></svg>اتصال مشفّر SSL</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3z" stroke="#3fb950" stroke-width="2"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke="#2f6bff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>كودك لا يُستخدم لتدريب الذكاء الاصطناعي</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#3fb950" stroke-width="2"/><path d="M8.5 12.5l2.5 2.5 4.5-5.5" stroke="#3fb950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>ضمان استرداد خلال 14 يوماً</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="#3fb950" stroke-width="2"/><path d="M4 21c0-4 3.5-6.5 8-6.5s8 2.5 8 6.5" stroke="#3fb950" stroke-width="2" stroke-linecap="round"/></svg>دعم بشري حقيقي</span></div>
+      <div class="trust-badges"><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2" stroke="#3fb950" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#3fb950" stroke-width="2"/></svg>اتصال مشفّر HTTPS/TLS</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3z" stroke="#3fb950" stroke-width="2"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke="#2f6bff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>كودك لا يُستخدم لتدريب الذكاء الاصطناعي</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#3fb950" stroke-width="2"/><path d="M8.5 12.5l2.5 2.5 4.5-5.5" stroke="#3fb950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>ضمان استرداد خلال 14 يوماً</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="#3fb950" stroke-width="2"/><path d="M4 21c0-4 3.5-6.5 8-6.5s8 2.5 8 6.5" stroke="#3fb950" stroke-width="2" stroke-linecap="round"/></svg>دعم بشري حقيقي</span></div>
     </div>
     <p class="note">الأسعار بالدولار الأمريكي. الدفع الشهري بالبطاقة عبر Whop. السنوي = شهران مجاناً، ويُدفع عبر Whish / التواصل حالياً (لا يوجد منتج سنوي على Whop بعد).<br>🇱🇧 في لبنان؟ يمكنك الدفع عبر <b>Whish</b> — أرسل إلى <b dir="ltr">+96176084582</b>.</p>
   </div>
@@ -134,7 +134,7 @@ window.addEventListener("load", function() {
       <label>عدد المشاريع<input type="number" id="calc-projects" min="1" value="1"></label>
       <label>فحوصات / شهرياً<input type="number" id="calc-scans" min="1" value="50"></label>
       <label>حجم الفريق (مقاعد)<input type="number" id="calc-seats" min="1" value="1"></label>
-      <label>مراجعات إصلاح AI / شهرياً<input type="number" id="calc-ai" min="0" value="0"></label>
+      <label>إصلاحات AI جديدة / شهرياً<input type="number" id="calc-ai" min="0" value="0"></label>
     </div>
     <div class="calc-checks">
       <label><input type="checkbox" id="calc-pdf"> أحتاج تقارير PDF</label>
@@ -165,7 +165,7 @@ window.addEventListener("load", function() {
           <li>كل نتيجة تحمل <strong>أدلتها</strong>: الأداة والقاعدة والملف والسطر والرسالة — المحرك وجدها، والذكاء الاصطناعي لم يخترعها</li>
           <li>مقاس في 21 كانون الأول 2026 على مجموعة اختباراتنا المرجعية الموسومة يدوياً من 103 عينات كتبتها BraimSec (51 فيها ثغرة مزروعة و52 محصّنة)، والقواعد ضُبطت على هذه المجموعة: <strong>اكتُشفت 51 من 51 ثغرة مزروعة وإنذارات كاذبة على 0 من 52 عينة سليمة، على هذه المجموعة</strong> — مجموعة صغيرة مزروعة، لا ادعاء عن كودك؛ وتشغيل 20 كانون الأول 2026 على 48 عينة (كشف 87.5% وإنذارات كاذبة 41.7%) محفوظ كتاريخ مؤرّخ: <a href="benchmark.html">نتائج الاختبارات</a>؛ <a href="sample-report.html">التقرير التجريبي الكامل</a></li>
           <li>بعد الإصلاح، <strong>أعد الفحص</strong> وقارن: جديد / مُصلح / باقٍ، لكل مشروع</li>
-          <li><strong>إصلاح الكود بالذكاء الاصطناعي متاح</strong> في Pro ‏(200/شهرياً) وAdvanced ‏(2,000/شهرياً): فرق مقترح مع السبب والتحفظات — أنت تراجعه وتطبّقه</li>
+          <li><strong>إصلاح الكود بالذكاء الاصطناعي متاح</strong> في Pro ‏(200 وحدة/شهرياً = حتى 100 إصلاح جديد) وAdvanced ‏(2,000 وحدة/شهرياً = حتى 1,000 إصلاح جديد؛ كل إصلاح جديد يكلف وحدتين وإعادة فتح المحفوظ مجانية): فرق مقترح مع السبب والتحفظات — أنت تراجعه وتطبّقه</li>
         </ul>
       </div>
       <div class="card">
@@ -214,7 +214,7 @@ window.addEventListener("load", function() {
         <tr><th scope="row">شهادة أمان (فحص نظيف)</th><td>✓</td><td>✓</td><td>✓</td></tr>
         <tr><th scope="row">ربط GitHub / GitLab + فحص PR + أمثلة CI</th><td>✓</td><td>✓</td><td>✓</td></tr>
         <tr><th scope="row">Webhooks وتنبيهات</th><td>—</td><td>✓</td><td>✓</td></tr>
-        <tr><th scope="row">شرح/اقتراح إصلاح بمساعدة AI (غير مقاس في الاختبار المرجعي)</th><td>—</td><td>200 مراجعة AI/شهر *</td><td>2,000 مراجعة AI/شهر *</td></tr>
+        <tr><th scope="row">شرح/اقتراح إصلاح بمساعدة AI (غير مقاس في الاختبار المرجعي)</th><td>—</td><td>200 وحدة مراجعة AI/شهر * (حتى 100 إصلاح جديد)</td><td>2,000 وحدة مراجعة AI/شهر * (حتى 1,000 إصلاح جديد)</td></tr>
         <tr><th scope="row">سجل تدقيق</th><td>—</td><td>—</td><td>✓</td></tr>
         <tr><th scope="row">الدعم</th><td>واتساب + بريد، الهدف الرد خلال يوم عمل (هدف لا اتفاقية SLA)</td><td>نفسه</td><td>أولوية بالطابور، نفس القنوات (هدف لا SLA)</td></tr>
         </tbody>
@@ -230,12 +230,12 @@ window.addEventListener("load", function() {
     <p>ادفع مباشرة عبر <b>Whish</b> — بلا بطاقة:</p>
     <ol style="line-height:2">
       <li>افتح تطبيق Whish وأرسل مبلغ الخطة الدقيق بالدولار إلى <b dir="ltr">+96176084582</b><br>
-        <span class="t-dim">Starter ‏$10/شهرياً · Pro ‏$40/شهرياً · Advanced ‏$120/شهرياً &nbsp;|&nbsp; سنوي: $100 · $400 · $1200</span></li>
+        <span class="t-dim">Starter ‏$10/شهرياً · Pro ‏$40/شهرياً · Advanced ‏$120/شهرياً &nbsp;|&nbsp; سنوي: $100 · $400 · $1,200</span></li>
       <li>أرسل لقطة شاشة للتحويل إلى <a href="mailto:support@braimsec.world">support@braimsec.world</a> (وأخبرنا بالخطة).</li>
       <li>نتحقق من الدفع — <strong>التفعيل اليدوي خلال 24 ساعة من استلام الإيصال</strong> — ونرسل مفتاح الـAPI بالإيميل، وفاتورتك بتظهر باللوحة تحت «الاشتراك والاستخدام» وقابلة للتنزيل أي وقت.</li>
     </ol>
     <p style="margin-top:20px;"><a class="btn btn-cta" href="https://wa.me/96176084582?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20BraimSec%21%20%D8%AF%D9%81%D8%B9%D8%AA%20%D8%B9%D8%A8%D8%B1%20Whish%D8%8C%20%D9%88%D9%87%D8%A7%D9%8A%20%D9%84%D9%82%D8%B7%D8%A9%20%D8%B4%D8%A7%D8%B4%D8%A9%20%D8%A7%D9%84%D8%AA%D8%AD%D9%88%D9%8A%D9%84." target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>أرسل لقطة الشاشة عبر واتساب</a></p>
-    <div class="trust-badges" style="justify-content:flex-start;"><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2" stroke="#3fb950" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#3fb950" stroke-width="2"/></svg>اتصال مشفّر SSL</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3z" stroke="#3fb950" stroke-width="2"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke="#2f6bff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>كودك لا يُستخدم لتدريب الذكاء الاصطناعي</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#3fb950" stroke-width="2"/><path d="M8.5 12.5l2.5 2.5 4.5-5.5" stroke="#3fb950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>ضمان استرداد خلال 14 يوماً</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="#3fb950" stroke-width="2"/><path d="M4 21c0-4 3.5-6.5 8-6.5s8 2.5 8 6.5" stroke="#3fb950" stroke-width="2" stroke-linecap="round"/></svg>دعم بشري حقيقي</span></div>
+    <div class="trust-badges" style="justify-content:flex-start;"><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2" stroke="#3fb950" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#3fb950" stroke-width="2"/></svg>اتصال مشفّر HTTPS/TLS</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3z" stroke="#3fb950" stroke-width="2"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke="#2f6bff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>كودك لا يُستخدم لتدريب الذكاء الاصطناعي</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#3fb950" stroke-width="2"/><path d="M8.5 12.5l2.5 2.5 4.5-5.5" stroke="#3fb950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>ضمان استرداد خلال 14 يوماً</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="#3fb950" stroke-width="2"/><path d="M4 21c0-4 3.5-6.5 8-6.5s8 2.5 8 6.5" stroke="#3fb950" stroke-width="2" stroke-linecap="round"/></svg>دعم بشري حقيقي</span></div>
   </div>
 </section>
 
@@ -269,7 +269,7 @@ window.addEventListener("load", function() {
 
 <footer>
   <div class="wrap">
-    <div class="trust-badges"><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2" stroke="#3fb950" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#3fb950" stroke-width="2"/></svg>اتصال مشفّر SSL</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3z" stroke="#3fb950" stroke-width="2"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke="#2f6bff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>كودك لا يُستخدم لتدريب الذكاء الاصطناعي</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#3fb950" stroke-width="2"/><path d="M8.5 12.5l2.5 2.5 4.5-5.5" stroke="#3fb950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>ضمان استرداد خلال 14 يوماً</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="#3fb950" stroke-width="2"/><path d="M4 21c0-4 3.5-6.5 8-6.5s8 2.5 8 6.5" stroke="#3fb950" stroke-width="2" stroke-linecap="round"/></svg>دعم بشري حقيقي</span></div>
+    <div class="trust-badges"><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2" stroke="#3fb950" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#3fb950" stroke-width="2"/></svg>اتصال مشفّر HTTPS/TLS</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3z" stroke="#3fb950" stroke-width="2"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke="#2f6bff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>كودك لا يُستخدم لتدريب الذكاء الاصطناعي</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#3fb950" stroke-width="2"/><path d="M8.5 12.5l2.5 2.5 4.5-5.5" stroke="#3fb950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>ضمان استرداد خلال 14 يوماً</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="#3fb950" stroke-width="2"/><path d="M4 21c0-4 3.5-6.5 8-6.5s8 2.5 8 6.5" stroke="#3fb950" stroke-width="2" stroke-linecap="round"/></svg>دعم بشري حقيقي</span></div>
     <p>© 2026 Braim. جميع الحقوق محفوظة.</p>
     <div class="links">
       <a href="https://wa.me/96176084582?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20BraimSec%21%20%D8%A8%D8%AF%D9%8A%20%D8%A8%D9%84%D9%91%D8%B4.%20%D9%83%D9%8A%D9%81%20%D9%81%D9%8A%D9%86%D9%8A%20%D8%A7%D8%B4%D8%AA%D8%B1%D9%83%D8%9F" target="_blank" rel="noopener">راسلنا واتساب</a>
@@ -290,6 +290,9 @@ function setBilling(mode) {
   var mo = mode === 'mo';
   document.getElementById('btn-mo').className = mo ? 'on' : '';
   document.getElementById('btn-yr').className = mo ? '' : 'on';
+  document.getElementById('btn-mo').setAttribute('aria-pressed', mo ? 'true' : 'false');
+  document.getElementById('btn-yr').setAttribute('aria-pressed', mo ? 'false' : 'true');
+  document.querySelectorAll('.whop-btn').forEach(function(a){ a.textContent = mo ? a.dataset.mo : a.dataset.yr; });
   document.querySelectorAll('.p-amount, .p-per, .price-note').forEach(e => e.textContent = mo ? e.dataset.mo : e.dataset.yr);
   var cycle = mo ? 'شهري' : 'سنوي';
   var names = { starter: 'Starter', pro: 'Pro', advanced: 'Advanced' };
@@ -304,20 +307,20 @@ function setBilling(mode) {
 (function(){
   var plans=[
     {name:'Starter',projects:1,scans:100,seats:1,ai:0,pdf:false,webhooks:false,audit:false,mo:10,yr:100},
-    {name:'Pro',projects:10,scans:1000,seats:3,ai:200,pdf:true,webhooks:true,audit:false,mo:40,yr:400},
-    {name:'Advanced',projects:Infinity,scans:10000,seats:10,ai:2000,pdf:true,webhooks:true,audit:true,mo:120,yr:1200}
+    {name:'Pro',projects:10,scans:1000,seats:3,ai:100,pdf:true,webhooks:true,audit:false,mo:40,yr:400},
+    {name:'Advanced',projects:Infinity,scans:10000,seats:10,ai:1000,pdf:true,webhooks:true,audit:true,mo:120,yr:1200}
   ];
-  function num(id){var v=parseInt(document.getElementById(id).value,10);return isNaN(v)?0:v;}
+  function num(id){var v=parseFloat(document.getElementById(id).value);return isNaN(v)?0:Math.max(0,Math.ceil(v));}
   function calc(){
     var need={projects:num('calc-projects'),scans:num('calc-scans'),seats:num('calc-seats'),ai:num('calc-ai'),
       pdf:document.getElementById('calc-pdf').checked,webhooks:document.getElementById('calc-webhooks').checked,
       audit:document.getElementById('calc-audit').checked};
     var fit=plans.filter(function(p){return need.projects<=p.projects&&need.scans<=p.scans&&need.seats<=p.seats&&need.ai<=p.ai&&(!need.pdf||p.pdf)&&(!need.webhooks||p.webhooks)&&(!need.audit||p.audit);});
     var el=document.getElementById('calc-result');
-    if(!fit.length){el.innerHTML='<strong>احتياجاتك تتجاوز Advanced</strong> (10,000 فحص/شهرياً، 10 مقاعد، 2,000 مراجعة AI/شهرياً). راسلنا واتساب وسنقول لك بصراحة ما الممكن — لن نبيعك خطة لا تناسبك.';return;}
+    if(!fit.length){el.innerHTML='<strong>احتياجاتك تتجاوز Advanced</strong> (10,000 فحص/شهرياً، 10 مقاعد، 1,000 إصلاح AI جديد/شهرياً). راسلنا واتساب وسنقول لك بصراحة ما الممكن — لن نبيعك خطة لا تناسبك.';return;}
     var p=fit[0];var why=[];
     why.push(need.projects+' مشروع');why.push(need.scans+' فحص/شهرياً');why.push(need.seats+' مقعد');
-    if(need.ai>0)why.push(need.ai+' مراجعة إصلاح AI/شهرياً');
+    if(need.ai>0)why.push(need.ai+' إصلاح AI جديد/شهرياً');
     if(need.pdf)why.push('تقارير PDF');if(need.webhooks)why.push('webhooks / تنبيهات');if(need.audit)why.push('سجل تدقيق');
     el.innerHTML='<strong>'+p.name+'</strong> — $'+p.mo+'/شهرياً أو $'+p.yr.toLocaleString()+'/سنوياً (السنوي = شهران مجاناً).<br>لماذا: هي أرخص خطة تغطي '+why.join('، ')+'.'+(p.name==='Starter'?' لا تحتاج خطة أكبر لهذا.':'');
   }
