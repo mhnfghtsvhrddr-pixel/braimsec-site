@@ -44,13 +44,11 @@
 
   <h2>What BraimSec is</h2>
   <p>BraimSec is a code security scanning platform. It scans your code for vulnerabilities, exposed secrets, and vulnerable dependencies, explains each finding with its evidence (tool, rule, file and line), suggests fixes, and issues a verifiable certificate when a scan comes back clean. The goal is simple: fewer, better findings — and proof when your code is clean, instead of a report nobody can check.</p>
-  <p><strong>Braim</strong> is the name of the independent work; <strong>BraimSec</strong> is its first product. Neither is a legally registered company yet.</p>
+  <p><strong>BraimSec</strong> is the first product of <strong>Braim</strong>, an independent project in the process of registration.</p>
 
   <h2>Who is behind it</h2>
-  <p>BraimSec was founded and is operated by <strong>Mahmoud El Kahlaf</strong>, a Syrian founder based in Kaslik, Jounieh, Mount Lebanon, Lebanon, with two years of IT and cybersecurity experience. It is a one-person operation today: the same person builds the platform, runs it, and answers support.</p>
-  <div class="keybox">
-    <p><strong>Plainly:</strong> Braim/BraimSec is independent work and is <strong>not legally registered yet</strong>. We say so here, in the <a href="trust.html">Trust Center</a>, and to the press, because a security product that hides its own status has no business asking for your code. Official registration is a goal for the future, not a current fact.</p>
-  </div>
+  <p>I'm Mahmoud El Kahlaf, a Syrian founder based in Kaslik, Lebanon, with two years of IT and cybersecurity experience. I build BraimSec, run it, and answer support myself. The project is not legally registered yet, and we're working on registering it.</p>
+  <p><a href="https://github.com/mhnfghtsvhrddr-pixel" target="_blank" rel="noopener">GitHub ↗</a></p>
 
   <h2>Why I built it</h2>
   <div class="keybox">
@@ -60,21 +58,15 @@
   <h2>What the platform does</h2>
   <ul>
     <li><strong>Code scanning</strong> — a deterministic engine (Semgrep rules plus BraimSec custom packs) for Python and JavaScript/TypeScript, secret detection with gitleaks, and dependency scanning (SCA) against OSV advisories. Every finding carries its tool, rule, file and line: evidence, not AI guessing.</li>
-    <li><strong>AI fix suggestions</strong> — for a finding you choose, an AI model proposes a code fix with its reason and caveats. The AI never generates findings; it only helps fix what the engine found. Only the finding metadata and a limited snippet around it are sent to the provider — see the <a href="privacy.html">Privacy Policy</a>.</li>
-    <li><strong>Certificates</strong> — a scan with no critical or high findings earns an automatic certificate: unique number, QR code, public verification page, 90-day validity. It is issued by BraimSec itself — not external accreditation and not government registration — and says exactly that.</li>
+    <li><strong>AI fix suggestions</strong> — on Pro and Advanced, and only for a finding you choose, an AI model proposes a code fix with its reason and caveats for your review. Not included in Starter, it does not guarantee removing false positives, and its effect is not yet measured in our benchmark. The AI never generates findings; it only helps fix what the engine found. Only the finding metadata and a limited snippet around it are sent to the provider — see the <a href="privacy.html">Privacy Policy</a>.</li>
+    <li><strong>Certificates</strong> — a scan with no critical or high findings earns an automatic certificate: unique number, QR code, public verification page, 90-day validity. It is issued by BraimSec itself and says exactly that.</li>
     <li><strong>GitHub and GitLab</strong> — connect your account, pick repositories, and get scans on pull/merge requests with comments, plus scheduled scans and dependency monitoring.</li>
     <li><strong>History and comparison</strong> — return to previous scans, compare results, and see which vulnerabilities were fixed, which are new, and which remain, across multiple projects from one account.</li>
   </ul>
 
-  <h2>Founder credentials</h2>
-  <p>Two personal training credentials held by Mahmoud El Kahlaf — not company accreditation and not government registration. The AML credential is not a code-scanning qualification; it belongs here on the About page, not on the product front page.</p>
+  <h2>Founder credential</h2>
+  <p>A personal training badge held by Mahmoud El Kahlaf — not company accreditation and not government registration.</p>
   <div class="grid3">
-    <div class="card">
-      <span class="icon">🎓</span>
-      <h3>AML Transaction Monitoring</h3>
-      <p>Issued to Mahmoud El Kahlaf by Sumsub Academy on 11 October 2026.</p>
-      <p><a href="https://hyperstack.id/credential/fe468677-520f-47e3-a78f-e3834e3ca3d3" target="_blank" rel="noopener">Verify credential ↗</a></p>
-    </div>
     <div class="card">
       <img src="assets/ibm-skillsbuild-badge.png" alt="IBM SkillsBuild badge: Getting Started with Cybersecurity" width="120" height="120" loading="lazy" style="max-width:120px;height:auto;display:block;margin-bottom:14px">
       <h3>Getting Started with Cybersecurity</h3>
@@ -86,12 +78,11 @@
   <h2>Verifiable facts</h2>
   <ul>
     <li>Our own scan certificate <strong>BS-2026-1219-001</strong>, valid until 19 March 2027: <a href="https://api.braimsec.world/verify/BS-2026-1219-001">verify it publicly</a>.</li>
-    <li>Founder credential — AML Transaction Monitoring (Sumsub Academy): <a href="https://hyperstack.id/credential/fe468677-520f-47e3-a78f-e3834e3ca3d3">verify</a>.</li>
-    <li>Founder credential — IBM SkillsBuild “Getting Started with Cybersecurity” (21 December 2026): <a href="https://www.credly.com/badges/65dec741-b083-439b-a5b1-b07c7690d439">verify on Credly</a>. These are personal training credentials, not company accreditation.</li>
     <li>Detection measured on 21 December 2026 on our hand-labelled benchmark of 103 samples written by BraimSec (51 planted-vulnerable, 52 hardened), with the rules tuned on that corpus: 51 of 51 planted vulnerabilities detected and false alarms on 0 of 52 safe samples, on this corpus. Small planted corpus, not proof on real codebases; the earlier 48-sample run of 20 December 2026 (87.5% recall, 41.7% false alarms) is kept as dated history: <a href="benchmark.html">benchmark results and methodology</a>.</li>
     <li>How we handle your code, who processes it, and what we are not: <a href="trust.html">Trust Center</a>. Live platform state: <a href="status.html">service status</a>.</li>
   </ul>
-  <p>We do not claim customers, revenue, or coverage we do not have. When the first customers arrive and consent to be named, their words will appear here verbatim — not before.</p>
+  <h2>Be one of our first users</h2>
+  <p>We only publish real opinions with their owners' consent. Try the scan and tell us what helped you and what annoyed you.</p>
 
   <h2>Contact</h2>
   <p>Email <a href="mailto:support@braimsec.world">support@braimsec.world</a> or message us on <a href="https://wa.me/96176084582">WhatsApp</a>. Support is a real human; we aim to reply within one business day.</p>
@@ -100,7 +91,7 @@
 
 <footer>
   <div class="wrap">
-    <p>© 2026 Braim. All rights reserved.</p>
+    <p>© 2026 Braim. BraimSec is the first product of Braim, an independent project in the process of registration.</p>
     <div class="links">
       <a href="about.html">About</a>
       <a href="why.html">Why BraimSec</a>
