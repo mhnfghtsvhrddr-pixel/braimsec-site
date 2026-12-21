@@ -20,13 +20,17 @@
 <p>When your BraimSec scan comes back clean — zero critical and zero high findings — you earn a security certificate with a unique number and public QR verification. Put the badge on your website or README and link it to your verification page, so clients can check it themselves.</p>
 <p><a href="https://api.braimsec.world/verify/BS-2026-1219-001"><img src="assets/badge.svg" alt="BraimSec Verified — clean security scan"></a></p>
 <h2>For your website (HTML)</h2>
-<p>Replace the certificate number with yours:</p>
+<p>Replace the certificate number and scan date with yours:</p>
 <pre>&lt;a href="https://api.braimsec.world/verify/YOUR-CERT-NUMBER"&gt;
   &lt;img src="https://braimsec.world/assets/badge.svg"
        alt="BraimSec Verified — clean security scan"&gt;
-&lt;/a&gt;</pre>
+&lt;/a&gt;
+&lt;span&gt;Scanned by BraimSec · 2026-12-21 ·
+  &lt;a href="https://api.braimsec.world/verify/YOUR-CERT-NUMBER"&gt;Verify&lt;/a&gt;&lt;/span&gt;</pre>
 <h2>For your README (Markdown)</h2>
-<pre>[![BraimSec Verified](https://braimsec.world/assets/badge.svg)](https://api.braimsec.world/verify/YOUR-CERT-NUMBER)</pre>
+<pre>[![Scanned by BraimSec](https://braimsec.world/assets/badge.svg)](https://api.braimsec.world/verify/YOUR-CERT-NUMBER)
+
+Scanned by BraimSec on 2026-12-21 — [verify certificate](https://api.braimsec.world/verify/YOUR-CERT-NUMBER)</pre>
 <p>What the badge means: A certificate reflects one specific scan, of a stated scope, at a stated time — it does not mean the application is completely free of all vulnerabilities. The verification page shows the scan date, scope, tools used and expiry date. It is a BraimSec scan certificate, not external accreditation or government registration.</p>
 <p>Certificates are issued by BraimSec and valid for 90 days. Re-scan to renew — the verification page always shows the current status, including expiry or revocation.</p>
 <div class="cta-box"><h2 style="margin-top:0">Earn your badge</h2><p>Run a free scan of your public repository — no signup, no card.</p><p><a class="btn btn-cta" href="https://api.braimsec.world/trial">Scan free</a></p></div>
