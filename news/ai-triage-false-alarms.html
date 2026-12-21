@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="theme-color" content="#050c1d">
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://js.userpilot.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.userpilot.io; connect-src 'self' https://api.braimsec.world https://*.userpilot.io; form-action 'self' https://api.braimsec.world mailto:; base-uri 'self'; object-src 'none'"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="theme-color" content="#050c1d">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>How AI triage cuts false alarms in code scanning — BraimSec</title><meta name="description" content="Deterministic detection plus an AI triage layer: how BraimSec separates real vulnerabilities from scanner noise.">
 <link rel="stylesheet" href="../assets/style.css">
@@ -29,7 +29,7 @@
 <body><nav><div class="wrap"><a class="brand" href="../index.html">Braim<span>Sec</span></a><ul>
 <li><a href="../index.html#how">How it works</a></li><li><a href="../pricing.html">Pricing</a></li>
 <li><a href="../docs.html">Docs</a></li><li><a href="../news.html">News</a></li>
-<li><a class="btn" href="https://api.braimsec.world/trial">Free trial</a></li></ul></div></nav><main class="article"><span class="kicker">Engineering</span><h1>How AI triage cuts false alarms in code scanning</h1>
+<li><a href="../contact.html">Contact</a></li><li><a class="btn" href="https://api.braimsec.world/trial">Free trial</a></li></ul></div></nav><main class="article"><span class="kicker">Engineering</span><h1>How AI triage cuts false alarms in code scanning</h1>
 <p class="meta">19 December 2026 · BraimSec team</p>
 <p>Most static analysis tools have the same failure mode: they report everything that might be a problem, developers drown in warnings, and within a few weeks nobody reads the scanner output at all. The real vulnerability is still in there — buried under noise.</p>
 <h2>Two layers, two jobs</h2>
