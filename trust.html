@@ -10,13 +10,21 @@
 <meta property="og:type" content="website"><meta property="og:url" content="https://braimsec.world/trust.html">
 <meta property="og:image" content="https://braimsec.world/assets/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://braimsec.world/assets/og.jpg">
-</head><body><nav><div class="wrap"><a class="brand" href="index.html">Braim<span>Sec</span></a><ul><li><a href="index.html#how">How it works</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="docs.html">Docs</a></li><li><a href="news.html">News</a></li><li><a class="btn" href="https://api.braimsec.world/trial">Free trial</a></li></ul></div></nav>
+</head><body><nav><div class="wrap"><a class="brand" href="index.html">Braim<span>Sec</span></a><ul><li><a href="index.html#how">How it works</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="docs.html">Docs</a></li><li><a href="news.html">News</a></li><li><a href="about.html">About</a></li><li><a href="ar/trust.html">عربي</a></li><li><a class="btn" href="https://api.braimsec.world/trial">Free trial</a></li></ul></div></nav>
 <main class="article"><span class="kicker">Trust Center</span><h1>What the system actually does</h1>
 <p>Last updated <strong>21 December 2026</strong>. This page describes the system as it runs today — not a roadmap and not a promise. Where something is not in place, we say so.</p>
 
 <h2>Overview</h2>
 <p>BraimSec is a code security scanner operated by <strong>Braim</strong>, a one-person operation. The product runs on a single production server; the marketing site is static. Your submitted code is processed to produce findings and then deleted — it is not kept, and it is not used to train machine-learning models.</p>
 <p>Related pages: <a href="privacy.html">Privacy Policy</a> · <a href="status.html">Status</a> · <a href="benchmark.html">Benchmark results</a> · <a href=".well-known/security.txt">security.txt</a></p>
+
+<h2>How uploaded code is handled</h2>
+<ul>
+<li><strong>Upload limits, enforced:</strong> ZIP only, 50 MB compressed, 500 MB extracted, 10,000 files, 100 MB per file, with compression-ratio protection and path-traversal/symlink rejection. A rejected upload's archive is cleaned up, not left on disk.</li>
+<li><strong>Isolated run, then deletion:</strong> uploaded archives and cloned repositories live in a temporary directory on our New Jersey server only while the scan runs, and are deleted when the scan completes or fails. Support cannot retrieve your code afterwards.</li>
+<li><strong>Secrets in findings are masked</strong> before storage and on display; webhook signing secrets and OAuth tokens are stored encrypted, API keys only as hashes.</li>
+<li><strong>AI sees a snippet, not your codebase:</strong> only when you ask for an AI fix suggestion, and only the finding metadata plus about 21 lines around it (see the table below).</li>
+</ul>
 
 <h2>Where data is processed, and who receives it</h2>
 <div class="tbl"><table>
@@ -65,6 +73,7 @@
 <h2>Security changes and incidents</h2>
 <p><strong>Incidents:</strong> as of 21 December 2026, we know of no security incident affecting customer data. If one occurs, we will record it here and notify affected users.</p>
 <ul>
+<li><strong>21 Dec 2026</strong> — OWASP ASVS-guided hardening pass: scan responses no longer expose webhook signing secrets or internal paths, rejected uploads clean up their archives, and webhook signing secrets are now encrypted at rest (fail-closed on tampering). About page and Arabic privacy/terms/status pages published.</li>
 <li><strong>21 Dec 2026</strong> — Transactional email went live through Brevo from <code>support@braimsec.world</code>; AI fix suggestions went live through Cloudflare Workers AI (<code>@cf/openai/gpt-oss-120b</code>, limited snippet around the finding only). This page and the Privacy Policy were updated to name both as active subprocessors.</li>
 <li><strong>20 Dec 2026</strong> — Security dashboard with per-finding detail and rescan; dashboard password login (read-only session); GitHub/GitLab account linking with signed webhooks and encrypted tokens; invoices issued only for confirmed payments; benchmark published with misses (<a href="benchmark.html">results</a>); this Trust Center.</li>
 <li><strong>19 Dec 2026</strong> — Automatic security certificates with public verification; first-party analytics (no IP storage, Do Not Track honored); encrypted off-server backups with a tested restore; instant cancellation and self-service account deletion; rate limiting verified on public endpoints.</li>
