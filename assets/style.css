@@ -587,6 +587,7 @@ html[lang="ar"] .hero h1 { line-height: 1.35; letter-spacing: 0; }
 /* ---------- organized tools grid + category pills ---------- */
 .pills { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin: 18px 0 26px; }
 .pill {
+  font-family: inherit; cursor: pointer;
   border: 1px solid var(--border); background: rgba(56,225,255,.04);
   color: var(--muted); font-size: 13px; font-weight: 700;
   padding: 7px 16px; border-radius: 999px;
