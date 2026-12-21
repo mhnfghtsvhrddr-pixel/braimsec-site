@@ -57,8 +57,8 @@ window.addEventListener("load", function() {
     </div>
 
     <div class="toggle">
-      <button id="btn-mo" class="on" onclick="setBilling('mo')">Monthly</button>
-      <button id="btn-yr" onclick="setBilling('yr')">Annual <span style="font-size:12px;">(2 months free)</span></button>
+      <button type="button" id="btn-mo" class="on" aria-pressed="true" onclick="setBilling('mo')">Monthly</button>
+      <button type="button" id="btn-yr" aria-pressed="false" onclick="setBilling('yr')">Annual <span style="font-size:12px;">(2 months free)</span></button>
     </div>
 
     <div class="grid3 pricing-grid">
@@ -76,7 +76,7 @@ window.addEventListener("load", function() {
           <li><strong>Workflow:</strong> GitHub/GitLab linking + PR/MR scans and comments, CI examples, API access (webhooks from Pro)</li>
           <li>Clean-scan certificate · WhatsApp + email support</li>
         </ul>
-        <p style="margin-top:20px;display:flex;flex-direction:column;gap:10px;"><a class="btn" href="https://whop.com/braimsec-world/braimsec-starter/" target="_blank" rel="noopener">Pay by card via Whop — $10/month</a><a class="btn btn-ghost" id="choose-starter" href="https://wa.me/96176084582?text=Hi%20BraimSec%21%20I%27d%20like%20to%20subscribe%20to%20the%20Starter%20plan%20%28monthly%29." target="_blank" rel="noopener">Choose Starter via WhatsApp / Whish (Lebanon)</a></p>
+        <p style="margin-top:20px;display:flex;flex-direction:column;gap:10px;"><a class="btn whop-btn" data-mo="Pay by card via Whop — $10/month" data-yr="Whop is monthly-only — $10/month (annual via Whish/WhatsApp)" href="https://whop.com/braimsec-world/braimsec-starter/" target="_blank" rel="noopener">Pay by card via Whop — $10/month</a><a class="btn btn-ghost" id="choose-starter" href="https://wa.me/96176084582?text=Hi%20BraimSec%21%20I%27d%20like%20to%20subscribe%20to%20the%20Starter%20plan%20%28monthly%29." target="_blank" rel="noopener">Choose Starter via WhatsApp / Whish (Lebanon)</a></p>
       </div>
 
       <div class="card price-card pop">
@@ -89,35 +89,35 @@ window.addEventListener("load", function() {
           <li><strong>10 projects</strong> · <strong>3 seats</strong> (users)</li>
           <li><strong>1,000 scans / month</strong></li>
           <li><strong>Reports:</strong> SARIF + <strong>PDF reports</strong></li>
-          <li><strong>AI:</strong> <strong>200 AI fix reviews / month</strong> with reasoning</li>
+          <li><strong>AI:</strong> <strong>200 AI-review units / month</strong> — each new fix costs 2 units (up to 100 new fixes; re-opening a cached fix is free)</li>
           <li><strong>Workflow:</strong> everything in Starter (incl. GitHub/GitLab PR/MR scans) + <strong>webhooks &amp; alerts</strong></li>
           <li>Everything in Starter · WhatsApp + email support</li>
         </ul>
-        <p style="margin-top:20px;display:flex;flex-direction:column;gap:10px;"><a class="btn" href="https://whop.com/braimsec-world/braimsec-pro/" target="_blank" rel="noopener">Pay by card via Whop — $40/month</a><a class="btn btn-ghost" id="choose-pro" href="https://wa.me/96176084582?text=Hi%20BraimSec%21%20I%27d%20like%20to%20subscribe%20to%20the%20Pro%20plan%20%28monthly%29." target="_blank" rel="noopener">Choose Pro via WhatsApp / Whish (Lebanon)</a></p>
+        <p style="margin-top:20px;display:flex;flex-direction:column;gap:10px;"><a class="btn whop-btn" data-mo="Pay by card via Whop — $40/month" data-yr="Whop is monthly-only — $40/month (annual via Whish/WhatsApp)" href="https://whop.com/braimsec-world/braimsec-pro/" target="_blank" rel="noopener">Pay by card via Whop — $40/month</a><a class="btn btn-ghost" id="choose-pro" href="https://wa.me/96176084582?text=Hi%20BraimSec%21%20I%27d%20like%20to%20subscribe%20to%20the%20Pro%20plan%20%28monthly%29." target="_blank" rel="noopener">Choose Pro via WhatsApp / Whish (Lebanon)</a></p>
       </div>
 
       <div class="card price-card">
         <h3>Advanced</h3>
         <div class="price" aria-live="polite"><span class="p-amount" data-mo="$120" data-yr="$1,200">$120</span> <small class="p-per" data-mo="/month" data-yr="/year">/month</small></div>
         <p class="price-note" data-mo="or $1,200 billed yearly — save $240 (2 months free)" data-yr="Save $240 vs paying monthly — 2 months free">or $1,200 billed yearly — save $240 (2 months free)</p>
-        <p class="per">For organizations with compliance needs.</p>
+        <p class="per">For larger teams that need an audit log.</p>
         <ul>
           <li><strong>Unlimited projects</strong> · <strong>10 seats</strong> (users)</li>
           <li><strong>10,000 scans / month</strong></li>
           <li><strong>Reports:</strong> SARIF + PDF reports</li>
-          <li><strong>AI:</strong> <strong>2,000 AI fix reviews / month</strong></li>
+          <li><strong>AI:</strong> <strong>2,000 AI-review units / month</strong> — each new fix costs 2 units (up to 1,000 new fixes; cached re-open free)</li>
           <li><strong>Audit log</strong> of security-relevant actions, for accountability</li>
           <li>Everything in Pro · <strong>priority support</strong> (target reply within one business day — a target, not an SLA)</li>
           <li>SSO / SAML <span class="soon">planned — not included yet</span></li>
         </ul>
-        <p style="margin-top:20px;display:flex;flex-direction:column;gap:10px;"><a class="btn" href="https://whop.com/braimsec-world/braimsec-advanced/" target="_blank" rel="noopener">Pay by card via Whop — $120/month</a><a class="btn btn-ghost" id="choose-advanced" href="https://wa.me/96176084582?text=Hi%20BraimSec%21%20I%27d%20like%20to%20subscribe%20to%20the%20Advanced%20plan%20%28monthly%29." target="_blank" rel="noopener">Choose Advanced via WhatsApp / Whish (Lebanon)</a></p>
+        <p style="margin-top:20px;display:flex;flex-direction:column;gap:10px;"><a class="btn whop-btn" data-mo="Pay by card via Whop — $120/month" data-yr="Whop is monthly-only — $120/month (annual via Whish/WhatsApp)" href="https://whop.com/braimsec-world/braimsec-advanced/" target="_blank" rel="noopener">Pay by card via Whop — $120/month</a><a class="btn btn-ghost" id="choose-advanced" href="https://wa.me/96176084582?text=Hi%20BraimSec%21%20I%27d%20like%20to%20subscribe%20to%20the%20Advanced%20plan%20%28monthly%29." target="_blank" rel="noopener">Choose Advanced via WhatsApp / Whish (Lebanon)</a></p>
       </div>
     </div>
 
     <div class="pricing-cta">
       <a class="btn btn-cta" href="https://api.braimsec.world/trial"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Start free — 7 days, no card</a>
       <p class="cta-note">Run a free trial scan now — no card required. Monthly card payment is now available via Whop (use the “Pay by card via Whop” button on each plan). Annual billing is via Whish / contact for now. After paying on Whop, send us your receipt on WhatsApp or by email so we can activate your plan. <strong>Manual activation within 24 hours of receiving your receipt.</strong></p>
-      <div class="trust-badges"><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2" stroke="#3fb950" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#3fb950" stroke-width="2"/></svg>SSL encrypted connection</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3z" stroke="#3fb950" stroke-width="2"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke="#2f6bff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Your code never trains AI models</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#3fb950" stroke-width="2"/><path d="M8.5 12.5l2.5 2.5 4.5-5.5" stroke="#3fb950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>14-day money-back guarantee</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="#3fb950" stroke-width="2"/><path d="M4 21c0-4 3.5-6.5 8-6.5s8 2.5 8 6.5" stroke="#3fb950" stroke-width="2" stroke-linecap="round"/></svg>Real human support</span></div>
+      <div class="trust-badges"><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2" stroke="#3fb950" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#3fb950" stroke-width="2"/></svg>HTTPS/TLS encrypted connection</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3z" stroke="#3fb950" stroke-width="2"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke="#2f6bff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Your code never trains AI models</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#3fb950" stroke-width="2"/><path d="M8.5 12.5l2.5 2.5 4.5-5.5" stroke="#3fb950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>14-day money-back guarantee</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="#3fb950" stroke-width="2"/><path d="M4 21c0-4 3.5-6.5 8-6.5s8 2.5 8 6.5" stroke="#3fb950" stroke-width="2" stroke-linecap="round"/></svg>Real human support</span></div>
     </div>
     <p class="note">Prices in USD. Monthly card checkout is via Whop. Annual = 2 months free, paid via Whish / contact for now (there is no annual Whop product yet).<br>🇱🇧 In Lebanon? You can pay with <b>Whish</b> — send to <b dir="ltr">+96176084582</b>.</p>
   </div>
@@ -133,7 +133,7 @@ window.addEventListener("load", function() {
       <label>Projects<input type="number" id="calc-projects" min="1" value="1"></label>
       <label>Scans / month<input type="number" id="calc-scans" min="1" value="50"></label>
       <label>Team size (seats)<input type="number" id="calc-seats" min="1" value="1"></label>
-      <label>AI fix reviews / month<input type="number" id="calc-ai" min="0" value="0"></label>
+      <label>New AI fixes / month<input type="number" id="calc-ai" min="0" value="0"></label>
     </div>
     <div class="calc-checks">
       <label><input type="checkbox" id="calc-pdf"> I need PDF reports</label>
@@ -164,7 +164,7 @@ window.addEventListener("load", function() {
           <li>Every finding carries its <strong>evidence</strong>: tool, rule, file, line and message — the engine found it, the AI did not invent it</li>
           <li>Measured on 21 December 2026 on our hand-labelled benchmark of 103 samples written by BraimSec (51 planted-vulnerable, 52 hardened), with the rules tuned on that corpus: <strong>51 of 51 planted vulnerabilities detected and false alarms on 0 of 52 safe samples, on this corpus</strong> — a small planted corpus, not a claim about your codebase; the earlier 48-sample run of 20 December 2026 (87.5% recall, 41.7% false alarms) is kept as dated history: <a href="benchmark.html">benchmark results</a>; <a href="sample-report.html">full sample report</a></li>
           <li>After fixing, <strong>rescan</strong> and compare: new / fixed / remaining, per project</li>
-          <li><strong>AI code fix is available</strong> on Pro (200/month) and Advanced (2,000/month): a suggested diff with reason and caveats — you review and apply it</li>
+          <li><strong>AI code fix is available</strong> on Pro (200 AI-review units/month = up to 100 new fixes) and Advanced (2,000 units/month = up to 1,000 new fixes; each new fix costs 2 units, cached re-open free): a suggested diff with reason and caveats — you review and apply it</li>
         </ul>
       </div>
       <div class="card">
@@ -213,7 +213,7 @@ window.addEventListener("load", function() {
         <tr><th scope="row">Security certificate (clean scan)</th><td>✓</td><td>✓</td><td>✓</td></tr>
         <tr><th scope="row">GitHub / GitLab linking + PR scans + CI examples</th><td>✓</td><td>✓</td><td>✓</td></tr>
         <tr><th scope="row">Webhooks &amp; alerts</th><td>—</td><td>✓</td><td>✓</td></tr>
-        <tr><th scope="row">AI explanation / fix suggestions (not measured in benchmark)</th><td>—</td><td>200 AI reviews/mo *</td><td>2,000 AI reviews/mo *</td></tr>
+        <tr><th scope="row">AI explanation / fix suggestions (not measured in benchmark)</th><td>—</td><td>200 AI-review units/mo * (up to 100 new fixes)</td><td>2,000 AI-review units/mo * (up to 1,000 new fixes)</td></tr>
         <tr><th scope="row">Audit log</th><td>—</td><td>—</td><td>✓</td></tr>
         <tr><th scope="row">Support</th><td>WhatsApp + email, aim: reply within 1 business day (goal, not SLA)</td><td>Same</td><td>Priority queue, same channels (goal, not SLA)</td></tr>
         </tbody>
@@ -229,12 +229,12 @@ window.addEventListener("load", function() {
     <p>Pay directly with <b>Whish</b> — no card needed:</p>
     <ol style="line-height:2">
       <li>Open your Whish app and send the exact plan amount in USD to <b dir="ltr">+96176084582</b><br>
-        <span class="t-dim">Starter $10/mo · Pro $40/mo · Advanced $120/mo &nbsp;|&nbsp; Annual: $100 · $400 · $1200</span></li>
+        <span class="t-dim">Starter $10/mo · Pro $40/mo · Advanced $120/mo &nbsp;|&nbsp; Annual: $100 · $400 · $1,200</span></li>
       <li>Email the transfer screenshot to <a href="mailto:support@braimsec.world">support@braimsec.world</a> (tell us which plan).</li>
       <li>We verify your payment, activate your plan manually <strong>within 24 hours of receiving your receipt</strong>, email your API key, and your invoice appears in the dashboard under Subscription &amp; usage — downloadable anytime.</li>
     </ol>
     <p style="margin-top:20px;"><a class="btn btn-cta" href="https://wa.me/96176084582?text=Hi%20BraimSec%21%20I%20just%20paid%20with%20Whish.%20Here%20is%20my%20transfer%20screenshot." target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Send your screenshot on WhatsApp</a></p>
-    <div class="trust-badges" style="justify-content:flex-start;"><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2" stroke="#3fb950" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#3fb950" stroke-width="2"/></svg>SSL encrypted connection</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3z" stroke="#3fb950" stroke-width="2"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke="#2f6bff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Your code never trains AI models</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#3fb950" stroke-width="2"/><path d="M8.5 12.5l2.5 2.5 4.5-5.5" stroke="#3fb950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>14-day money-back guarantee</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="#3fb950" stroke-width="2"/><path d="M4 21c0-4 3.5-6.5 8-6.5s8 2.5 8 6.5" stroke="#3fb950" stroke-width="2" stroke-linecap="round"/></svg>Real human support</span></div>
+    <div class="trust-badges" style="justify-content:flex-start;"><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2" stroke="#3fb950" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#3fb950" stroke-width="2"/></svg>HTTPS/TLS encrypted connection</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3z" stroke="#3fb950" stroke-width="2"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke="#2f6bff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Your code never trains AI models</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#3fb950" stroke-width="2"/><path d="M8.5 12.5l2.5 2.5 4.5-5.5" stroke="#3fb950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>14-day money-back guarantee</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="#3fb950" stroke-width="2"/><path d="M4 21c0-4 3.5-6.5 8-6.5s8 2.5 8 6.5" stroke="#3fb950" stroke-width="2" stroke-linecap="round"/></svg>Real human support</span></div>
   </div>
 </section>
 
@@ -268,7 +268,7 @@ window.addEventListener("load", function() {
 
 <footer>
   <div class="wrap">
-    <div class="trust-badges"><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2" stroke="#3fb950" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#3fb950" stroke-width="2"/></svg>SSL encrypted connection</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3z" stroke="#3fb950" stroke-width="2"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke="#2f6bff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Your code never trains AI models</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#3fb950" stroke-width="2"/><path d="M8.5 12.5l2.5 2.5 4.5-5.5" stroke="#3fb950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>14-day money-back guarantee</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="#3fb950" stroke-width="2"/><path d="M4 21c0-4 3.5-6.5 8-6.5s8 2.5 8 6.5" stroke="#3fb950" stroke-width="2" stroke-linecap="round"/></svg>Real human support</span></div>
+    <div class="trust-badges"><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2" stroke="#3fb950" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#3fb950" stroke-width="2"/></svg>HTTPS/TLS encrypted connection</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3z" stroke="#3fb950" stroke-width="2"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke="#2f6bff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Your code never trains AI models</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#3fb950" stroke-width="2"/><path d="M8.5 12.5l2.5 2.5 4.5-5.5" stroke="#3fb950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>14-day money-back guarantee</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="#3fb950" stroke-width="2"/><path d="M4 21c0-4 3.5-6.5 8-6.5s8 2.5 8 6.5" stroke="#3fb950" stroke-width="2" stroke-linecap="round"/></svg>Real human support</span></div>
     <p>© 2026 Braim. All rights reserved.</p>
     <div class="links">
       <a href="https://wa.me/96176084582?text=Hi%20BraimSec%21%20I%27d%20like%20to%20get%20started.%20How%20do%20I%20subscribe%3F" target="_blank" rel="noopener">WhatsApp us</a>
@@ -289,6 +289,9 @@ function setBilling(mode) {
   var mo = mode === 'mo';
   document.getElementById('btn-mo').className = mo ? 'on' : '';
   document.getElementById('btn-yr').className = mo ? '' : 'on';
+  document.getElementById('btn-mo').setAttribute('aria-pressed', mo ? 'true' : 'false');
+  document.getElementById('btn-yr').setAttribute('aria-pressed', mo ? 'false' : 'true');
+  document.querySelectorAll('.whop-btn').forEach(function(a){ a.textContent = mo ? a.dataset.mo : a.dataset.yr; });
   document.querySelectorAll('.p-amount, .p-per, .price-note').forEach(e => e.textContent = mo ? e.dataset.mo : e.dataset.yr);
   var cycle = mo ? 'monthly' : 'annual';
   var names = { starter: 'Starter', pro: 'Pro', advanced: 'Advanced' };
@@ -303,20 +306,20 @@ function setBilling(mode) {
 (function(){
   var plans=[
     {name:'Starter',projects:1,scans:100,seats:1,ai:0,pdf:false,webhooks:false,audit:false,mo:10,yr:100},
-    {name:'Pro',projects:10,scans:1000,seats:3,ai:200,pdf:true,webhooks:true,audit:false,mo:40,yr:400},
-    {name:'Advanced',projects:Infinity,scans:10000,seats:10,ai:2000,pdf:true,webhooks:true,audit:true,mo:120,yr:1200}
+    {name:'Pro',projects:10,scans:1000,seats:3,ai:100,pdf:true,webhooks:true,audit:false,mo:40,yr:400},
+    {name:'Advanced',projects:Infinity,scans:10000,seats:10,ai:1000,pdf:true,webhooks:true,audit:true,mo:120,yr:1200}
   ];
-  function num(id){var v=parseInt(document.getElementById(id).value,10);return isNaN(v)?0:v;}
+  function num(id){var v=parseFloat(document.getElementById(id).value);return isNaN(v)?0:Math.max(0,Math.ceil(v));}
   function calc(){
     var need={projects:num('calc-projects'),scans:num('calc-scans'),seats:num('calc-seats'),ai:num('calc-ai'),
       pdf:document.getElementById('calc-pdf').checked,webhooks:document.getElementById('calc-webhooks').checked,
       audit:document.getElementById('calc-audit').checked};
     var fit=plans.filter(function(p){return need.projects<=p.projects&&need.scans<=p.scans&&need.seats<=p.seats&&need.ai<=p.ai&&(!need.pdf||p.pdf)&&(!need.webhooks||p.webhooks)&&(!need.audit||p.audit);});
     var el=document.getElementById('calc-result');
-    if(!fit.length){el.innerHTML='<strong>Your needs exceed Advanced</strong> (10,000 scans/month, 10 seats, 2,000 AI reviews/month). Message us on WhatsApp and we will tell you honestly what is possible — we will not sell you a plan that does not fit.';return;}
+    if(!fit.length){el.innerHTML='<strong>Your needs exceed Advanced</strong> (10,000 scans/month, 10 seats, 1,000 new AI fixes/month). Message us on WhatsApp and we will tell you honestly what is possible — we will not sell you a plan that does not fit.';return;}
     var p=fit[0];var why=[];
     why.push(need.projects+' project(s)');why.push(need.scans+' scans/month');why.push(need.seats+' seat(s)');
-    if(need.ai>0)why.push(need.ai+' AI fix reviews/month');
+    if(need.ai>0)why.push(need.ai+' new AI fixes/month');
     if(need.pdf)why.push('PDF reports');if(need.webhooks)why.push('webhooks / alerts');if(need.audit)why.push('audit log');
     el.innerHTML='<strong>'+p.name+'</strong> — $'+p.mo+'/month or $'+p.yr.toLocaleString()+'/year (annual = 2 months free).<br>Why: it is the cheapest plan covering '+why.join(', ')+'.'+(p.name==='Starter'?' You do not need a bigger plan for this.':'');
   }
