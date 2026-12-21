@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#070b12">
+<meta name="theme-color" content="#050c1d">
 <title>BraimSec — Code security scanning, minus the noise</title>
 <meta name="description" content="BraimSec scans Python and JavaScript/TypeScript code with a deterministic engine, then an AI triage layer separates real vulnerabilities from false alarms.">
 <meta property="og:title" content="BraimSec — Code security scanning, minus the noise.">
@@ -32,13 +32,13 @@ window.addEventListener("load", function() {
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap">
 </head>
 <body>
 <nav>
   <div class="wrap">
     <a class="brand" href="index.html">
-      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3z" stroke="#3fb950" stroke-width="2" fill="rgba(63,185,80,.12)"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke="#3fb950" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3z" stroke="#38e1ff" stroke-width="2" fill="rgba(56,225,255,.10)"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke="#2f6bff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
       Braim<span>Sec</span>
     </a>
     <ul>
@@ -56,8 +56,9 @@ window.addEventListener("load", function() {
 <header class="hero">
   <div class="wrap">
     <span class="badge rise">7-day free trial — no card required</span>
-    <h1 class="rise rise-1">Code security scanning,<br><span class="grad">minus the noise.</span></h1>
+    <h1 class="rise rise-1">Secure your apps. Find vulnerabilities. <span class="grad">Strengthen your defenses with AI.</span></h1>
     <p class="sub rise rise-2">BraimSec scans your Python and JavaScript/TypeScript code with a deterministic detection engine, then an AI triage layer separates real vulnerabilities from false alarms — so your team fixes what matters.</p>
+    <div class="hero-actions rise rise-3"><a class="btn btn-cta" href="https://api.braimsec.world/trial">Start security scan</a><a class="btn btn-ghost" href="#tools">Explore the tools</a></div>
     <form class="hero-scan rise rise-3" action="https://api.braimsec.world/trial" method="get" data-track="hero-repo-scan">
       <input type="url" name="repo" required placeholder="https://github.com/owner/repo" aria-label="Public GitHub or GitLab repository URL" autocomplete="off" spellcheck="false">
       <button class="btn btn-cta" type="submit">Scan free</button>
@@ -95,7 +96,7 @@ window.addEventListener("load", function() {
       <a class="btn btn-ghost" href="pricing.html">See pricing</a>
     </div>
     <p class="cta-note rise rise-3">Paste a public GitHub or GitLab repo and get a free security scan summary — no signup, no card. Questions? Message us on WhatsApp and we'll walk you through it.</p>
-    <div class="trust-badges"><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2" stroke="#3fb950" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#3fb950" stroke-width="2"/></svg>Encrypted connection (HTTPS)</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3z" stroke="#3fb950" stroke-width="2"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke="#3fb950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Your code never trains AI models</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#3fb950" stroke-width="2"/><path d="M8.5 12.5l2.5 2.5 4.5-5.5" stroke="#3fb950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>14-day money-back guarantee</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="#3fb950" stroke-width="2"/><path d="M4 21c0-4 3.5-6.5 8-6.5s8 2.5 8 6.5" stroke="#3fb950" stroke-width="2" stroke-linecap="round"/></svg>Real human support</span></div><p class="secure-note">What “encrypted” means here: your browser talks to BraimSec over HTTPS (TLS), so the repo URL and results cannot be read on the network. Submitted code is deleted after the scan; only the findings summary (and your email, if you leave it) is kept.</p>
+    <div class="trust-badges"><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2" stroke="#3fb950" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#3fb950" stroke-width="2"/></svg>Encrypted connection (HTTPS)</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3z" stroke="#3fb950" stroke-width="2"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke="#2f6bff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Your code never trains AI models</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#3fb950" stroke-width="2"/><path d="M8.5 12.5l2.5 2.5 4.5-5.5" stroke="#3fb950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>14-day money-back guarantee</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="#3fb950" stroke-width="2"/><path d="M4 21c0-4 3.5-6.5 8-6.5s8 2.5 8 6.5" stroke="#3fb950" stroke-width="2" stroke-linecap="round"/></svg>Real human support</span></div><p class="secure-note">What “encrypted” means here: your browser talks to BraimSec over HTTPS (TLS), so the repo URL and results cannot be read on the network. Submitted code is deleted after the scan; only the findings summary (and your email, if you leave it) is kept.</p>
 
     <div class="terminal rise rise-3">
       <div class="term-bar"><i></i><i></i><i></i><span>braimsec — scan session</span></div>
@@ -105,6 +106,9 @@ window.addEventListener("load", function() {
   </div>
 </header>
 
+
+<section class="block" id="tools"><div class="wrap"><h2>Tools organized in six groups</h2><p class="lead">Everything you need to secure your code, organized instead of scattered.</p><div class="pills"><span class="pill on">All</span><span class="pill">Scan</span><span class="pill">Analyze</span><span class="pill">Fix</span><span class="pill">Reports</span><span class="pill">Monitor</span><span class="pill">Document</span></div><div class="tools-grid"><div class="card tool-card"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#38e1ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg></span><h3>Website & app scanning</h3><p>Paste a public repo URL or upload a ZIP and get a free security scan, no signup.</p></div><div class="card tool-card"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#38e1ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6l-5 6 5 6M16 6l5 6-5 6"/></svg></span><h3>Code analysis & vulnerability detection</h3><p>Semgrep engine, BraimSec rules, leaked-secret detection and dependency scanning.</p></div><div class="card tool-card"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#38e1ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg></span><h3>AI security fix suggestions</h3><p>Every finding explained with a ready-to-review fix suggestion before you apply it.</p></div><div class="card tool-card"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#38e1ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h5M10 17h5"/></svg></span><h3>Security reports</h3><p>Rich per-finding report with file, line and severity, plus SARIF and PDF export.</p></div><div class="card tool-card"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#38e1ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 6-2 7-2 7h16s-2-1-2-7"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg></span><h3>Monitoring & alerts</h3><p>Automatic scans on every pull request, schedules, and alerts for new dependency flaws.</p></div><div class="card tool-card"><span class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#38e1ff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/></svg></span><h3>Documentation & project management</h3><p>QR-verifiable scan certificate and one dashboard for all your projects and results.</p></div></div></div></section>
+<section class="block" id="history"><div class="wrap"><div class="card history-card"><h2>Your previous scans are always at hand</h2><p>Return to any previous scan, compare results between two scans, and see exactly which vulnerabilities were fixed and which are still open — and manage multiple projects from one account.</p><div class="history-points"><span class="pill">Scan history</span><span class="pill">Result comparison</span><span class="pill">New / fixed / remaining</span><span class="pill">Multiple projects</span></div></div></div></section>
 <section class="block" id="features">
   <div class="wrap">
     <h2>The problem with traditional scanners</h2>
@@ -300,7 +304,7 @@ return conn.execute(
 
 <footer>
   <div class="wrap">
-    <div class="trust-badges"><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2" stroke="#3fb950" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#3fb950" stroke-width="2"/></svg>SSL encrypted connection</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3z" stroke="#3fb950" stroke-width="2"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke="#3fb950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Your code never trains AI models</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#3fb950" stroke-width="2"/><path d="M8.5 12.5l2.5 2.5 4.5-5.5" stroke="#3fb950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>14-day money-back guarantee</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="#3fb950" stroke-width="2"/><path d="M4 21c0-4 3.5-6.5 8-6.5s8 2.5 8 6.5" stroke="#3fb950" stroke-width="2" stroke-linecap="round"/></svg>Real human support</span></div>
+    <div class="trust-badges"><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2" stroke="#3fb950" stroke-width="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="#3fb950" stroke-width="2"/></svg>SSL encrypted connection</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5l8-3z" stroke="#3fb950" stroke-width="2"/><path d="M8.5 12l2.5 2.5 4.5-5" stroke="#2f6bff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Your code never trains AI models</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="#3fb950" stroke-width="2"/><path d="M8.5 12.5l2.5 2.5 4.5-5.5" stroke="#3fb950" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>14-day money-back guarantee</span><span class="trust-badge"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="4" stroke="#3fb950" stroke-width="2"/><path d="M4 21c0-4 3.5-6.5 8-6.5s8 2.5 8 6.5" stroke="#3fb950" stroke-width="2" stroke-linecap="round"/></svg>Real human support</span></div>
     <p>© 2026 Braim. All rights reserved.</p>
     <div class="links">
       <a href="https://wa.me/96176084582?text=Hi%20BraimSec%21%20I%27d%20like%20to%20get%20started.%20How%20do%20I%20subscribe%3F" target="_blank" rel="noopener">WhatsApp us</a>
@@ -314,6 +318,15 @@ return conn.execute(
       <a href="changelog.html">Changelog</a>
       <a href="terms.html">Terms</a>
       <a href="refunds.html">Refunds</a>
+    </div>
+    <div class="links">
+      <a href="why.html">Why BraimSec</a>
+      <a href="docs.html">Documentation</a>
+      <a href="faq.html">Help center</a>
+      <a href="privacy.html">Privacy policy</a>
+      <a href="terms.html">Terms of use</a>
+      <a href="mailto:support@braimsec.world">Contact</a>
+      <a href="status.html">Service status</a>
     </div>
   </div>
 </footer>
