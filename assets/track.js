@@ -62,7 +62,9 @@
     if (!a || !a.href) return;
     var url;
     try { url = new URL(a.href); } catch (err) { return; }
-    if (url.hostname === "wa.me" || url.hostname.endsWith("whatsapp.com")) {
+    if (url.hostname === "whop.com" || url.hostname.endsWith(".whop.com")) {
+      send("payment_click"); /* plan/price never sent, only the click */
+    } else if (url.hostname === "wa.me" || url.hostname.endsWith("whatsapp.com")) {
       send("whatsapp_click");
     } else if (url.hostname === "api.braimsec.world" &&
                url.pathname.indexOf("/trial") === 0) {
